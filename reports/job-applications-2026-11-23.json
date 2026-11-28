@@ -1,0 +1,38 @@
+{
+  "date_chicago": "2026-11-23",
+  "coverage": "2 of 2 authorized accounts",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 5,
+      "next_page_token": null,
+      "new_application_confirmations": 0
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 8,
+      "next_page_token": null,
+      "new_application_confirmations": 0
+    }
+  ],
+  "combined_unique_new_roles": 0,
+  "new_named_related_people": 0,
+  "new_work_emails": 0,
+  "paid_research_usd": 0,
+  "outreach_performed": false,
+  "scope": "Current Chicago calendar day as of review; all returned Gmail pages consumed; exact email-to-connector metadata checked; excluded mailbox not accessed.",
+  "conclusion": "No new submission/receipt confirmations. No previous roles substituted. No contact research calls necessary.",
+  "exclusions": [
+    "Nutrient Internal Tools Engineer: full body rejection.",
+    "Twilio Software Engineer L2 - Cloud Infrastructure: full body rejection.",
+    "NexHealth Senior Software Engineer, Platform: full body rejection; forwarded by Jobbie from application alias tharun.m@mailbluff.com.",
+    "Auto-Owners R_11560: full body says position filled.",
+    "Direct Supply/NVIDIA: rejection/status.",
+    "micro1 Electron.js: repeated independent-referrer reminder, no new submission established; same item reported Nov22.",
+    "Cal.com Ease Mize: earlier-today meeting reminder, not application receipt.",
+    "Other job alerts/promotions."
+  ],
+  "notification_decision": "DONT_NOTIFY; no new application confirmations or new actionable item in research scope."
+}

@@ -1,0 +1,318 @@
+{
+  "version": "1.0",
+  "candidate_profile_years": 4,
+  "role_families": {
+    "software_engineering": {
+      "tier_1_core": [
+        {"name": "Java", "category": "Programming Languages", "aliases": ["java", "core java", "j2ee"]},
+        {"name": "Python", "category": "Programming Languages", "aliases": ["python", "python3"]},
+        {"name": "TypeScript", "category": "Programming Languages", "aliases": ["typescript", "ts"]},
+        {"name": "JavaScript", "category": "Programming Languages", "aliases": ["javascript", "js", "es6", "es6+"]},
+        {"name": "SQL", "category": "Databases & Storage", "aliases": ["sql", "ansi sql", "relational sql"]},
+        {"name": "REST APIs", "category": "Backend & APIs", "aliases": ["rest", "rest apis", "restful apis", "restful web services"]},
+        {"name": "Git", "category": "Cloud & DevOps", "aliases": ["git", "github", "gitlab"]},
+        {"name": "Docker", "category": "Cloud & DevOps", "aliases": ["docker", "containerization"]}
+      ],
+      "tier_2_lifecycle": [
+        {"name": "Spring Boot", "category": "Frameworks & Libraries", "aliases": ["spring boot", "spring", "spring framework", "spring mvc"]},
+        {"name": "Node.js", "category": "Frameworks & Libraries", "aliases": ["node.js", "nodejs", "node"]},
+        {"name": "FastAPI", "category": "Frameworks & Libraries", "aliases": ["fastapi", "fast api"]},
+        {"name": "React.js", "category": "Frameworks & Libraries", "aliases": ["react", "react.js", "reactjs"]},
+        {"name": "PostgreSQL", "category": "Databases & Storage", "aliases": ["postgresql", "postgres"]},
+        {"name": "Redis", "category": "Databases & Storage", "aliases": ["redis", "redis cache"]},
+        {"name": "Apache Kafka", "category": "Messaging & Streaming", "aliases": ["kafka", "apache kafka"]},
+        {"name": "AWS", "category": "Cloud & DevOps", "aliases": ["aws", "amazon web services", "aws cloud"]},
+        {"name": "CI/CD", "category": "Cloud & DevOps", "aliases": ["ci/cd", "ci cd", "continuous integration", "github actions"]},
+        {"name": "JUnit", "category": "Testing & QA", "aliases": ["junit", "junit 5", "junit4"]},
+        {"name": "Jest", "category": "Testing & QA", "aliases": ["jest"]}
+      ],
+      "tier_3_niche": [
+        {
+          "name": "AWS Lambda",
+          "category": "Cloud & DevOps",
+          "aliases": ["lambda", "aws lambda", "serverless lambda", "aws serverless"],
+          "mechanism": "Architected event-driven microservices using AWS Lambda and API Gateway, handling asynchronous request routing with automated sub-second scaling"
+        },
+        {
+          "name": "Amazon API Gateway",
+          "category": "Backend & APIs",
+          "aliases": ["api gateway", "amazon api gateway", "aws api gateway"],
+          "mechanism": "Configured secure API Gateway endpoints with JWT authorizers and rate-limiting policies, decoupling client interfaces from backend service handlers"
+        },
+        {
+          "name": "DynamoDB",
+          "category": "Databases & Storage",
+          "aliases": ["dynamodb", "dynamo db", "amazon dynamodb", "aws dynamodb"],
+          "mechanism": "Engineered single-table DynamoDB data models with composite partition keys optimized for high-throughput reads, achieving sub-10ms query latency across daily lookups"
+        },
+        {
+          "name": "AWS Step Functions",
+          "category": "Cloud & DevOps",
+          "aliases": ["step functions", "aws step functions", "state machines"],
+          "mechanism": "Orchestrated multi-step distributed transaction state machines in AWS Step Functions with retry and catch blocks, eliminating partial failure states in order workflows"
+        },
+        {
+          "name": "Amazon EventBridge",
+          "category": "Messaging & Streaming",
+          "aliases": ["eventbridge", "event bridge", "amazon eventbridge", "aws eventbridge"],
+          "mechanism": "Designed decoupled event bus architectures using Amazon EventBridge to route domain events across microservices, eliminating point-to-point service dependencies"
+        },
+        {
+          "name": "GraphQL",
+          "category": "Backend & APIs",
+          "aliases": ["graphql", "apollo graphql", "graphql api"],
+          "mechanism": "Designed federated GraphQL schemas and resolvers, consolidating multi-service REST calls into a single query contract and reducing client network payload size by 30%"
+        },
+        {
+          "name": "gRPC",
+          "category": "Backend & APIs",
+          "aliases": ["grpc", "protocol buffers", "protobuf"],
+          "mechanism": "Implemented high-performance inter-service communication using gRPC and Protocol Buffers, cutting inter-microservice payload serialization overhead by 40%"
+        },
+        {
+          "name": "OpenTelemetry",
+          "category": "Observability & Monitoring",
+          "aliases": ["opentelemetry", "otel", "distributed tracing"],
+          "mechanism": "Configured distributed context propagation using OpenTelemetry SDKs across microservices, isolating downstream RPC bottlenecks to reduce incident triage time"
+        }
+      ]
+    },
+    "platform_systems": {
+      "tier_1_core": [
+        {"name": "Linux", "category": "Operating Systems & Core", "aliases": ["linux", "bash", "shell scripting"]},
+        {"name": "Docker", "category": "Containers & Orchestration", "aliases": ["docker", "containerization"]},
+        {"name": "Kubernetes", "category": "Containers & Orchestration", "aliases": ["kubernetes", "k8s"]},
+        {"name": "AWS", "category": "Cloud & Infrastructure", "aliases": ["aws", "amazon web services"]},
+        {"name": "Git", "category": "DevOps & Tooling", "aliases": ["git", "github", "gitlab"]},
+        {"name": "CI/CD", "category": "DevOps & Tooling", "aliases": ["ci/cd", "ci cd", "continuous integration"]}
+      ],
+      "tier_2_lifecycle": [
+        {"name": "Terraform", "category": "Infrastructure as Code", "aliases": ["terraform", "iac"]},
+        {"name": "Helm", "category": "Containers & Orchestration", "aliases": ["helm", "helm charts"]},
+        {"name": "GitHub Actions", "category": "DevOps & Tooling", "aliases": ["github actions"]},
+        {"name": "Prometheus", "category": "Observability & Metrics", "aliases": ["prometheus"]},
+        {"name": "Grafana", "category": "Observability & Metrics", "aliases": ["grafana"]},
+        {"name": "CloudWatch", "category": "Observability & Metrics", "aliases": ["cloudwatch", "aws cloudwatch"]},
+        {"name": "Nginx", "category": "Networking & Ingress", "aliases": ["nginx", "reverse proxy"]}
+      ],
+      "tier_3_niche": [
+        {
+          "name": "ArgoCD",
+          "category": "DevOps & Tooling",
+          "aliases": ["argocd", "argo cd", "gitops"],
+          "mechanism": "Implemented GitOps continuous delivery pipelines using ArgoCD, synchronizing declarative Kubernetes manifests across staging and production clusters"
+        },
+        {
+          "name": "Service Mesh (Envoy/Istio)",
+          "category": "Networking & Ingress",
+          "aliases": ["service mesh", "istio", "envoy"],
+          "mechanism": "Configured service mesh traffic routing and mutual TLS with Envoy sidecars, establishing zero-trust network boundaries across microservices"
+        },
+        {
+          "name": "OpenTelemetry Tracing",
+          "category": "Observability & Metrics",
+          "aliases": ["opentelemetry", "otel", "distributed tracing", "jaeger"],
+          "mechanism": "Deployed unified OpenTelemetry collectors and Jaeger tracing across cluster nodes, decreasing production incident MTTR by correlating traces with metric spikes"
+        },
+        {
+          "name": "Datadog",
+          "category": "Observability & Metrics",
+          "aliases": ["datadog", "datadog apm"],
+          "mechanism": "Standardized Datadog APM instrumentation and synthetic monitors across containerized workloads, establishing automated alert routing for SLO regressions"
+        }
+      ]
+    },
+    "data_engineering": {
+      "tier_1_core": [
+        {"name": "Python", "category": "Programming Languages", "aliases": ["python", "python3"]},
+        {"name": "SQL", "category": "Query & Modeling", "aliases": ["sql", "ansi sql", "complex queries"]},
+        {"name": "PostgreSQL", "category": "Storage & Databases", "aliases": ["postgresql", "postgres"]},
+        {"name": "ETL Pipelines", "category": "Pipeline Engineering", "aliases": ["etl", "elt", "data ingestion"]},
+        {"name": "Git", "category": "Platform & Tooling", "aliases": ["git", "github"]}
+      ],
+      "tier_2_lifecycle": [
+        {"name": "Apache Spark", "category": "Distributed Compute", "aliases": ["spark", "pyspark", "apache spark"]},
+        {"name": "Apache Kafka", "category": "Streaming & Ingestion", "aliases": ["kafka", "apache kafka"]},
+        {"name": "Airflow", "category": "Orchestration", "aliases": ["airflow", "apache airflow"]},
+        {"name": "Amazon S3 Data Lake", "category": "Storage & Databases", "aliases": ["s3", "amazon s3", "data lake"]},
+        {"name": "Docker", "category": "Platform & Tooling", "aliases": ["docker"]}
+      ],
+      "tier_3_niche": [
+        {
+          "name": "dbt",
+          "category": "Data Transformation",
+          "aliases": ["dbt", "data build tool"],
+          "mechanism": "Engineered modular dbt transformation models with built-in data tests, automating daily incremental schema refreshes and lineage documentation"
+        },
+        {
+          "name": "Snowflake",
+          "category": "Storage & Databases",
+          "aliases": ["snowflake", "snowflake warehouse"],
+          "mechanism": "Designed dimensional schema models and clustering keys in Snowflake, accelerating business analytical queries while reducing compute credits"
+        },
+        {
+          "name": "Delta Lake",
+          "category": "Storage & Databases",
+          "aliases": ["delta lake", "delta tables", "lakehouse"],
+          "mechanism": "Structured ACID-compliant Delta Lake tables with automated file compaction and partitioning, eliminating dirty read states during concurrent batch writes"
+        },
+        {
+          "name": "Great Expectations",
+          "category": "Data Governance & Quality",
+          "aliases": ["great expectations", "data quality", "data contracts"],
+          "mechanism": "Implemented automated Great Expectations validation assertions within pipeline checkpoints, quarantining invalid upstream payloads prior to warehouse commits"
+        }
+      ]
+    },
+    "agentic_ai_engineering": {
+      "tier_1_core": [
+        {"name": "Python", "category": "Programming Languages", "aliases": ["python", "python3"]},
+        {"name": "Scikit-Learn", "category": "Machine Learning", "aliases": ["scikit-learn", "sklearn"]},
+        {"name": "Pandas", "category": "Data & ML", "aliases": ["pandas", "numpy"]},
+        {"name": "REST APIs", "category": "Architecture & APIs", "aliases": ["rest apis", "rest", "api integration"]}
+      ],
+      "tier_2_lifecycle": [
+        {"name": "OpenAI API", "category": "AI & LLM Systems", "aliases": ["openai", "openai api", "gpt-4", "chatgpt"]},
+        {"name": "Anthropic API", "category": "AI & LLM Systems", "aliases": ["anthropic", "claude", "claude api"]},
+        {"name": "LangChain", "category": "AI & LLM Systems", "aliases": ["langchain"]},
+        {"name": "Vector Databases", "category": "AI & LLM Systems", "aliases": ["vector databases", "pinecone", "pgvector", "chroma", "weaviate"]},
+        {"name": "RAG Architectures", "category": "AI & LLM Systems", "aliases": ["rag", "retrieval augmented generation", "rag pipeline"]}
+      ],
+      "tier_3_niche": [
+        {
+          "name": "Prompt Evaluation (RAGAS)",
+          "category": "AI & LLM Systems",
+          "aliases": ["ragas", "prompt evaluation", "evals", "rag evaluation"],
+          "mechanism": "Configured automated RAGAS evaluation suites to benchmark retrieval precision and hallucination rates across model iterations"
+        },
+        {
+          "name": "Semantic Caching",
+          "category": "AI & LLM Systems",
+          "aliases": ["semantic caching", "embedding cache"],
+          "mechanism": "Implemented embedding-based semantic caching with cosine similarity thresholds (>0.85), reducing repeated LLM inference costs and latency by 32%"
+        },
+        {
+          "name": "Hallucination Mitigation",
+          "category": "AI & LLM Systems",
+          "aliases": ["hallucination mitigation", "model grounding", "guardrails"],
+          "mechanism": "Implemented strict factual grounding guardrails and JSON schema constrained decoding, preventing unsupported hallucinated outputs in client responses"
+        },
+        {
+          "name": "Anomaly Detection",
+          "category": "Data & Machine Learning",
+          "aliases": ["anomaly detection", "isolation forest", "outlier detection"],
+          "mechanism": "Productionized unsupervised anomaly detection models using Isolation Forest to flag irregular metadata patterns across 200,000+ weekly event payloads"
+        }
+      ]
+    },
+    "software_qa": {
+      "tier_1_core": [
+        {"name": "Test Automation", "category": "Quality Assurance", "aliases": ["test automation", "automated testing"]},
+        {"name": "Integration Testing", "category": "Quality Assurance", "aliases": ["integration testing", "integration tests"]},
+        {"name": "Unit Testing", "category": "Quality Assurance", "aliases": ["unit testing", "unit tests"]},
+        {"name": "Git", "category": "Tools & CI", "aliases": ["git", "github"]},
+        {"name": "CI/CD", "category": "Tools & CI", "aliases": ["ci/cd", "ci cd"]}
+      ],
+      "tier_2_lifecycle": [
+        {"name": "JUnit", "category": "Test Frameworks", "aliases": ["junit", "junit 5"]},
+        {"name": "PyTest", "category": "Test Frameworks", "aliases": ["pytest"]},
+        {"name": "Jest", "category": "Test Frameworks", "aliases": ["jest"]},
+        {"name": "Postman", "category": "API Testing", "aliases": ["postman", "newman", "api testing"]},
+        {"name": "Mockito", "category": "Test Frameworks", "aliases": ["mockito", "mocking"]},
+        {"name": "Docker", "category": "Tools & CI", "aliases": ["docker"]}
+      ],
+      "tier_3_niche": [
+        {
+          "name": "Playwright",
+          "category": "E2E & Browser Automation",
+          "aliases": ["playwright", "playwright automation"],
+          "mechanism": "Engineered automated end-to-end browser regression suites in Playwright with parallel workers, catching critical UI functional defects prior to release"
+        },
+        {
+          "name": "Cypress",
+          "category": "E2E & Browser Automation",
+          "aliases": ["cypress", "cypress testing"],
+          "mechanism": "Developed isolated frontend component test suites in Cypress, verifying user interaction flows against mocked backend endpoints"
+        },
+        {
+          "name": "TestContainers",
+          "category": "Integration Testing",
+          "aliases": ["testcontainers", "test containers"],
+          "mechanism": "Implemented disposable containerized database fixtures using TestContainers in CI pipelines, ensuring repeatable integration tests with zero shared-state drift"
+        }
+      ]
+    },
+    "business_systems_analytics": {
+      "tier_1_core": [
+        {"name": "SQL", "category": "Data Analysis", "aliases": ["sql", "queries"]},
+        {"name": "Data Analysis", "category": "Data Analysis", "aliases": ["data analysis", "reporting"]},
+        {"name": "Business Requirements", "category": "Process & Delivery", "aliases": ["business requirements", "requirements gathering", "brd"]},
+        {"name": "Process Mapping", "category": "Process & Delivery", "aliases": ["process mapping", "workflow design"]}
+      ],
+      "tier_2_lifecycle": [
+        {"name": "Power BI", "category": "BI & Reporting", "aliases": ["power bi", "powerbi", "dashboards"]},
+        {"name": "Excel Modeling", "category": "Data Analysis", "aliases": ["excel", "advanced excel"]},
+        {"name": "REST Connectors", "category": "Integrations", "aliases": ["rest connectors", "api connectors"]},
+        {"name": "Automated Workflows", "category": "Process & Delivery", "aliases": ["workflow automation", "process automation"]}
+      ],
+      "tier_3_niche": [
+        {
+          "name": "Power Automate",
+          "category": "Microsoft Business Applications",
+          "aliases": ["power automate", "ms flow", "cloud flows"],
+          "mechanism": "Architected cloud flow automations in Power Automate with error handling branches, reducing manual referral triage turnaround time by 60%"
+        },
+        {
+          "name": "Microsoft Dataverse",
+          "category": "Microsoft Business Applications",
+          "aliases": ["dataverse", "common data service", "cds"],
+          "mechanism": "Designed normalized relational entities and role-based security roles in Microsoft Dataverse to maintain secure audit histories for enterprise intake requests"
+        },
+        {
+          "name": "Copilot Studio",
+          "category": "Microsoft Business Applications",
+          "aliases": ["copilot studio", "power virtual agents", "pva"],
+          "mechanism": "Integrated conversational intake bots in Copilot Studio connected to Dataverse APIs, deflecting tier-1 support tickets into automated self-service flows"
+        }
+      ]
+    },
+    "mobile_engineering": {
+      "tier_1_core": [
+        {"name": "Swift", "category": "Programming Languages", "aliases": ["swift", "swift 5"]},
+        {"name": "SwiftUI", "category": "Mobile Frameworks", "aliases": ["swiftui", "swift ui"]},
+        {"name": "React Native", "category": "Mobile Frameworks", "aliases": ["react native", "react-native"]},
+        {"name": "TypeScript", "category": "Programming Languages", "aliases": ["typescript", "ts"]},
+        {"name": "REST APIs", "category": "Backend & APIs", "aliases": ["rest", "rest apis", "restful apis"]},
+        {"name": "Git", "category": "Cloud & DevOps", "aliases": ["git", "github"]}
+      ],
+      "tier_2_lifecycle": [
+        {"name": "iOS SDK", "category": "Mobile Frameworks", "aliases": ["ios", "ios development", "ios sdk", "native ios"]},
+        {"name": "Android", "category": "Mobile Frameworks", "aliases": ["android", "android development"]},
+        {"name": "State Management", "category": "Mobile Architecture", "aliases": ["redux", "state management", "combine"]},
+        {"name": "Offline Storage", "category": "Mobile Architecture", "aliases": ["coredata", "sqlite", "offline storage", "local caching"]},
+        {"name": "FastAPI", "category": "Backend & APIs", "aliases": ["fastapi", "fast api", "node.js"]},
+        {"name": "CI/CD", "category": "Cloud & DevOps", "aliases": ["ci/cd", "fastlane", "github actions"]}
+      ],
+      "tier_3_niche": [
+        {
+          "name": "CoreML",
+          "category": "Mobile AI & Machine Learning",
+          "aliases": ["coreml", "core ml", "on-device ml"],
+          "mechanism": "Integrated on-device CoreML machine learning models in Swift to deliver real-time user activity classifications with zero external API latency"
+        },
+        {
+          "name": "Biometric Authentication",
+          "category": "Mobile Security",
+          "aliases": ["touch id", "face id", "localauthentication", "biometrics"],
+          "mechanism": "Implemented Touch ID and Face ID biometric authentication flows using the LocalAuthentication framework with AES-256 keychain storage"
+        },
+        {
+          "name": "WebSocket",
+          "category": "Real-Time Streaming",
+          "aliases": ["websocket", "websockets", "real-time events"],
+          "mechanism": "Engineered real-time WebSocket client feeds with automatic reconnection and exponential backoff to stream live booking status and location updates"
+        }
+      ]
+    }
+  }
+}

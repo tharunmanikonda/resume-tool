@@ -41,7 +41,7 @@ jobs:
         run: node tests/main_review_ui_smoke.mjs
 
       - name: Check Python syntax
-        run: python -m py_compile app.py resume_mcp/server.py resume_mcp/service.py
+        run: python -m py_compile app.py resume_mcp/server.py resume_mcp/service.py saved_resumes.py ops/configure_resume_storage.py ops/push_resume_storage_config.py
 
   deploy:
     needs: validate
@@ -104,6 +104,21 @@ jobs:
           chmod 0600 ~/.ssh/known_hosts
           ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null
           ssh-keygen -F "$known_host" -f ~/.ssh/known_hosts >/dev/null
+
+      - name: Configure private resume storage when secrets are supplied
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_SERVICE_USER: ${{ secrets.DEPLOY_SERVICE_USER }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          SAVED_RESUME_TOKEN: ${{ secrets.SAVED_RESUME_TOKEN }}
+          SAVED_RESUME_READ_TOKEN: ${{ secrets.SAVED_RESUME_READ_TOKEN }}
+        run: python3 ops/push_resume_storage_config.py
 
       - name: Deploy the pushed commit
         env:

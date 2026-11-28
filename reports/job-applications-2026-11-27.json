@@ -1,0 +1,33 @@
+{
+  "date_chicago": "2026-11-27",
+  "automation_trigger_utc": "2026-11-28T00:13:09.280Z",
+  "coverage": "2 of 2 authorized accounts",
+  "scope": "Full November 27 Chicago calendar day searched; execution resumed after trigger, so includes messages later than 6 PM. All search pages consumed.",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 5,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 0,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    }
+  ],
+  "combined_unique_new_roles": 0,
+  "named_related_people": 0,
+  "individual_work_emails": 0,
+  "paid_research_usd": 0,
+  "excluded_account_accessed": false,
+  "outreach_performed": false,
+  "exclusions": [
+    "Jobbie free-application credit promotion is not evidence of submitted applications.",
+    "Jobbie Black Friday promotion, MAPMG newsletter, HiringCafe job alerts and KUKA job alerts excluded."
+  ],
+  "applications": []
+}

@@ -26,6 +26,8 @@
   let dismissedFingerprint = "";
   let currentStatus = null;
   let expanded = false;
+  let minimizedToTab = false;
+  let dragPos = null;
   let busy = false;
   let resultMessage = "";
   let questionBusy = "";
@@ -317,10 +319,48 @@
     Object.assign(host.style, {
       all: "initial",
       position: "fixed",
-      right: "clamp(10px, 6vw, 76px)",
-      bottom: "16px",
+      left: dragPos ? `${dragPos.left}px` : "auto",
+      right: dragPos ? "auto" : (minimizedToTab ? "0px" : "16px"),
+      top: dragPos ? `${dragPos.top}px` : "auto",
+      bottom: dragPos ? "auto" : "16px",
       zIndex: "2147483646",
     });
+
+    function attachDrag(handle, onClickNoDrag) {
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0, moved = false;
+      handle.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || e.target.closest("button.dismiss, button.minimize")) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        const rect = host.getBoundingClientRect();
+        origLeft = rect.left;
+        origTop = rect.top;
+        moved = false;
+        handle.setPointerCapture?.(e.pointerId);
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+          if (!moved) return;
+          const nextLeft = Math.max(0, Math.min(window.innerWidth - rect.width, origLeft + dx));
+          const nextTop = Math.max(0, Math.min(window.innerHeight - rect.height, origTop + dy));
+          dragPos = { left: Math.round(nextLeft), top: Math.round(nextTop) };
+          host.style.left = `${dragPos.left}px`;
+          host.style.right = "auto";
+          host.style.top = `${dragPos.top}px`;
+          host.style.bottom = "auto";
+        };
+        const onUp = () => {
+          handle.removeEventListener("pointermove", onMove);
+          handle.removeEventListener("pointerup", onUp);
+          handle.removeEventListener("pointercancel", onUp);
+          if (!moved && onClickNoDrag) onClickNoDrag();
+        };
+        handle.addEventListener("pointermove", onMove);
+        handle.addEventListener("pointerup", onUp);
+        handle.addEventListener("pointercancel", onUp);
+      });
+    }
     const shadow = host.attachShadow({ mode: "open" });
     const style = document.createElement("style");
     style.textContent = `
@@ -332,9 +372,11 @@
       .chip strong { display: block; font-size: 13px; }
       .chip span { font-size: 11px; opacity: .9; }
       .panel { display: grid; gap: 10px; max-height: min(640px, calc(100vh - 32px)); overflow-y: auto; padding: 12px; }
-      .heading { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+      .heading { display: flex; justify-content: space-between; gap: 10px; align-items: start; cursor: grab; }
+      .heading-actions { display: flex; align-items: center; gap: 4px; }
       .heading strong { font-size: 14px; }
-      .dismiss { border: 0; background: transparent; color: #58645f; padding: 0 2px; font-size: 16px; }
+      .dismiss, .minimize { border: 0; background: transparent; color: #58645f; padding: 0 4px; font-size: 16px; line-height: 1; }
+      .edge-tab { border: 1px solid #087f5b; border-right: 0; border-radius: 6px 0 0 6px; background: #087f5b; color: #fff; padding: 7px 9px; font-size: 11px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
       .counts { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #d9dfdc; border-radius: 6px; }
       .count { min-width: 0; padding: 8px; border-right: 1px solid #d9dfdc; }
       .count:last-child { border-right: 0; }
@@ -381,18 +423,32 @@
     shadow.append(style);
 
     const shell = document.createElement("section");
+    if (minimizedToTab) {
+      const tab = button("Autofill", "edge-tab", () => {
+        minimizedToTab = false;
+        expanded = false;
+        render();
+      });
+      tab.setAttribute("aria-label", "Show Application Autofill");
+      shell.append(tab);
+      shadow.append(shell);
+      document.documentElement.appendChild(host);
+      return;
+    }
     shell.className = "assistant";
     if (!expanded) {
-      const chip = button("", "chip", () => {
-        expanded = true;
-        render();
-        loadRecentResumes();
-      });
+      const chip = button("", "chip", () => {});
+      chip.style.cursor = "grab";
       const label = document.createElement("span");
       label.innerHTML = `<strong>Application found</strong><span>${summary.ready} ready · ${summary.unmatched + summary.review + summary.questions} need attention</span>`;
       const total = document.createElement("strong");
       total.textContent = `${summary.filled + summary.ready}/${summary.total}`;
       chip.append(label, total);
+      attachDrag(chip, () => {
+        expanded = true;
+        render();
+        loadRecentResumes();
+      });
       shell.append(chip);
       shadow.append(shell);
       document.documentElement.appendChild(host);
@@ -404,13 +460,23 @@
     const heading = document.createElement("div");
     heading.className = "heading";
     const headingText = document.createElement("div");
-    headingText.innerHTML = "<strong>Application Autofill</strong><div>Review the match before filling.</div>";
-    const dismiss = button("×", "dismiss", () => {
-      dismissedFingerprint = candidate.fingerprint;
-      removeWidget();
+    headingText.innerHTML = "<strong>Application Autofill</strong><div>Drag to move · Review before filling.</div>";
+    const headingActions = document.createElement("div");
+    headingActions.className = "heading-actions";
+    const minimize = button("–", "minimize", () => {
+      expanded = false;
+      render();
     });
-    dismiss.setAttribute("aria-label", "Dismiss application autofill");
-    heading.append(headingText, dismiss);
+    minimize.setAttribute("aria-label", "Minimize application autofill");
+    const dismiss = button("×", "dismiss", () => {
+      expanded = false;
+      minimizedToTab = true;
+      render();
+    });
+    dismiss.setAttribute("aria-label", "Hide application autofill to edge tab");
+    headingActions.append(minimize, dismiss);
+    heading.append(headingText, headingActions);
+    attachDrag(heading);
 
     const countGrid = document.createElement("div");
     countGrid.className = "counts";

@@ -13,15 +13,15 @@ def format_percentage_symbols(text):
 def measurement_rules():
     return "\n".join([
         "NUMERICAL EVIDENCE CONTRACT (applies to drafting, repair and review):",
-        "Before writing, identify from cited source evidence: personal action, specific system/workflow, measure, supplied value/unit/qualifier, population or time context if supplied, and the action/result connection.",
-        "Choose improvement, scale, or qualitative evidence. Improvement: implemented action + workflow + measured change + supported causal mechanism. Scale: implemented action + workflow + measured operating scope; scope is not an improvement. Qualitative: concrete supported contribution when no measurement is supplied.",
-        "Write percentage quantities with the % symbol attached to the number: 30%, not 30 percent or 30 %. Preserve percentage-point differences as percentage points; do not change their meaning.",
-        "Use XYZ naturally; do not force a numeric result or a fixed sentence order. Keep the 80% numerical target, counting both supported improvement and scale. Report any remaining shortfall outside resume text.",
-        "Preserve the measurement's original meaning, unit, bound/approximation, population and period. Never invent a baseline or convert a final-state measurement into an improvement. Do not move a number to another accomplishment.",
-        "Treat 'over 50,000' and '50,000+' as equivalent scope notation. Preserve '<', 'at least', 'approximately' and similar qualifiers; never turn an estimate/bound into an exact count or reverse its direction.",
-        "Source provenance does not prove causality. Monitoring/dashboards alone do not explain reduced latency; authentication alone does not explain data-integrity improvements. Name an actual source-supported intervention or limit the claim to the supported observation/action.",
-        "When the connection or measurement is missing, retain a supported qualitative or scale claim; put the limitation in review metadata. Do not ask to reconfirm a supplied measurement. Never insert questions, confirmation placeholders or measurement requests into resume sentences.",
-        "For every bullet_evidence measurement record, describe its kind, measure, value, unit, context and connection using only cited sources. Empty strings represent missing details, never permission to invent them. A qualitative record has empty value and unit.",
+        "Before writing, identify: personal action, specific system/workflow, measure, value/unit/qualifier, population or time context, and the action/result connection.",
+        "Choose improvement, scale, or qualitative evidence. Improvement: implemented action + workflow + measured change + causal mechanism. Scale: implemented action + workflow + operating scope; scope is not an improvement. Qualitative: concrete contribution when no metric fits.",
+        "Attach the % symbol directly to numeric percentages without a space. Preserve percentage-point differences as percentage points; do not change their meaning.",
+        "Use XYZ naturally; do not force a numeric result or a fixed sentence order. Keep the 80% numerical target, counting both improvement and scale.",
+        "Preserve a supplied measurement's original meaning, unit, qualifier, population and period. Never invent a baseline or convert a final-state measurement into an improvement. Do not move a number to another accomplishment.",
+        "Treat 'over X' and 'X+' as equivalent scope notation. Preserve '<', 'at least', 'up to', 'more than' and avoid 'approximately' filler; never turn an estimate/bound into an exact count or reverse its direction.",
+        "Source provenance does not prove causality. Monitoring/dashboards alone do not explain reduced latency; authentication alone does not explain data-integrity or throttling improvements. Name an actual intervention or limit the claim to the supported observation/action.",
+        "When no metric fits a bullet cleanly, retain a concrete qualitative or scale claim. Never insert questions, confirmation placeholders or measurement requests into resume sentences.",
+        "For every bullet_evidence measurement record, describe its kind, measure, value, unit, context and connection accurately. A qualitative record has empty value and unit.",
     ])
 
 

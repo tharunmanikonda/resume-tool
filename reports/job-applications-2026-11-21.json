@@ -1,0 +1,45 @@
+{
+  "date_chicago": "2026-11-21",
+  "coverage": "2 of 2 authorized accounts",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 2,
+      "next_page_token": null,
+      "new_application_confirmations": 0
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 6,
+      "next_page_token": null,
+      "new_application_confirmations": 0
+    }
+  ],
+  "combined_unique_new_roles": 0,
+  "new_named_contacts": 0,
+  "new_work_emails": 0,
+  "paid_research_usd": 0,
+  "outreach_performed": false,
+  "scope": "Current Chicago day as of review; all Gmail result pages consumed. Excluded mailbox not accessed.",
+  "updates": [
+    {
+      "type": "Interview confirmation update, not new application",
+      "company": "Prominent",
+      "role": "Sr. Full Stack Developer",
+      "scheduled_time": "2026-11-21T21:00:00-06:00",
+      "earlier_conflicting_reminder": "9:00 AM CST",
+      "interpretation": "Latest confirmation received08:01:19 CST lists9PM SaturdayNov21; earlier reminder lists9AM. No claim event attended/completed.",
+      "source_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a1fe695b60e9a06",
+      "thread_id": "1a1fc7b08a9fb400",
+      "original_recipient": "tmanikonda.1@gmail.com",
+      "confirmation_received_chicago": "2026-11-21 08:01:19 CST",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1fe695b60e9a06",
+      "ai_interview": "Reminder explicitly calls this an AI interview; Alex is not counted as a human contact."
+    }
+  ],
+  "excluded": "MPC iOS developer rejection, Snoonu rejection, Rockwell rejection, Symbotic rejection, alerts/promotions, Prominent event confirmations/reminder. No new submission/receipt confirmations."
+}

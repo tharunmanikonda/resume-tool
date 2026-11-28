@@ -1,0 +1,49 @@
+{
+  "tested_at": "2026-11-08",
+  "job": {
+    "platform": "Greenhouse",
+    "company": "Censys",
+    "id": "8684280002",
+    "title": "Distributed Systems Engineer (Data Platform)"
+  },
+  "cloud_public_metadata_get": "passed; original job 8846269002 returned 404; selected published replacement",
+  "cloud_render": "passed",
+  "cloud_revision": "23993dbac51ae799",
+  "runtime": {
+    "os": "Debian 13.6 x86_64",
+    "python": "3.12.14",
+    "python_docx": "1.2.0",
+    "libreoffice": "26.8.0.0.alpha0",
+    "poppler": "26.05.0"
+  },
+  "renderer_repository_commit": "e35f643cabc2aabfc85cf26245205c9bd1df3ffc",
+  "pdf": {
+    "pages": 1,
+    "sha256": "6b66d65f70ecda6dde9f686e0a17c0f71d5a5390a418fb32bea6a7cc7d14847e",
+    "visual_review": "passed"
+  },
+  "chatgpt_web_pdf_open": "verified by opening the cloud artifact and inspecting its rendered page",
+  "artifact_delivery": "Copied final files to /workspace/output and used ordinary sandbox Markdown links; custom file-citation directives did not render in this web surface.",
+  "status": "awaiting_review",
+  "submission_enabled": false,
+  "unresolved": [
+    "Sponsorship now or in future",
+    "Live form location selection/hidden coordinates",
+    "Fit review: senior 5+ years and missing specialist evidence"
+  ],
+  "employer_data_entry": false,
+  "employer_upload": false,
+  "application_submitted": false,
+  "separate_model_api_calls": 0,
+  "browser_launch_for_real_job": false,
+  "local_checks": "41 focused tests passed; local PDF visually inspected",
+  "remaining": [
+    "Actual phone access test",
+    "Published repository environment setup",
+    "Browser isolation for employer sites",
+    "Approval-bound submission",
+    "Scheduling and durable history"
+  ],
+  "chatgpt_web_preview_open": "verified; preview-v2.html opened with explicit light background, readable answers and visible fit gaps",
+  "preview_only_changes": "Readability refinement changed HTML only; cloud PDF, DOCX and JSON hashes were preserved."
+}

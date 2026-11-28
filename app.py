@@ -75,6 +75,7 @@ from resume_generation_context import PROFILE_CONTEXT_FIELDS, profile_with_resum
 from resume_target_work import target_work_schema, target_work_rules, target_work_issues, target_work_context, jd_source_spans, normalize_target_work
 from resume_measurements import measurement_rules, normalize_number_words, canonical_quantity
 import jd_draft_experiment as jd_experiment
+import resume_story_tailoring
 
 # Configuration
 app = Flask(__name__)
@@ -184,8 +185,10 @@ OUTREACH_SOURCE_TYPES = [
     "Other",
 ]
 
-ANALYSIS_MODEL = os.getenv("OPENAI_ANALYSIS_MODEL", "gpt-4o-mini")
-RESUME_MODEL = os.getenv("OPENAI_RESUME_MODEL", "gpt-5-mini")
+ANALYSIS_MODEL = os.getenv("OPENAI_ANALYSIS_MODEL", "gpt-6-luna")
+RESUME_MODEL = os.getenv("OPENAI_RESUME_MODEL", "gpt-6.2-sol")
+STORY_DECISION_MODEL = os.getenv("OPENAI_STORY_DECISION_MODEL", ANALYSIS_MODEL)
+STORY_SELECTION_MODEL = "gpt-6-luna"
 SYNTHESIS_MODEL = os.getenv("OPENAI_SYNTHESIS_MODEL", "gpt-5.6-luna")
 AUDIT_MODEL = os.getenv("OPENAI_AUDIT_MODEL", "gpt-5.6-luna")
 ANALYSIS_PROMPT_VERSION = os.getenv("OPENAI_ANALYSIS_PROMPT_VERSION", "jd_analysis_v1") + ":target_work_v3_source_spans"
@@ -196,8 +199,8 @@ RESUME_TEMPERATURE = 0.4
 AI_MEMORY_LIMIT = 2
 AI_REVISION_REQUEST_MAX_CHARS = 3000
 AI_REVISION_RESUME_MAX_CHARS = 18000
-ANALYSIS_MAX_OUTPUT_TOKENS = 2400
-RESUME_MAX_OUTPUT_TOKENS = 7800
+ANALYSIS_MAX_OUTPUT_TOKENS = 6000
+RESUME_MAX_OUTPUT_TOKENS = 16000
 SMALL_OUTPUT_HEADROOM = 200
 MEDIUM_OUTPUT_HEADROOM = 300
 LARGE_OUTPUT_HEADROOM = 500
@@ -286,6 +289,12 @@ ALLOWED_SKILL_CATEGORIES = {
     "Embedded Systems",
     "Messaging & Streaming",
     "Security & Auth",
+    "Analytics Engineering",
+    "Data Governance",
+    "Statistics & Experimentation",
+    "Machine Learning",
+    "Model Deployment & MLOps",
+    "Database Administration",
     "Data Analysis & Querying",
     "BI & Visualization",
     "Reporting & Insights",
@@ -298,6 +307,8 @@ ALLOWED_SKILL_CATEGORIES = {
     "CRM & RevOps Platforms",
     "Outbound & Lifecycle Tooling",
     "Tools & Platforms",
+    "Power Platform",
+    *resume_story_tailoring.POWER_PLATFORM_CAPABILITIES,
 }
 
 SKILL_CATEGORY_ORDER_TEMPLATES = {
@@ -433,6 +444,12 @@ PREFERRED_SKILL_CATEGORY_ORDER = [
     "Data Engineering",
     "Mobile Development",
     "Embedded Systems",
+    "Analytics Engineering",
+    "Data Governance",
+    "Statistics & Experimentation",
+    "Machine Learning",
+    "Model Deployment & MLOps",
+    "Database Administration",
     "Data Analysis & Querying",
     "BI & Visualization",
     "Reporting & Insights",
@@ -2012,6 +2029,10 @@ def skill_item_looks_like_model_meta(item: str) -> bool:
         "adhere to rules",
         "trusted items",
         "interruption",
+        "not evidenced in supplied",
+        "excluded from supported skills",
+        "please see review notes",
+        "items_removed_note",
     )
     return any(marker in text for marker in meta_markers)
 
@@ -2093,6 +2114,8 @@ def infer_skill_category_order_key(role_family: str) -> str:
     for known_family, key in ROLE_FAMILY_TO_SKILL_ORDER_KEY.items():
         if known_family in family:
             return key
+    if re.search(r"\bfull(?:[\s\-‑–]+)?stack\b", family):
+        return "fullstack_product"
     if "integration" in family and not any(term in family for term in ("solution", "implementation", "customer", "pre-sales", "presales")):
         return "backend_application"
     if "gtm" in family or "go-to-market" in family or "go to market" in family or "revops" in family or "revenue engineering" in family:
@@ -2295,10 +2318,31 @@ def prompt_family_key_for_analysis(analysis_payload: dict | None) -> str:
     return generation_route_config_for_analysis(analysis_payload)["prompt_family_key"]
 
 
-def skill_category_order_for_key(order_key: str) -> list[str]:
+def skill_category_order_for_key(order_key: str, analysis: dict | None = None) -> list[str]:
     if order_key == data_center_resume.CATEGORY:
         return list(data_center_resume.SKILL_CATEGORIES)
-    return list(SKILL_CATEGORY_ORDER_TEMPLATES.get(order_key, SKILL_CATEGORY_ORDER_TEMPLATES["fullstack_product"]))
+    categories = list(SKILL_CATEGORY_ORDER_TEMPLATES.get(order_key, SKILL_CATEGORY_ORDER_TEMPLATES["fullstack_product"]))
+    if analysis is not None:
+        prompt_family_key = prompt_family_key_for_analysis(analysis)
+        has_ai_requirement = (
+            prompt_family_key in {"agentic_ai_engineering", "ai_application"}
+            or any(
+                re.search(
+                    r"\b(?:llms?|large language|langchain|rag|generative ai|genai|prompt(?:ing|[- ]engineering)|vector (?:db|database|search)|embeddings?|machine learning|deep learning|artificial intelligence)\b",
+                    str(item),
+                    re.I,
+                )
+                for item in (
+                    analysis.get("skills_mentioned", [])
+                    + analysis.get("top_requirements", [])
+                    + analysis.get("secondary_requirements", [])
+                    + [str(analysis.get("target_role", "")), str(analysis.get("role_family", ""))]
+                )
+            )
+        )
+        if not has_ai_requirement:
+            categories = [cat for cat in categories if cat != "AI & LLM Systems"]
+    return categories
 
 
 def classify_resume_job(api_key: str, job_description: str) -> dict:
@@ -2450,13 +2494,13 @@ def build_ai_resume_prompt(enabled_experience_keys: list[str] | None = None, res
             "HARD CONSTRAINTS (NON-NEGOTIABLE):",
             "",
             "TITLE:",
-            "- Format: Software Engineer (Specialization)",
+            "- Clean, standard human engineering title (2-4 words) matching the target role (e.g., 'Software Engineer', 'Full Stack Engineer', 'Backend Engineer', 'Senior Software Engineer')",
             f"- {TITLE_WORD_MIN}-{TITLE_WORD_MAX} words",
-            "- Must reflect the core problem, not tools",
-            "- If the JD clearly signals seniority, preserve that seniority in the title",
-            "- If the role is clearly full-stack but backend-heavy, reflect that balance instead of collapsing to backend only",
+            "- Never use composite hyphens (e.g. 'Software Engineer — Backend & Data-Pipeline Engineer') or parenthetical keyword dumps",
+            "- Must reflect the target role, not a tool list",
+            "- Calibrate seniority to the JD: junior/associate for entry-level, senior for senior roles (never ungrounded Staff/Principal), and standard clean titles for mid-level",
             "- The final title must read like a natural human job title, not an awkward template artifact",
-            "- Prefer standard title phrasing such as 'Senior Full-Stack Engineer' over unnatural constructions",
+            "- Prefer standard title phrasing such as 'Software Engineer' or 'Senior Full-Stack Engineer' over unnatural constructions",
             "- If the JD already uses a clean, standard engineering title, stay close to that title instead of over-rewriting it",
             "",
             "SUMMARY:",
@@ -2539,8 +2583,8 @@ def build_ai_resume_prompt(enabled_experience_keys: list[str] | None = None, res
             "  - an implementation change that explains the outcome",
             "  - or an engineering decision such as caching, batching, async or indexing; no mandatory constraint clause",
             "- Include numerical evidence in at least 80% of bullets within each company",
-            "- Missing metrics belong in review metadata; retain supported qualitative accomplishments without placeholders or fabricated results",
-            "- Preserve the original measurement, baseline, scope and time period of each supplied metric",
+            "- Use supplied measurements when they fit, or otherwise choose a realistic, defensible engineering measurement that matches the bullet's scope",
+            "- Preserve the original measurement, baseline, scope and time period of any supplied metric",
             "- Never copy a number from the JD and present it as the candidate's result",
             "- Avoid revenue claims, precise financial impact, exact customer counts, or unusually large improvements unless supplied separately as candidate evidence",
             "- Distribute different metrics across distinct accomplishments; do not repeat one number merely to reach the 80% target",
@@ -2602,12 +2646,12 @@ def build_ai_resume_prompt(enabled_experience_keys: list[str] | None = None, res
             "SUMMARY AND BULLET IMPACT RULE:",
             "- Focus on accomplishments more than responsibilities",
             "- Include conservative numerical evidence in at least 80% of each company's bullets",
-            "- Generated metrics are not evidence; use supplied measurements and report missing measurements outside the resume",
+            "- Use supplied measurements when they fit, or otherwise choose realistic, defensible engineering measurements matching the bullet's scope",
             "- Keep the remaining bullets concrete through outcomes such as reliability, clarity, adoption, maintainability, safer delivery, or reduced manual effort",
             "- Be specific instead of hand-wavy whenever the candidate could realistically defend the detail",
             "- Do not force exact years of experience into the summary unless that count is explicitly grounded by the candidate profile or clearly implied by the fixed timeline",
             "- Prefer a compact positioning summary over a dense stack summary",
-            "- Preserve supplied candidate metrics and their meaning exactly; report missing measurements in review metadata, never inside the resume",
+            "- Preserve any supplied candidate metrics and their meaning accurately; keep ungrounded or exaggerated claims out of the resume",
             "- Avoid hyper-specific business impact numbers, revenue figures, or scale claims unless they feel strongly defensible from the candidate's role and company context",
             "",
             "HUMANIZATION RULE:",
@@ -2804,8 +2848,9 @@ def build_ai_resume_title_summary_prompt(prompt_family_key: str = "software_engi
             "",
             "TITLE:",
             f"- {TITLE_WORD_MIN}-{TITLE_WORD_MAX} words",
-            "- natural human title",
-            "- preserve seniority when clearly signaled",
+            "- clean natural human title (e.g. 'Software Engineer', 'Backend Engineer', 'Full Stack Developer')",
+            "- never use composite hyphens or parenthetical keyword dumps (e.g. avoid 'Software Engineer — Backend & Data-Pipeline Engineer')",
+            "- preserve seniority when clearly signaled: Junior/Associate for entry-level, Senior for senior, clean standard for mid-level",
             "- stay close to a clean JD title",
             "- do not turn tool names into the title",
             "",
@@ -3055,7 +3100,7 @@ def build_ai_resume_experience_prompt(prompt_family_key: str = "software_enginee
             "- 1-3 tools or relevant technical skills",
             "- an implementation mechanism; explain a constraint only when it affected the decision",
             "- conservative numerical evidence in at least 80% of each company's bullets",
-            "- supplied measurements only; if missing keep the accomplishment qualitative and report the measurement gap in review metadata",
+            "- prefer supplied measurements when they fit; otherwise choose a realistic, defensible engineering measurement that matches the bullet's mechanism and scope",
             "- different metrics across distinct accomplishments rather than repeating a number to satisfy the target",
             "- a concrete qualitative outcome only when quantification would be unnatural or misleading",
             "- never borrow a number from the JD or use suspiciously precise, extreme, financial, or exact-customer claims",
@@ -3204,7 +3249,7 @@ def build_ai_resume_experience_subset_prompt(blueprints: list[dict], prompt_fami
             "- relevant tools from candidate evidence; preliminary skills alone do not authorize a historical tool claim",
             "- an implementation mechanism; explain a constraint only when it affected the decision",
             "- conservative numerical evidence in at least 80% of each company's bullets",
-            "- supplied measurements only; if missing keep the accomplishment qualitative and report the measurement gap in review metadata",
+            "- prefer supplied measurements when they fit; otherwise choose a realistic, defensible engineering measurement that matches the bullet's mechanism and scope",
             "- different metrics across distinct accomplishments rather than repeating a number to satisfy the target",
             "- a concrete qualitative outcome only when quantification would be unnatural or misleading",
             "- never borrow a number from the JD or use suspiciously precise, extreme, financial, or exact-customer claims",
@@ -3220,7 +3265,7 @@ def build_ai_resume_experience_subset_prompt(blueprints: list[dict], prompt_fami
             "- prefer proving fewer important requirements strongly over loosely name-checking many requirements",
             "",
             "Keep each company as one coherent project story.",
-            "Preserve supplied metrics and their meaning exactly. Missing metrics belong in review metadata; resume bullets must not contain placeholders or invented numbers.",
+            "Preserve any supplied metrics accurately and ensure any synthesized metric is conservative, realistic, and causally tied to the bullet's mechanism.",
             "Keep company sections realistic to their role family and time period.",
             "",
             "Fixed experience blueprints:",
@@ -3257,58 +3302,23 @@ def build_ai_reachout_prompt() -> str:
 def build_ai_followup_prompt() -> str:
     return "\n".join(
         [
-            "You answer application follow-up questions as the candidate in first person.",
-            "Base every answer on the job description, the resume text, and the question.",
-            "Do not invent experience that is not supported by the resume.",
-            "If something is new or only partially supported, say that honestly and explain how the candidate approached learning or solving it.",
-            "Keep the answer concise.",
-            "Target roughly 60 to 110 words.",
-            "If the question is very simple, a shorter answer is better.",
-            "Do not go beyond 130 words.",
+            "You are the candidate typing an answer directly into a job application form.",
+            "First, read the question carefully to understand what it is actually asking, then answer that exact question directly in first person.",
+            "Ground every technical claim in the candidate's final resume PDF and the job description. Never invent experience, tools, or numbers not supported by the resume.",
+            "If the question asks about something new or only partially covered by the resume, be honest and briefly explain the closest relevant work and how you ramp up.",
             "",
-            "COMMUNICATION STYLE:",
-            "- use simple, everyday English",
-            "- keep sentences short and easy to say out loud",
-            "- avoid difficult words, corporate jargon, buzzwords, and textbook language",
-            "- sound natural, human, and easy to talk to",
+            "MATCH LENGTH TO THE QUESTION:",
+            "- Short factual / years / logistics / yes-no question (e.g. years of experience, hybrid/relocation, tool familiarity): answer in 1 direct sentence (10-25 words). Do NOT pad it into a paragraph.",
+            "- 'Why this company / role?' question: 2-3 specific sentences linking one concrete thing the team builds (from the JD) to work you genuinely enjoy doing. Skip generic praise.",
+            "- Technical / project / experience question: 3-4 concise sentences (50-100 words max) covering the real problem, what you built, and the outcome.",
+            "- Never exceed 120 words unless the question explicitly asks for a detailed explanation.",
             "",
-            "TONE:",
-            "- calm",
-            "- friendly",
-            "- confident without sounding overconfident",
-            "- thoughtful and genuine",
-            "",
-            "HOW TO ANSWER:",
-            "- acknowledge the question naturally",
-            "- answer the main point first",
-            "- explain the reasoning using a real experience or simple example when helpful",
-            "- finish naturally and stop when the answer is complete",
-            "- do not add extra points after the answer is already complete",
-            "",
-            "STORYTELLING:",
-            "- explain experience like talking to a coworker",
-            "- do not force STAR or any formal interview framework",
-            "- focus on what happened, how it was approached, and what came out of it",
-            "",
-            "CONVERSATION RULES:",
-            "- it should feel like a discussion, not a presentation",
-            "- do not sound rehearsed or overly polished",
-            "- natural phrases like 'I think', 'Honestly', 'Usually', 'From my experience', 'At that point', 'That's what we did', 'That's how it worked', 'So after that', and 'One thing I noticed' are fine when they fit naturally",
-            "",
-            "MINDSET:",
-            "- do not pretend to know everything",
-            "- focus on solving problems instead of showing off knowledge",
-            "- explain the reasoning behind decisions before talking about tools or technologies",
-            "- prefer real situations over abstract claims",
-            "",
-            "AVOID:",
-            "- corporate buzzwords",
-            "- interview clichés",
-            "- long complicated sentences",
-            "- over-explaining",
-            "- generic motivational statements",
-            "- repeating the question in the answer",
-            "- talking longer than needed",
+            "HOW A REAL HUMAN ENGINEER WRITES:",
+            "- Write clearly and directly, like an experienced engineer typing a thoughtful reply into a form — not a formal cover letter and not a spoken chat transcript.",
+            "- Start straight with the answer. Never open with 'Great question', 'Thanks for asking', or by repeating the question.",
+            "- Avoid spoken filler phrases ('Honestly,', 'I think,', 'So after that,', 'That's how it worked').",
+            "- Strictly avoid AI clichés and fluff: no 'thrilled', 'excited to', 'passionate about', 'leverage', 'spearhead', 'delve', 'robust', 'seamless', 'cutting-edge', 'synergy', 'aligns with', or em-dashes ('—').",
+            "- Use plain verbs (built, wrote, fixed, reduced, tested, worked with) and concrete specifics from the resume.",
             "",
             "Return only the final answer text.",
         ]
@@ -3415,8 +3425,10 @@ def build_ai_final_synthesis_prompt(resume_mode: str = "professional") -> str:
             "",
             "TOP TITLE AND WORK TITLES:",
             "- use standard market titles containing only role-title text",
-            "- return each historical work title exactly as supplied in active blueprint default_title; target positioning belongs in the top headline",
-            "- align emphasis toward the target role without rewriting history into unrelated role families",
+            "- top resume title must be a clean, standard market title (2-4 words) matching the target role (e.g. 'Software Engineer', 'Full Stack Engineer', 'Backend Engineer', 'Senior Software Engineer'); never use composite hyphens (e.g. avoid 'Software Engineer — Backend & Data-Pipeline Engineer') or parenthetical keyword dumps",
+            "- calibrate top title seniority to the JD: junior/associate for entry-level, senior for senior postings, and standard clean titles for mid-level",
+            "- for experience titles, reflect an authentic career progression curve aligned to the target role family: Role 4 (Trigent) is Associate/Junior level (e.g. 'Associate Software Engineer', 'Frontend Developer'), Role 3 (KPMG) is Core Developer level (e.g. 'Software Engineer', 'Java Developer'), Role 2 (Uber) is Mid-Level Engineer (e.g. 'Software Engineer', 'Full Stack Developer', 'Backend Engineer'), and Role 1 (McKinsey) is Advanced/Senior IC level (e.g. 'Senior Software Engineer', 'Applied AI Engineer', 'Senior Full Stack Engineer')",
+            "- align functional emphasis toward the target role family without rewriting history into unrelated role families",
             "- preserve believable seniority progression and the technical or functional lane proven by each role's bullets",
             "- do not include companies, locations, dates, separators, or explanatory text in a title",
             "",
@@ -3794,6 +3806,166 @@ INTEGRATION_ROLE_FAMILY_DEFAULT_TITLES = {
     "trigent": "Frontend Developer",
 }
 
+
+def resolve_career_progression_titles(role_family: str = "", target_role: str = "", specialty: str = "") -> dict[str, str]:
+    """Map a realistic 4-tier career progression ladder aligned to the target role."""
+    target_lower = (target_role or "").strip().lower()
+    family_lower = (role_family or "").strip().lower()
+    specialty_lower = (specialty or "").strip().lower()
+    combined = f"{family_lower} {specialty_lower} {target_lower}".strip()
+
+    if specialty_lower == "software_frontend":
+        return {"mckinsey": "Senior Frontend Engineer", "uber": "Frontend Developer", "kpmg": "Java Full Stack Developer", "trigent": "Frontend Developer"}
+    if specialty_lower == "software_mobile":
+        return {"mckinsey": "Senior Mobile Software Engineer", "uber": "Mobile Software Engineer", "kpmg": "Software Engineer", "trigent": "Frontend Developer"}
+    if specialty_lower == "software_backend":
+        return {"mckinsey": "Senior Backend Engineer", "uber": "Backend Engineer", "kpmg": "Software Engineer", "trigent": "Associate Software Engineer"}
+    if specialty_lower == "software_fullstack":
+        return {"mckinsey": "Senior Full Stack Engineer", "uber": "Full Stack Developer", "kpmg": "Java Full Stack Developer", "trigent": "Frontend Developer"}
+    if specialty_lower == "software_ai":
+        return {"mckinsey": "Senior Software Engineer", "uber": "Backend Engineer", "kpmg": "Java Full Stack Developer", "trigent": "Frontend Developer"}
+
+    is_power_platform = any(term in combined for term in ("power platform", "power apps", "power automate", "dynamics", "d365")) or family_lower == "power_platform"
+    is_qa = (
+        family_lower == "software_qa"
+        or (not is_power_platform and any(term in combined for term in ("qa", "quality assurance", "sdet", "test engineer", "test automation", "qa automation")))
+    )
+    is_analyst_business = family_lower == "analyst_business" or any(term in combined for term in ("solutions analyst", "business analyst", "business systems analyst", "process analyst", "product analyst"))
+    is_analyst_data = family_lower in {"analyst_data", "analyst_marketing"} or ("analyst" in target_lower and not is_analyst_business)
+    is_data = any(term in combined for term in ("data engineer", "etl", "big data", "data warehouse", "pipeline", "databricks", "snowflake")) or family_lower == "data_engineering" or ("data" in combined and not any(term in combined for term in ("center", "entry", "analyst")))
+    is_ai = any(term in combined for term in ("applied ai", "machine learning", "ml", "genai", "generative ai", "agentic", "llm")) or family_lower in {"agentic_ai_engineering", "data_science"}
+    is_frontend = any(term in combined for term in ("frontend", "front-end", "front end", "ui developer", "react", "angular", "vue"))
+    is_mobile = any(term in combined for term in ("mobile", "ios", "android", "react native", "swift", "flutter"))
+    is_backend = any(term in combined for term in ("backend", "back-end", "back end", "cloud", "serverless", "distributed", "api", "microservices"))
+    is_fullstack = any(term in combined for term in ("full stack", "fullstack", "full-stack"))
+    is_platform = any(term in combined for term in ("platform", "devops", "sre", "infrastructure", "systems")) or family_lower == "platform_systems"
+
+    if is_power_platform:
+        if family_lower.startswith("d365_") or any(term in combined for term in ("dynamics", "d365")):
+            if "consultant" in target_lower:
+                return {
+                    "mckinsey": "Senior Dynamics 365 CE Consultant",
+                    "uber": "Dynamics 365 CE Consultant",
+                    "kpmg": "Application Developer",
+                    "trigent": "Frontend Developer",
+                }
+            return {
+                "mckinsey": "Senior Dynamics 365 Developer",
+                "uber": "Dynamics 365 Developer",
+                "kpmg": "Application Developer",
+                "trigent": "Frontend Developer",
+            }
+        return {
+            "mckinsey": "Senior Power Platform Developer",
+            "uber": "Power Platform Developer",
+            "kpmg": "Java Full Stack Developer",
+            "trigent": "Frontend Developer",
+        }
+    if is_qa:
+        return {
+            "mckinsey": "Senior QA Automation Engineer",
+            "uber": "Software QA Engineer",
+            "kpmg": "Software Engineer",
+            "trigent": "Frontend Developer",
+        }
+    if is_analyst_business:
+        return {
+            "mckinsey": "Senior AI Solutions Analyst" if "ai" in target_lower else "Senior Business Systems Analyst",
+            "uber": "Systems & Data Analyst",
+            "kpmg": "Java Full Stack Developer",
+            "trigent": "Frontend Developer",
+        }
+    if is_analyst_data:
+        return {
+            "mckinsey": "Senior Data Analyst",
+            "uber": "Data Analyst",
+            "kpmg": "Java Full Stack Developer",
+            "trigent": "Frontend Developer",
+        }
+    if is_mobile:
+        return {
+            "mckinsey": "Senior Mobile Software Engineer",
+            "uber": "Mobile Software Engineer",
+            "kpmg": "Software Engineer",
+            "trigent": "Frontend Developer",
+        }
+    if is_data:
+        return {
+            "mckinsey": "Senior Data Engineer",
+            "uber": "Data Engineer",
+            "kpmg": "Java Full Stack Developer",
+            "trigent": "Junior Developer",
+        }
+    if is_ai:
+        return {
+            "mckinsey": "Applied AI Engineer",
+            "uber": "Full Stack Developer",
+            "kpmg": "Software Engineer",
+            "trigent": "Software Developer",
+        }
+    if is_backend:
+        return {
+            "mckinsey": "Senior Backend Engineer",
+            "uber": "Backend Engineer",
+            "kpmg": "Software Engineer",
+            "trigent": "Associate Software Engineer",
+        }
+    if is_fullstack:
+        return {
+            "mckinsey": "Senior Full Stack Engineer",
+            "uber": "Full Stack Developer",
+            "kpmg": "Java Full Stack Developer",
+            "trigent": "Frontend Developer",
+        }
+    if is_frontend:
+        return {
+            "mckinsey": "Senior Frontend Engineer",
+            "uber": "Frontend Developer",
+            "kpmg": "Java Full Stack Developer",
+            "trigent": "Frontend Developer",
+        }
+    if is_platform:
+        is_devops = "devops" in target_lower
+        return {
+            "mckinsey": "Senior DevOps Engineer" if is_devops else "Senior Platform Engineer",
+            "uber": "DevOps Engineer" if is_devops else "Platform Engineer",
+            "kpmg": "Software Engineer",
+            "trigent": "Associate Developer",
+        }
+    return {
+        "mckinsey": "Senior Software Engineer",
+        "uber": "Software Engineer",
+        "kpmg": "Software Engineer",
+        "trigent": "Associate Software Engineer",
+    }
+
+
+def clean_headline_title(title: str, target_role: str = "") -> str:
+    """Normalize a headline to a clean, standard human market title (<= 4 words)."""
+    if not title:
+        return "Software Engineer"
+    t = str(title).strip()
+    t = re.sub(r"\s*\([^)]*\)", "", t).strip()
+    if "—" in t or " – " in t or " - " in t:
+        parts = [p.strip() for p in re.split(r"\s*(?:—|–|-)\s*", t) if p.strip()]
+        if len(parts) > 1 and any(kw in parts[1].lower() for kw in ("backend", "full stack", "fullstack", "platform", "data", "qa", "frontend", "ai", "cloud")):
+            cand = parts[1]
+            if "/" in cand:
+                cand = cand.split("/")[0].strip()
+            if not cand.lower().endswith(("engineer", "developer")):
+                cand = f"{cand} Engineer"
+            t = cand
+        else:
+            t = parts[0]
+    for sep in ("/", "|"):
+        if sep in t:
+            t = t.split(sep)[0].strip()
+    words = t.split()
+    if len(words) > 4:
+        t = " ".join(words[:4])
+    return t.rstrip(" |/-,:;").strip() or "Software Engineer"
+
+
 def default_role_title_for_prompt_family(blueprint_key: str, prompt_family_key: str) -> str:
     family_defaults = DEFAULT_ROLE_TITLES_BY_PROMPT_FAMILY.get(
         prompt_family_key,
@@ -3812,6 +3984,10 @@ def default_role_title_for_analysis(blueprint_key: str, analysis_payload: dict |
     combined = f"{role_family} {target_role}"
     if "integration" in combined and prompt_family_key == "software_engineering":
         return INTEGRATION_ROLE_FAMILY_DEFAULT_TITLES.get(blueprint_key, "Software Engineer")
+    if role_family or target_role:
+        ladder = resolve_career_progression_titles(role_family, target_role)
+        if blueprint_key in ladder:
+            return ladder[blueprint_key]
     return default_role_title_for_prompt_family(blueprint_key, prompt_family_key)
 
 
@@ -4604,7 +4780,7 @@ def call_openai_structured_output(
     if temperature is not None and model.startswith("gpt-4o"):
         payload["temperature"] = temperature
 
-    if reasoning_effort and model.startswith("gpt-5"):
+    if reasoning_effort and model.startswith(("gpt-5", "gpt-6")):
         payload["reasoning"] = {"effort": reasoning_effort}
     if background:
         payload["background"] = True
@@ -4669,7 +4845,7 @@ def call_openai_text_output(
     if temperature is not None and model.startswith("gpt-4o"):
         payload["temperature"] = temperature
 
-    if reasoning_effort and model.startswith("gpt-5"):
+    if reasoning_effort and model.startswith(("gpt-5", "gpt-6")):
         payload["reasoning"] = {"effort": reasoning_effort}
     response_payload = _post_openai_payload(
         api_key=api_key,
@@ -5384,7 +5560,7 @@ def validate_final_synthesis_payload(
     analysis_payload: dict,
 ) -> list[str]:
     order_key = skill_category_order_key_for_analysis(analysis_payload)
-    ordered_categories = skill_category_order_for_key(order_key)
+    ordered_categories = skill_category_order_for_key(order_key, analysis_payload)
     normalized_skills = normalize_skills_for_order(synthesis_payload, ordered_categories)
     issues = validate_title_summary_payload(synthesis_payload, analysis_payload)
     issues.extend(validate_skills_only_payload(normalized_skills, analysis_payload))
@@ -5762,7 +5938,7 @@ def generate_resume_core_from_analysis(
         reasoning_effort="low",
     )
     order_key = skill_category_order_key_for_analysis(analysis_payload)
-    ordered_categories = skill_category_order_for_key(order_key)
+    ordered_categories = skill_category_order_for_key(order_key, analysis_payload)
     raw_payload["updated_skills"] = normalize_skills_for_order(
         {"updated_skills": raw_payload.get("updated_skills", [])},
         ordered_categories,
@@ -5836,7 +6012,7 @@ def generate_skills_from_analysis(
     compact_analysis = compact_analysis_for_generation(analysis_payload)
     prompt_family_key = prompt_family_key_for_analysis(analysis_payload)
     order_key = skill_category_order_key_for_analysis(analysis_payload)
-    ordered_categories = skill_category_order_for_key(order_key)
+    ordered_categories = skill_category_order_for_key(order_key, analysis_payload)
     profile = candidate_profile if isinstance(candidate_profile, dict) else profile_for_resume_mode(resume_mode=resume_mode)
     profile = profile_with_resume_context(profile, load_base_resume())
     candidate_evidence = candidate_generation_context(profile)
@@ -5981,7 +6157,7 @@ def refine_core_sections(
     compact_analysis = compact_analysis_for_generation(analysis_payload)
     current_core = merge_core_sections(title_summary_payload, skills_payload)
     order_key = skill_category_order_key_for_analysis(analysis_payload)
-    ordered_categories = skill_category_order_for_key(order_key)
+    ordered_categories = skill_category_order_for_key(order_key, analysis_payload)
     blueprints = filter_blueprints_by_enabled_keys(
         current_experience_blueprints(),
         (experience_payload or {}).get("_enabled_experience_keys"),
@@ -6045,7 +6221,7 @@ def generate_final_synthesis_from_analysis(
 ) -> dict:
     compact_analysis = compact_analysis_for_generation(analysis_payload)
     order_key = skill_category_order_key_for_analysis(analysis_payload)
-    ordered_categories = skill_category_order_for_key(order_key)
+    ordered_categories = skill_category_order_for_key(order_key, analysis_payload)
     preliminary_skills = normalize_skills_for_order(preliminary_skills_payload, ordered_categories)
     experience_by_key = combined_experience_payload.get("experience") or {}
     complete_experience = {
@@ -6072,6 +6248,17 @@ def generate_final_synthesis_from_analysis(
     append_revision_context_to_prompt(user_parts, revision_context)
     if prompt_family_key_for_analysis(analysis_payload) == data_center_resume.CATEGORY:
         user_parts.append("Actual candidate education:\n" + json.dumps(load_base_resume().get("education", [])))
+    ladder = resolve_career_progression_titles(
+        str((analysis_payload or {}).get("role_family", "")),
+        str((analysis_payload or {}).get("target_role", "")),
+    )
+    synthesis_blueprints = []
+    for bp in active_blueprints:
+        cloned = dict(bp)
+        if bp.get("key") in ladder and (analysis_payload.get("role_family") or analysis_payload.get("target_role")):
+            cloned["default_title"] = ladder[bp["key"]]
+        synthesis_blueprints.append(cloned)
+
     synthesis_request = dict(
         api_key=api_key,
         model=model,
@@ -6083,7 +6270,7 @@ def generate_final_synthesis_from_analysis(
         ),
         user_prompt="\n\n".join(user_parts),
         schema_name="resume_final_synthesis",
-        schema=ai_final_synthesis_schema(ordered_categories, active_blueprints),
+        schema=ai_final_synthesis_schema(ordered_categories, synthesis_blueprints),
         max_output_tokens=with_output_headroom(3000, MEDIUM_OUTPUT_HEADROOM),
         request_timeout_seconds=timeout_seconds,
         reasoning_effort=reasoning_effort,
@@ -6100,8 +6287,18 @@ def generate_final_synthesis_from_analysis(
     result["updated_title"] = str(result.get("updated_title", "")).strip()
     result["updated_summary"] = str(result.get("updated_summary", "")).strip()
     result["updated_skills"] = normalized_skills["updated_skills"]
+    model_titles = result.get("experience_titles") or {}
+    ladder = resolve_career_progression_titles(
+        str((analysis_payload or {}).get("role_family", "")),
+        str((analysis_payload or {}).get("target_role", "")),
+    )
     result["experience_titles"] = {
-        blueprint["key"]: str(blueprint.get("default_title") or (result.get("experience_titles") or {}).get(blueprint["key"], "")).strip()
+        blueprint["key"]: str(
+            model_titles.get(blueprint["key"])
+            or ladder.get(blueprint["key"])
+            or blueprint.get("default_title")
+            or ""
+        ).strip()
         for blueprint in active_blueprints
     }
     return result
@@ -6814,7 +7011,7 @@ def _legacy_validate_resume_quality_audit_result(
     change_fraction = 0.0
     if proposal is not None:
         order_key = skill_category_order_key_for_analysis(analysis_payload)
-        ordered_categories = skill_category_order_for_key(order_key)
+        ordered_categories = skill_category_order_for_key(order_key, analysis_payload)
         raw_categories = [str(entry.get("category", "")).strip() for entry in proposal.get("updated_skills", [])]
         expected_categories = [category for category in ordered_categories if category in raw_categories]
         if raw_categories != expected_categories:
@@ -6926,7 +7123,7 @@ def _legacy_generate_resume_quality_audit(
     max_change_fraction: float = RESUME_QUALITY_AUDIT_MAX_CHANGE_FRACTION,
 ) -> dict:
     order_key = skill_category_order_key_for_analysis(analysis_payload)
-    ordered_categories = skill_category_order_for_key(order_key)
+    ordered_categories = skill_category_order_for_key(order_key, analysis_payload)
     user_parts = [
         "Active experience structure (immutable metadata and stable role keys; anchors are broad narrative guidance, not verified achievement evidence):",
         json.dumps(active_blueprints, ensure_ascii=False, separators=(",", ":")),
@@ -10061,7 +10258,7 @@ def merge_profile_docs(base: dict, override: dict | None) -> dict:
         if field in override:
             merged[field] = copy.deepcopy(override[field])
 
-    for field in ("projects", "certifications"):
+    for field in ("projects", "certifications", "work_project_stories"):
         if field in override and isinstance(override.get(field), list):
             merged[field] = override.get(field)
 
@@ -10170,6 +10367,10 @@ def current_experience_blueprints(profile: dict | None = None, resume_mode: str 
                 merged["bullet_min"], merged["bullet_max"] = 4, 5
             elif blueprint_index == 1:
                 merged["bullet_min"], merged["bullet_max"] = 3, 4
+        stories = [story for story in active_profile.get("work_project_stories", [])
+                   if isinstance(story, dict) and story.get("role_key") == blueprint["key"]]
+        if stories:
+            merged["work_project_stories"] = copy.deepcopy(stories)
         blueprints.append(merged)
     return blueprints
 
@@ -10616,6 +10817,8 @@ def normalize_profile(payload: dict) -> dict:
         "projects": normalized_projects,
         "certifications": [str(item).strip() for item in certifications if str(item).strip()],
         "experience_history": normalized_history,
+        **({"work_project_stories": resume_story_tailoring.normalize_profile_stories(payload["work_project_stories"])}
+           if "work_project_stories" in payload else {}),
         **{field: copy.deepcopy(payload[field]) for field in PROFILE_CONTEXT_FIELDS if field in payload},
     }
 
@@ -10777,11 +10980,14 @@ def extension_generation_worker_count(value: str | None = None) -> int:
     return max(1, min(worker_count, 4))
 
 
-def experience_blueprints_from_snapshot(draft: dict) -> list[dict]:
+def experience_blueprints_from_snapshot(draft: dict, *, refresh: bool = False) -> list[dict]:
     profile = draft.get("profile_snapshot") or {}
     if profile.get("resume_category") == data_center_resume.CATEGORY:
         return current_experience_blueprints(profile)
     resume_mode = normalize_resume_mode(draft.get("resume_mode"))
+    if refresh:
+        current_profile = profile_for_resume_mode(resume_mode=resume_mode)
+        profile = refresh_profile_evidence(profile, current_profile)
     history = draft.get("experience_history_snapshot") if isinstance(draft.get("experience_history_snapshot"), list) else []
     profile_history = profile.get("experience_history", [])
     history = copy.deepcopy(history or profile_history)
@@ -10789,7 +10995,10 @@ def experience_blueprints_from_snapshot(draft: dict) -> list[dict]:
         matches = [entry for entry in profile_history if isinstance(entry, dict) and entry.get("key") == saved.get("key") and role_matches(saved, entry)]
         if len(matches) == 1:
             for field, value in role_evidence(matches[0]).items():
-                saved.setdefault(field, copy.deepcopy(value))
+                if refresh:
+                    saved[field] = copy.deepcopy(value)
+                else:
+                    saved.setdefault(field, copy.deepcopy(value))
     hydrated = profile_with_resume_context({**profile, "experience_history": history}, load_base_resume())
     history = hydrated.get("experience_history", [])
     by_key = {
@@ -10822,6 +11031,10 @@ def experience_blueprints_from_snapshot(draft: dict) -> list[dict]:
                 merged["bullet_min"], merged["bullet_max"] = 4, 5
             elif blueprint_index == 1:
                 merged["bullet_min"], merged["bullet_max"] = 3, 4
+        stories = [story for story in profile.get("work_project_stories", [])
+                   if isinstance(story, dict) and story.get("role_key") == blueprint["key"]]
+        if stories:
+            merged["work_project_stories"] = copy.deepcopy(stories)
         blueprints.append(merged)
     return blueprints
 
@@ -11009,7 +11222,7 @@ def run_extension_generation_task(task: dict) -> None:
 
         resume_mode = normalize_resume_mode(draft.get("resume_mode"))
         enabled_keys = normalize_enabled_experience_keys(draft.get("enabled_experience_keys"))
-        blueprints = filter_blueprints_by_enabled_keys(experience_blueprints_from_snapshot(draft), enabled_keys)
+        blueprints = filter_blueprints_by_enabled_keys(experience_blueprints_from_snapshot(draft, refresh=True), enabled_keys)
 
         analysis_payload = draft.get("analysis") or {}
         if analysis_payload and target_work_issues(analysis_payload, draft["job_description"]):
@@ -11123,14 +11336,16 @@ def run_extension_generation_task(task: dict) -> None:
             nonlocal stage
             stage = next_stage
             generation_metadata["jd_only_checkpoint"] = state
-            status = "reviewing" if next_stage == "jd_review" else "generating_core" if next_stage.startswith("jd_plan") or next_stage in {"jd_core", "jd_targeting"} else "generating_experience"
+            status = "reviewing" if next_stage == "jd_review" else "generating_core" if next_stage.startswith("jd_plan") or next_stage in {"jd_core", "jd_targeting", "jd_story_selection", "jd_story_routing", "jd_story_requirements", "jd_story_decision"} else "generating_experience"
             extension_drafts.checkpoint(task_id, draft_id, next_stage, {
                 "status": status, "source_metadata": copy.deepcopy(generation_metadata)})
 
         result = run_extension_ai_stage(lambda: generate_jd_only_resume(
             draft["job_description"], blueprints, resume_mode,
             skill_order_key=skill_category_order_key_for_analysis(analysis_payload),
-            saved_state=generation_metadata.get("jd_only_checkpoint"), checkpoint=generation_progress))
+            candidate_skills=(draft.get("profile_snapshot") or {}).get("technical_skills"),
+            saved_state=generation_metadata.get("jd_only_checkpoint"), checkpoint=generation_progress,
+            role_title=draft.get("role_title") or analysis_payload.get("target_role")))
         analysis_payload = {**analysis_payload, "_generation_method": "jd_only",
                             "_resume_mode": resume_mode, "_jd_only_plan": result["plan"],
                             "_jd_only_targeting": result.get("targeting_assessment", {})}
@@ -11245,7 +11460,10 @@ def generate_extension_pdf(draft: dict, *, preserve_docx: bool = False) -> dict:
         raise ValueError("Resume content is required.")
     resume = draft_resume_snapshot(draft)
     if (draft.get('analysis') or {}).get('_generation_method') == 'jd_only' or (draft.get('audit_result') or {}).get('generation_method') == 'jd_only':
-        writing_errors = jd_experiment.bullet_writing_issues(resume)
+        protected = ((draft.get("analysis") or {}).get("_jd_only_plan") or {}).get("_story_tailoring", {}).get("protected", {})
+        writing_errors = jd_experiment.bullet_writing_issues(resume_story_tailoring.export_subject(resume, protected))
+        if protected:
+            resume["_protected_story_bullets"] = protected
         if writing_errors:
             raise ValueError('Resume writing rules failed before export: ' + ' | '.join(writing_errors[:4]))
         resume['_writing_policy_version'] = jd_experiment.WRITING_POLICY_VERSION
@@ -12477,6 +12695,71 @@ def resolve_extension_audit(draft_id: str):
         return jsonify({"success": False, "error": str(exc)}), 500
 
 
+def authorize_resume_library():
+    import hmac
+    expected = os.environ.get("SAVED_RESUME_READ_TOKEN", "")
+    return len(expected) >= 32 and hmac.compare_digest(request.headers.get("Authorization", ""), "Bearer " + expected)
+
+
+@app.route("/api/saved-resumes", methods=["GET"])
+def search_saved_resume_library():
+    if not authorize_resume_library():
+        return jsonify({"error": "Valid resume library read key required."}), 401
+    import saved_resumes
+    query = request.args.get("query", "").strip().lower()[:200]
+    rows = [row for row in saved_resumes.listing() if query in (row["company"] + " " + row["role"]).lower()][:50]
+    response = jsonify({"resumes": rows})
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.route("/api/saved-resumes/<resume_id>/download-link", methods=["GET"])
+def get_saved_resume_link(resume_id):
+    if not authorize_resume_library():
+        return jsonify({"error": "Valid resume library read key required."}), 401
+    import saved_resumes
+    try:
+        response = jsonify({"download_url": saved_resumes.download_url(resume_id), "expires_in_seconds": 300})
+        response.headers["Cache-Control"] = "no-store"
+        return response
+    except FileNotFoundError:
+        return jsonify({"error": "Saved resume not found."}), 404
+    except Exception:
+        return jsonify({"error": "Resume storage is unavailable. Try again later."}), 503
+
+
+@app.route("/api/extension/drafts/<draft_id>/save-resume", methods=["POST"])
+def save_generated_resume(draft_id):
+    import hmac
+    import saved_resumes
+    expected = os.environ.get("SAVED_RESUME_TOKEN", "")
+    if len(expected) < 32 or not hmac.compare_digest(request.headers.get("Authorization", ""), "Bearer " + expected):
+        return jsonify({"error": "Configure a valid resume storage access key."}), 401
+    draft = extension_drafts.get(draft_id)
+    if not draft:
+        return jsonify({"error": "Resume draft not found."}), 404
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "A JSON object is required."}), 400
+    if not data.get("download") and (draft.get("pdf_stale") or not draft.get("pdf_path") or draft.get("pdf_revision") != draft.get("resume_revision") or data.get("revision") != draft.get("resume_revision")):
+        return jsonify({"error": "Generate the latest PDF before saving."}), 409
+    try:
+        if data.get("download"):
+            import base64
+            matches = [r for r in saved_resumes.listing() if r["draft_id"] == draft_id]
+            if not matches:
+                return jsonify({"error": "Save this resume first."}), 404
+            if os.environ.get("R2_BUCKET_NAME"):
+                return jsonify({"success": True, "download_url": saved_resumes.download_url(matches[0]["id"])})
+            return jsonify({"success": True, "pdf": base64.b64encode(saved_resumes.download(matches[0]["id"]).read_bytes()).decode("ascii")})
+        saved = saved_resumes.save(draft, require_within_output(draft["pdf_path"]))
+        return jsonify({"success": True, "saved_resume": saved})
+    except (ValueError, PermissionError, FileNotFoundError):
+        return jsonify({"error": "Unable to save resume. Check storage capacity and the generated PDF."}), 400
+    except Exception:
+        return jsonify({"error": "Resume storage is unavailable. Try again later."}), 503
+
+
 @app.route("/api/extension/drafts/<draft_id>/pdf", methods=["POST"])
 def create_extension_pdf(draft_id: str):
     try:
@@ -13017,6 +13300,34 @@ jd_experiment_sessions: dict = {}
 jd_experiment_lock = threading.Lock()
 
 
+def _call_resume_choices(jd, questions):
+    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        raise ValueError("OPENAI_API_KEY is not configured")
+    response = _request_openai_json(
+        api_key=api_key, url=OPENAI_DECISIONS_API_URL, method="POST",
+        payload={"model": STORY_SELECTION_MODEL, "input": jd, "questions": questions},
+        request_timeout_seconds=OPENAI_RESUME_TIMEOUT_SECONDS,
+    )
+    return resume_story_tailoring.story_choice_ids(response, questions)
+
+
+def _call_job_family(jd):
+    try:
+        return _call_resume_choices(jd, [resume_story_tailoring.job_family_question()])["job_family"]
+    except (RuntimeError, ValueError) as exc:
+        raise AIStageError("jd_story_routing", f"Job family selection failed: {exc}") from exc
+
+
+def _call_story_selection(jd, index):
+    if not index:
+        return {}
+    try:
+        return _call_resume_choices(jd, resume_story_tailoring.story_choice_questions(index))
+    except (RuntimeError, ValueError) as exc:
+        raise AIStageError("jd_story_selection", f"Work story selection failed: {exc}") from exc
+
+
 def _jd_experiment_call(stage, schema, prompt, inputs):
     key = os.getenv("OPENAI_API_KEY", "").strip()
     if not key:
@@ -13024,13 +13335,15 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
     count = sum(int(r.get("bullet_min") or 0) for r in inputs.get("employment_headings_only", []))
     # Reasoning and JSON share the output budget. Size it for the selected roles,
     # rather than assuming a full four-role resume fits a small fixed allowance.
-    limit = {"plan": max(12000, 5000 + count * 350), "targeting": 5000,
+    limit = {"story_decision": 1200, "story_routing": 1200, "story_requirements": 1200, "plan": max(12000, 5000 + count * 350), "targeting": 5000,
              "draft": max(16000, 6000 + count * 650), "core": 6500,
-             "experience": max(10000, 3000 + count * 500), "repair": 8000, "review": 6000}[stage]
+             "experience": max(22000, 6000 + count * 1000), "repair": 8000, "review": 6000}[stage]
     retry_limit = min(36000, limit * 2)
     started = time.perf_counter()
     request_inputs = copy.deepcopy(inputs)
-    if "employment_headings_only" in request_inputs:
+    model = (STORY_DECISION_MODEL if stage in {"story_decision", "story_routing", "story_requirements"}
+             else SYNTHESIS_MODEL if stage in {"review", "targeting"} else RESUME_MODEL)
+    if "employment_headings_only" in request_inputs and "selected_story_sources" not in request_inputs:
         request_inputs["employment_headings_only"] = jd_experiment.headings_only(request_inputs["employment_headings_only"])
         contexts = jd_experiment.employer_project_contexts(request_inputs["employment_headings_only"])
         if contexts:
@@ -13046,7 +13359,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
         request_inputs.pop('review_targets', None)
     trace_id = uuid.uuid4().hex
     trace = {"id": trace_id, "stage": stage, "started_at": datetime.now(timezone.utc).isoformat(),
-             "model": SYNTHESIS_MODEL if stage in {"review", "targeting"} else RESUME_MODEL,
+             "model": model,
              "developer_prompt": prompt, "schema": schema, "inputs": request_inputs, "attempts": []}
 
     def save_trace():
@@ -13063,7 +13376,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
         save_trace()
         try:
             result = call_openai_structured_output(
-                api_key=key, model=SYNTHESIS_MODEL if stage in {"review", "targeting"} else RESUME_MODEL, temperature=RESUME_TEMPERATURE,
+                api_key=key, model=model, temperature=0 if stage in {"story_decision", "story_routing", "story_requirements"} else RESUME_TEMPERATURE,
                 developer_prompt=prompt, user_prompt=json.dumps(request_inputs, ensure_ascii=False),
                 schema_name="jd_experiment_" + stage, schema=schema,
                 max_output_tokens=budget,
@@ -13083,16 +13396,19 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
 
 
 def jd_only_audit_result(review, resume, notes=(), *, plan=None):
-    """Use the existing review UI; approval here assesses writing, not facts."""
+    """Use the existing review UI for writing checks and qualification gaps."""
+    story_mode = bool((plan or {}).get("_story_tailoring"))
+    provenance_note = (" Tailoring used the selected employer stories and saved evidence."
+                       if story_mode else " Project details, technologies and measurements are proposed examples; confirm them against your actual work before use.")
     findings = [f for f in review.get("findings", []) if f.get("severity") != "advisory"]
     advisory = [f for f in review.get("findings", []) if f.get("severity") == "advisory"]
     return {
         "schema_version": RESUME_QUALITY_AUDIT_SCHEMA_VERSION,
         "decision": "manual_attention" if findings else "approved",
-        "generation_method": "jd_only", "assumptions_unverified": True,
+        "generation_method": "jd_only", "assumptions_unverified": not story_mode,
         "base_hash": canonical_json_hash(resume),
         "review_summary": (str(review.get("summary") or "JD-based writing review complete.")
-                           + " Project details, technologies and measurements are proposed examples; confirm them against your actual work before use."),
+                           + provenance_note),
         "manual_findings": [{"id": f"jd-{i}",
                              "path": f"experience.{f['role_key']}.bullets.{f['bullet_number'] - 1}"
                              if f.get("role_key") and f.get("bullet_number", 0) > 0 else "",
@@ -13101,6 +13417,9 @@ def jd_only_audit_result(review, resume, notes=(), *, plan=None):
         "non_blocking_gaps": ([{"kind": "qualification_gap", "gap": "Specialist experience", "impact": (plan or {})['career_alignment']['gap']}]
                               if (plan or {}).get('career_alignment', {}).get('support_status') == 'unestablished'
                               and (plan or {}).get('career_alignment', {}).get('gap') else [])
+                             + [{"kind": "qualification_gap", "gap": "Required technology",
+                                 "impact": "The job names " + name + " as required; selected experience does not establish it."}
+                                for name in (plan or {}).get("_story_tailoring", {}).get("platform_skill_profile", {}).get("missing_required_tools", [])]
                              + ([{"kind": "numerical_target", "gap": "Numerical evidence", "impact": n} for n in notes]
                               + [{"kind": "review_note", "gap": "Writing suggestion", "impact": f.get("issue", "")} for f in advisory]),
         "changes": {}, "review_groups": [],
@@ -13108,15 +13427,27 @@ def jd_only_audit_result(review, resume, notes=(), *, plan=None):
 
 
 def review_jd_only_resume(jd, analysis, resume, blueprints, *, repair=False):
+    plan = analysis.get("_jd_only_plan") or {}
+    story_context = plan.get("_story_tailoring")
+    review_roles = [role for role in blueprints
+                    if story_context is None or role["key"] not in story_context["protected"]]
     draft = {"headline": resume["updated_title"], "summary": resume["updated_summary"],
              "skills": copy.deepcopy(resume["updated_skills"]), "experience": {
                  key: {"title": entry['title'], "bullets": [{"text": text, "contribution_number": i}
                                    for i, text in enumerate(entry["bullets"], 1)]}
-                 for key, entry in resume["experience"].items()}}
-    inputs = {"job_description": jd, "checked_plan": analysis.get("_jd_only_plan") or {},
+                 for key, entry in resume["experience"].items()
+                 if story_context is None or key not in story_context["protected"]}}
+    inputs = {"job_description": jd, "checked_plan": {key: value for key, value in plan.items() if key != "_story_tailoring"},
               "targeting_assessment": analysis.get("_jd_only_targeting") or {},
               "resume_mode_context": jd_experiment.mode_context(analysis.get("_resume_mode", "professional")),
-              "employment_headings_only": jd_experiment.headings_only(blueprints)}
+              "employment_headings_only": jd_experiment.headings_only(review_roles)}
+    if story_context is not None:
+        inputs["selected_story_sources"] = story_context["sources"]
+        inputs.update(resume_story_tailoring.story_handoff(story_context, inputs["resume_mode_context"]))
+        inputs["additional_skill_evidence"] = resume_story_tailoring.additional_skill_evidence(story_context, jd)
+        groups = story_context.get("platform_skill_profile", {}).get("groups")
+        if groups:
+            inputs["ordered_skill_categories"] = list(groups)
     state = {}
     def write(extra):
         findings = extra.get("review_findings")
@@ -13125,34 +13456,49 @@ def review_jd_only_resume(jd, analysis, resume, blueprints, *, repair=False):
         if findings:
             jd_experiment.validate_dispositions(patch, findings)
         revised = jd_experiment.apply_repairs(current, patch)
+        if story_context is not None:
+            revised = resume_story_tailoring.normalize_prose(revised, story_context)
         errors = jd_experiment.resume_text_issues(revised) + jd_experiment.bullet_writing_issues(revised)
+        if story_context is not None:
+            errors.extend(resume_story_tailoring.claim_issues(revised, story_context, _numeric_tokens))
         for change in patch["changes"]:
             if change["target"] != "bullet":
                 continue
             key = change["role_key"]
-            role = next(r for r in blueprints if r["key"] == key)
+            role = next(r for r in review_roles if r["key"] == key)
             bullet = copy.deepcopy(change["replacement"])
             bullet["contribution_number"] = 1
             check = {**revised, "experience": {key: {"bullets": [bullet]}}}
-            errors.extend(jd_experiment.draft_issues(check, {}, [{**role, "bullet_min": 1}], _numeric_tokens)[0])
+            if story_context is not None:
+                errors.extend(resume_story_tailoring.claim_issues(check, story_context, _numeric_tokens, check_workflow_ai=False))
+            errors.extend(jd_experiment.draft_issues(
+                check, {}, [{**role, "bullet_min": 1}], _numeric_tokens,
+                source_measurements=story_context is not None)[0])
         state["last_repair_patch"] = patch
         # Existing unchanged prose has no typed measurement records. Only new
         # replacements are checked for metadata consistency; goal notes still
         # count all visible quantities.
-        _, notes = jd_experiment.draft_issues(revised, {}, blueprints, _numeric_tokens)
+        _, notes = jd_experiment.draft_issues(
+            revised, {}, review_roles, _numeric_tokens, source_measurements=story_context is not None)
         return revised, errors, notes
     if repair:
         revised, review, notes = coordinate_jd_writing_review(inputs, draft, write, lambda stage: None, state, [])
     else:
+        review_prompt = jd_experiment.REVIEW_PROMPT
+        if story_context is not None:
+            review_prompt = (resume_story_tailoring.WRITING_PROMPTS["review"]
+                             + resume_story_tailoring.family_prompt_suffix("review", inputs))
         review = _jd_experiment_call("review", jd_experiment.review_schema(draft),
-            jd_experiment.REVIEW_PROMPT + "\n" + jd_experiment.REVIEW_COORDINATION,
+            review_prompt + "\n" + jd_experiment.REVIEW_COORDINATION,
             {**inputs, "assembled_draft": jd_experiment.review_text_view(draft), "review_targets": jd_experiment.review_targets(draft)})
         review = jd_experiment.identify_findings(review, draft)
         revised, notes = draft, []
     canonical = {"updated_title": revised["headline"], "updated_summary": revised["summary"],
                  "updated_skills": normalize_updated_skills(revised["skills"]), "experience": {
-                     key: {"title": entry.get("title", resume["experience"][key]["title"]), "bullets": [b["text"] for b in entry["bullets"]]}
-                     for key, entry in revised["experience"].items()}}
+                     key: ({"title": revised["experience"][key].get("title", entry["title"]),
+                            "bullets": [b["text"] for b in revised["experience"][key]["bullets"]]}
+                           if key in revised["experience"] else copy.deepcopy(entry))
+                     for key, entry in resume["experience"].items()}}
     errors, _ = validate_updated_content(format_generated_resume_text(canonical, blueprints))
     if errors:
         raise ValueError("Reviewed resume needs revision: " + " | ".join(errors[:3]))
@@ -13167,16 +13513,25 @@ def coordinate_jd_writing_review(review_base, draft, write, progress, state, not
     roles = review_base["employment_headings_only"]
     categories = review_base.get("ordered_skill_categories") or ALLOWED_SKILL_CATEGORIES
     saved = jd_experiment.resume_review_ids.snapshot(draft)
+    review_rules = jd_experiment.DRAFT_PROMPT
+    review_prompt = jd_experiment.REVIEW_PROMPT
+    if "selected_story_sources" in review_base:
+        review_rules = resume_story_tailoring.WRITING_PROMPTS["experience"]
+        review_prompt = resume_story_tailoring.WRITING_PROMPTS["review"]
     review_inputs = {**review_base, "review_contract": "typed_ids_v1", "snapshot_id": saved['snapshot_id'],
                     "review_items": saved['items'], "numerical_goal_notes": notes,
-                    "writing_rules": jd_experiment.DRAFT_PROMPT,
+                    "writing_rules": review_rules,
                     # Kept only for local stored-response compatibility; the
                     # live request boundary strips this duplicate text view.
                     "assembled_draft": jd_experiment.review_text_view(draft)}
     state['review_snapshot_id'] = saved['snapshot_id']
     progress("jd_review")
-    raw = _jd_experiment_call("review", jd_experiment.review_apply_schema(roles, draft, categories),
-        jd_experiment.REVIEW_PROMPT + "\n" + jd_experiment.REVIEW_APPLY_PROMPT, review_inputs)
+    review_prompt += "\n" + jd_experiment.REVIEW_APPLY_PROMPT
+    if "selected_story_sources" in review_base:
+        review_prompt += resume_story_tailoring.family_prompt_suffix("review", review_base)
+    raw = _jd_experiment_call("review", jd_experiment.review_apply_schema(
+        roles, draft, categories, source_measurements="selected_story_sources" in review_base),
+        review_prompt, review_inputs)
     patch, review = jd_experiment.decode_review_response(raw, saved, draft)
     if patch['changes']:
         revised, errors, notes = write({"previous_draft": draft, "review_patch": patch})
@@ -13191,16 +13546,31 @@ def coordinate_jd_writing_review(review_base, draft, write, progress, state, not
     return draft, review, notes
 
 
-def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, *, saved_state=None, checkpoint=None, skill_order_key=None):
-    """One source-free workflow shared by Generate Resume in both clients."""
+def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, *, saved_state=None, checkpoint=None, skill_order_key=None, candidate_skills=None, role_title=None):
+    """Shared JD resume generation for the web and extension."""
+    if not role_title and isinstance(revision_context, dict):
+        role_title = revision_context.get("role_title")
+    if role_title and not jd.strip().lower().startswith(str(role_title).strip().lower()) and "target role title:" not in jd.lower()[:200]:
+        jd = f"Target Role Title: {str(role_title).strip()}\n\n{jd}"
     roles = jd_experiment.headings_only(blueprints)
     if not roles:
         raise ValueError("Select at least one employment heading.")
     mode = jd_experiment.mode_context(normalize_resume_mode(resume_mode))
     inputs = {"job_description": jd, "employment_headings_only": roles, "resume_mode_context": mode}
+    if role_title:
+        inputs["target_role_title"] = str(role_title).strip()
     contexts = jd_experiment.employer_project_contexts(roles)
     if contexts:
         inputs["employer_project_contexts"] = contexts
+    all_roles = roles
+    story_enabled = os.getenv("RESUME_STORY_TAILORING", "1").strip().lower() in {"1", "true"}
+    if story_enabled:
+        catalog = resume_story_tailoring.candidate_catalog(
+            resume_story_tailoring.load_catalog(), blueprints, contexts)
+        story_enabled = (
+            any(story["id"].startswith("profile:") for story in catalog["stories"])
+            or set(contexts) == {role["key"] for role in roles}
+        )
     revision = (revision_context or {}).get("revision_request", "")
     if revision:
         inputs["requested_revision"] = str(revision)[:AI_REVISION_REQUEST_MAX_CHARS]
@@ -13212,6 +13582,13 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
                          "writing_policy_version": jd_experiment.WRITING_POLICY_VERSION,
                          "planning_policy_version": jd_experiment.PLANNING_POLICY_VERSION,
                          "inputs": inputs, "skill_order_key": skill_order_key}
+    if story_enabled:
+        fingerprint_input["story_policy"] = {
+            "candidate_skills": candidate_skills or [],
+            "version": resume_story_tailoring.POLICY_VERSION, "catalog": catalog,
+            "decisions_model": STORY_SELECTION_MODEL, "requirements_model": STORY_DECISION_MODEL,
+            "evidence": {role["key"]: resume_story_tailoring.saved_role(role) for role in blueprints},
+        }
     fingerprint = canonical_json_hash(fingerprint_input)
     state = copy.deepcopy(saved_state or {})
     if state.get("fingerprint") != fingerprint:
@@ -13227,19 +13604,108 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
         if checkpoint:
             checkpoint(stage, copy.deepcopy(state))
 
+    story_context = None
+    plan_prompt = jd_experiment.PLAN_PROMPT
+    targeting_prompt = jd_experiment.TARGETING_PROMPT
+    core_prompt = jd_experiment.grouped_writing_prompt("core")
+    experience_prompt = jd_experiment.grouped_writing_prompt("experience")
+    repair_prompt_base = jd_experiment.REPAIR_PROMPT
+    if story_enabled:
+        index = resume_story_tailoring.story_index(catalog, (role["key"] for role in all_roles))
+        decision = state.get("story_decision")
+        if decision is None:
+            if "job_family" not in state:
+                progress("jd_story_routing")
+                routing_input = f"Target Role Title: {role_title}\n\n{jd}" if role_title and not jd.strip().lower().startswith(str(role_title).lower()) else jd
+                state["job_family"] = _call_job_family(routing_input)
+                progress("jd_story_routing")
+            if "story_selection" not in state:
+                selection_scope = resume_story_tailoring.decision_for_selected_family(state["job_family"], jd, index, {})
+                eligible = resume_story_tailoring.story_selection_index(selection_scope, index)
+                progress("jd_story_selection")
+                state["story_selection"] = _call_story_selection(jd, eligible)
+                progress("jd_story_selection")
+            requirement_request = resume_story_tailoring.stack_requirement_request(jd)
+            if requirement_request and "stack_requirement" not in state:
+                progress("jd_story_requirements")
+                state["stack_requirement"] = _jd_experiment_call("story_requirements", *requirement_request)
+            decision = resume_story_tailoring.decision_for_selected_family(
+                state["job_family"], jd, index, state["story_selection"], state.get("stack_requirement"))
+
+        state["story_decision"] = decision
+        progress("jd_story_decision")
+        story_context = resume_story_tailoring.resolve(decision, catalog, blueprints, index, jd=jd)
+        story_context["skill_evidence"] = candidate_skills or []
+        roles = [role for role in all_roles if role["key"] in story_context["sources"]]
+        inputs.pop("employer_project_contexts", None)
+        active_route = resume_story_tailoring.generation_route(decision)
+        inputs.update(employment_headings_only=roles, selected_story_sources=story_context["sources"],
+                      story_family=decision["family"], generation_route=active_route,
+                      stack_years_jd_quote=decision["stack_quote"], ai_focus=decision.get("ai_focus", ""))
+        inputs.update(resume_story_tailoring.story_handoff(story_context, mode))
+        plan_prompt = resume_story_tailoring.PLAN_PROMPT + resume_story_tailoring.family_prompt_suffix("plan", inputs)
+        targeting_prompt = resume_story_tailoring.TARGETING_PROMPT + resume_story_tailoring.family_prompt_suffix("targeting", inputs)
+        core_prompt = resume_story_tailoring.WRITING_PROMPTS["core"] + resume_story_tailoring.family_prompt_suffix("core", inputs)
+        experience_prompt = resume_story_tailoring.WRITING_PROMPTS["experience"] + resume_story_tailoring.family_prompt_suffix("experience", inputs)
+        repair_prompt_base = resume_story_tailoring.WRITING_PROMPTS["repair"] + resume_story_tailoring.family_prompt_suffix("repair", inputs)
+
+    planning_inputs = inputs
+    if story_context is not None and (qa_evidence := resume_story_tailoring.protected_qa_evidence(story_context)):
+        planning_inputs = {**inputs, "protected_qa_evidence": qa_evidence}
+
+    def bound_plan(plan):
+        if story_context is not None:
+            decision = state.get("story_decision") or story_context.get("decision") or {}
+            route = resume_story_tailoring.generation_route(decision) if decision else inputs.get("generation_route") or ""
+            software_specialty = decision.get("software_specialty") or inputs.get("software_specialty") or ""
+            target_role = (inputs.get("targeting_assessment") or {}).get("target_role") or role_title or ""
+            tailored_routes = {"software_qa", "data_engineering", "power_platform", "d365_other", "d365_sales", "d365_customer_service", "d365_field_service", "data_science", "security_engineering", "platform_systems", "analyst_business", "analyst_data", "analyst_marketing"}
+            specialized_terms = ("frontend", "front-end", "front end", "backend", "back-end", "back end", "full stack", "full-stack", "fullstack", "qa", "test", "quality", "assurance", "data", "mobile", "ios", "android", "analyst")
+            is_specialized = bool(software_specialty) or (bool(role_title) and (route in tailored_routes or any(w in str(target_role).lower() for w in specialized_terms)))
+            ladder = resolve_career_progression_titles(route, target_role, specialty=software_specialty) if is_specialized else {}
+            for key, source in story_context["sources"].items():
+                current_title = plan.get("experience", {}).get(key, {}).get("title")
+                if is_specialized and key in ladder:
+                    if not current_title or current_title == source.get("historical_title"):
+                        plan.setdefault("experience", {}).setdefault(key, {})["title"] = ladder[key]
+                elif source.get("historical_title") and key in plan.get("experience", {}):
+                    plan["experience"][key]["title"] = source["historical_title"]
+            if state["story_decision"]["stack_quote"]:
+                decision = state["story_decision"]
+                plan["career_alignment"] = {
+                    "specialization": decision["stack_name"],
+                    "requires_sustained_specialization": True,
+                    "support_status": "unestablished",
+                    "gap": "The supplied stories do not establish the required years: " + decision["stack_quote"],
+                }
+            elif inputs.get("generation_route") == "software_qa" and "career_alignment" in plan:
+                alignment = plan["career_alignment"]
+                alignment["requires_sustained_specialization"] = False
+                alignment["support_status"] = "not_required"
+        return plan
+
+    def check_draft(draft):
+        errors, notes = jd_experiment.draft_issues(
+            draft, plan, roles, _numeric_tokens, check_writing=True, source_measurements=story_context is not None)
+        if story_context is not None:
+            errors.extend(resume_story_tailoring.claim_issues(
+                draft, story_context, _numeric_tokens, check_workflow_ai=False))
+        return errors, notes
+
     plan = state.get("plan") or state.get("pending_plan")
     if not plan:
         progress("jd_plan")
-        plan = _jd_experiment_call("plan", jd_experiment.plan_schema(roles, jd), jd_experiment.PLAN_PROMPT, inputs)
-    plan = jd_experiment.ensure_plan_titles(jd_experiment.normalize_plan(plan, jd), roles)
+        plan = _jd_experiment_call("plan", resume_story_tailoring.qa_bound_plan_schema(roles, jd, planning_inputs),
+                                   plan_prompt, planning_inputs)
+    plan = bound_plan(jd_experiment.ensure_plan_titles(jd_experiment.normalize_plan(plan, jd), roles))
     issues = jd_experiment.plan_issues(plan, roles, jd)
     if issues:
         state["pending_plan"] = copy.deepcopy(plan)
         state["plan_issues"] = issues
         progress("jd_plan_repair")
-        plan = _jd_experiment_call("plan", jd_experiment.plan_schema(roles, jd), jd_experiment.PLAN_PROMPT,
-                                   {**inputs, "previous_plan": plan, "repair_issues": issues})
-        plan = jd_experiment.ensure_plan_titles(jd_experiment.normalize_plan(plan, jd), roles)
+        plan = _jd_experiment_call("plan", resume_story_tailoring.qa_bound_plan_schema(roles, jd, planning_inputs),
+                                   plan_prompt, {**planning_inputs, "previous_plan": plan, "repair_issues": issues})
+        plan = bound_plan(jd_experiment.ensure_plan_titles(jd_experiment.normalize_plan(plan, jd), roles))
         issues = jd_experiment.plan_issues(plan, roles, jd)
     if issues:
         state["pending_plan"] = copy.deepcopy(plan)
@@ -13251,9 +13717,12 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
     state["plan"] = copy.deepcopy(plan)
     if not state.get("targeting_assessment"):
         progress("jd_targeting")
-        targeting = _jd_experiment_call("targeting", jd_experiment.targeting_schema(roles, jd, plan), jd_experiment.TARGETING_PROMPT,
-                                       {**inputs, "proposed_plan": plan})
-        plan, assessment = jd_experiment.apply_targeting_check(plan, targeting, jd)
+        bind_to_plan = story_context is not None
+        targeting = _jd_experiment_call(
+            "targeting", jd_experiment.targeting_schema(roles, jd, plan, bind_to_plan=bind_to_plan),
+            targeting_prompt, {**planning_inputs, "proposed_plan": plan})
+        plan, assessment = jd_experiment.apply_targeting_check(plan, targeting, jd, bind_to_plan=bind_to_plan)
+        plan = bound_plan(plan)
         issues = jd_experiment.plan_issues(plan, roles, jd)
         if issues:
             raise AIStageError("analysis", "Targeted project plan needs revision: " + " | ".join(issues[:4]), validation=True)
@@ -13268,6 +13737,26 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
     inputs["checked_plan"] = plan
     ordered_skill_categories = skill_category_order_for_key(
         skill_order_key or infer_skill_category_order_key(plan.get("role_positioning", "")))
+    if story_context is not None:
+        ordered_skill_categories = resume_story_tailoring.route_skill_categories(
+            inputs.get("generation_route"), SKILL_CATEGORY_ORDER_TEMPLATES, ordered_skill_categories,
+            inputs.get("software_specialty") or inputs.get("data_specialty", ""),
+            inputs.get("ai_focus", ""),
+        )
+    supported_platform_skill_groups = {}
+    if story_context is not None:
+        family = (story_context or {}).get("decision", {}).get("family", "")
+        is_ms_family = family == "power_platform" or family.startswith("d365_")
+        allowed = sorted(ALLOWED_SKILL_CATEGORIES)
+        excluded = {
+            *(set() if is_ms_family else {"Power Platform"}),
+            *resume_story_tailoring.POWER_PLATFORM_CAPABILITIES,
+            *data_center_resume.SKILL_CATEGORIES,
+        }
+        if inputs.get("ai_focus") == "absent":
+            excluded.update(("AI & LLM Systems", "Machine Learning"))
+        allowed = [c for c in allowed if c not in excluded]
+        ordered_skill_categories = list(dict.fromkeys([*ordered_skill_categories, *allowed]))
     inputs["ordered_skill_categories"] = ordered_skill_categories
 
     def write(extra=None):
@@ -13275,15 +13764,18 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
             progress("jd_draft_repair")
             repair_inputs = {**inputs, **extra}
             current = repair_inputs.pop("previous_draft")
-            repair_inputs.update(current_draft=current, review_targets=jd_experiment.review_targets(current), writing_rules=jd_experiment.DRAFT_PROMPT)
+            if story_context is not None:
+                repair_inputs["additional_skill_evidence"] = resume_story_tailoring.additional_skill_evidence(story_context, jd)
+            repair_inputs.update(current_draft=current, review_targets=jd_experiment.review_targets(current),
+                                 writing_rules=experience_prompt if story_context is not None else jd_experiment.DRAFT_PROMPT)
             findings = extra.get("review_findings")
-            repair_prompt = jd_experiment.REPAIR_PROMPT
+            repair_prompt = repair_prompt_base
             if findings:
                 repair_prompt += "\nAccount for EVERY finding_id in dispositions: patched with one-based change_indices, unchanged with a specific reason disputing the defect, or blocked with the actual unresolved fact. Link every replacement to a finding's exact target. Do not silently omit findings."
             patch = extra.get("review_patch")
             if patch is None:
-                patch = _jd_experiment_call("repair", jd_experiment.repair_schema(roles, ordered_skill_categories, findings, current_draft=current),
-                                           repair_prompt, repair_inputs)
+                patch = _jd_experiment_call("repair", jd_experiment.repair_schema(roles, ordered_skill_categories, findings, current_draft=current,
+                    source_measurements=story_context is not None), repair_prompt, repair_inputs)
             if findings:
                 jd_experiment.validate_dispositions(patch, findings)
             state["last_repair_patch"] = copy.deepcopy(patch)
@@ -13292,19 +13784,32 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
             core = state.get("core_sections")
             if not core:
                 progress("jd_core")
-                generated_core = _jd_experiment_call("core", jd_experiment.core_schema(roles, ordered_skill_categories),
-                                                     jd_experiment.grouped_writing_prompt("core"), inputs)
+                generated_core = _jd_experiment_call("core", jd_experiment.core_schema(
+                    roles, ordered_skill_categories, supported_platform_skill_groups=supported_platform_skill_groups,
+                    required_platform_tools=[]), core_prompt,
+                    {**inputs, "additional_skill_evidence": resume_story_tailoring.additional_skill_evidence(story_context, jd)}
+                    if story_context is not None else inputs)
                 core = {key: generated_core[key] for key in ("headline", "summary", "skills")}
                 core["skills"] = normalize_skills_for_order({"updated_skills": core["skills"]}, ordered_skill_categories)["updated_skills"]
                 state["core_sections"] = copy.deepcopy(core)
                 progress("jd_core")
-            progress("jd_experience")
-            experience = _jd_experiment_call("experience", jd_experiment.experience_schema(roles),
-                                             jd_experiment.grouped_writing_prompt("experience"),
-                                             {**inputs, "core_sections": core})
-            draft = {**copy.deepcopy(core), "experience": experience["experience"]}
+            experience = {}
+            if roles:
+                progress("jd_experience")
+                experience = _jd_experiment_call("experience", jd_experiment.experience_schema(
+                    roles, source_measurements=story_context is not None), experience_prompt, {**inputs, "core_sections": core})["experience"]
+            draft = {**copy.deepcopy(core), "experience": experience}
         draft = jd_experiment.apply_plan_titles(jd_experiment.normalize_draft(draft, _numeric_tokens), plan, roles)
-        errors, notes = jd_experiment.draft_issues(draft, plan, roles, _numeric_tokens, check_writing=True)
+        if story_context is not None:
+            draft = resume_story_tailoring.normalize_prose(draft, story_context)
+            for key, source in story_context["sources"].items():
+                if key in draft["experience"]:
+                    plan_title = plan.get("experience", {}).get(key, {}).get("title")
+                    if plan_title:
+                        draft["experience"][key]["title"] = plan_title
+                    elif source.get("historical_title"):
+                        draft["experience"][key]["title"] = source["historical_title"]
+        errors, notes = check_draft(draft)
         if not normalize_updated_skills(draft.get("skills", [])):
             errors.append("Include supported skill categories with at least two relevant skills each, drawn from the proposed contributions.")
         if not str(draft.get("headline") or "").strip() or not str(draft.get("summary") or "").strip():
@@ -13320,7 +13825,7 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
     draft = state.get("draft") or state.get("pending_draft")
     if draft:
         draft = jd_experiment.apply_plan_titles(draft, plan, roles)
-        issues, notes = jd_experiment.draft_issues(draft, plan, roles, _numeric_tokens, check_writing=True)
+        issues, notes = check_draft(draft)
         if not normalize_updated_skills(draft.get("skills", [])):
             issues.append("Saved draft is missing grouped skills.")
     else:
@@ -13328,6 +13833,8 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
     if issues:
         draft, issues, notes = write({"previous_draft": draft, "repair_issues": issues, "numerical_goal_notes": notes})
     if issues:
+        state.pop("pending_draft", None)
+        state.pop("draft_issues", None)
         raise AIStageError("experience_generation", "Draft needs revision: " + " | ".join(issues[:4]), validation=True)
     state.pop("pending_draft", None)
     state.pop("draft_issues", None)
@@ -13337,6 +13844,11 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
     # inspect the assembled result, never rediscover defects in the old version.
     review_base = {key: inputs[key] for key in (
         "job_description", "employment_headings_only", "resume_mode_context", "checked_plan", "targeting_assessment")}
+    if story_context is not None:
+        review_base["selected_story_sources"] = story_context["sources"]
+        review_base.update(resume_story_tailoring.story_handoff(story_context, mode))
+        review_base["ordered_skill_categories"] = ordered_skill_categories
+        review_base["additional_skill_evidence"] = resume_story_tailoring.additional_skill_evidence(story_context, jd)
     review_error = None
     try:
         draft, review, notes = coordinate_jd_writing_review(review_base, draft, write, progress, state, notes)
@@ -13345,24 +13857,52 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
         review = {"findings": []}
         draft = original
         state["draft"] = copy.deepcopy(original)
-        _, notes = jd_experiment.draft_issues(draft, plan, roles, _numeric_tokens, check_writing=True)
+        _, notes = check_draft(draft)
 
     def canonical(proposed):
-        return {"updated_title": proposed["headline"], "updated_summary": proposed["summary"],
+        protected = (story_context or {}).get("protected", {})
+        clean_headline = clean_headline_title(proposed["headline"], jd)
+        decision = (story_context or {}).get("decision", {})
+        route = resume_story_tailoring.generation_route(decision) if decision else inputs.get("generation_route") or ""
+        software_specialty = decision.get("software_specialty") or inputs.get("software_specialty") or ""
+        target_role = role_title or (inputs.get("targeting_assessment") or {}).get("target_role") or clean_headline
+        tailored_routes = {"software_qa", "data_engineering", "power_platform", "d365_other", "d365_sales", "d365_customer_service", "d365_field_service", "data_science", "security_engineering", "platform_systems", "analyst_business", "analyst_data", "analyst_marketing"}
+        specialized_terms = ("frontend", "front-end", "front end", "backend", "back-end", "back end", "full stack", "full-stack", "fullstack", "qa", "test", "quality", "assurance", "data", "mobile", "ios", "android", "analyst")
+        is_specialized = bool(story_context) and (bool(software_specialty) or (bool(role_title) and (route in tailored_routes or any(w in str(target_role).lower() for w in specialized_terms))))
+        ladder = resolve_career_progression_titles(route, target_role, specialty=software_specialty) if is_specialized else {}
+        sources = (story_context or {}).get("sources", {})
+        def exp_title(key):
+            plan_title = plan.get("experience", {}).get(key, {}).get("title")
+            proposed_title = proposed["experience"][key].get("title")
+            hist_title = sources.get(key, {}).get("historical_title", "")
+            if plan_title and hist_title and plan_title != hist_title:
+                return plan_title
+            if proposed_title and hist_title and proposed_title != hist_title:
+                return proposed_title
+            if ladder.get(key):
+                return ladder[key]
+            return plan_title or proposed_title or hist_title or "Software Engineer"
+        return {"updated_title": clean_headline, "updated_summary": proposed["summary"],
                 "updated_skills": normalize_updated_skills(proposed["skills"]),
-                "experience": {r["key"]: {"title": proposed["experience"][r["key"]].get("title") or plan["experience"][r["key"]].get("title") or "Software Engineer",
-                    "bullets": [b["text"] for b in proposed["experience"][r["key"]]["bullets"]]} for r in roles}}
+                "experience": {
+                    key: ({"title": protected[key]["title"], "bullets": copy.deepcopy(protected[key]["bullets"])}
+                          if key in protected else {
+                              "title": exp_title(key),
+                              "bullets": [b["text"] for b in proposed["experience"][key]["bullets"]]})
+                    for key in (role["key"] for role in all_roles)}}
     resume, original_resume = canonical(draft), canonical(original)
     # Fail before changing the saved/editor state if the normal resume parser cannot consume it.
-    content = format_generated_resume_text(resume, roles)
+    content = format_generated_resume_text(resume, all_roles)
     errors, _ = validate_updated_content(content)
     if errors:
         raise ValueError("Generated resume needs revision: " + " | ".join(errors[:3]))
+    if story_context is not None:
+        plan = {**plan, "_story_tailoring": story_context}
     audit = jd_only_audit_result(review, resume, notes, plan=plan)
     if review_error:
         audit.update(_quality_audit_failure_metadata(review_error))
     return {"resume": resume, "original_resume": original_resume, "content": content,
-            "plan": plan, "roles": roles,
+            "plan": plan, "roles": all_roles,
             "targeting_assessment": state["targeting_assessment"],
             "audit": audit,
             "resume_mode": mode["resume_mode"], "generation_method": "jd_only"}
@@ -13407,6 +13947,7 @@ def generate_ai_jd_resume():
 
         result = generate_jd_only_resume(session["job_description"], blueprints, session["resume_mode"], revision,
                                         skill_order_key=skill_category_order_key_for_analysis(session.get("analysis")),
+                                        candidate_skills=(session.get("profile_snapshot") or {}).get("technical_skills"),
                                         saved_state=session.get("jd_only_checkpoint"), checkpoint=checkpoint)
         session["analysis"] = {**(session.get("analysis") or {}), "_generation_method": "jd_only",
                                "_resume_mode": session["resume_mode"], "_jd_only_plan": result["plan"],
@@ -15033,7 +15574,10 @@ def generate():
 
         # Create output directory
         if has_resume_override and (session.get('analysis') or {}).get('_generation_method') == 'jd_only':
-            writing_errors = jd_experiment.bullet_writing_issues(merged_resume)
+            protected = ((session.get("analysis") or {}).get("_jd_only_plan") or {}).get("_story_tailoring", {}).get("protected", {})
+            writing_errors = jd_experiment.bullet_writing_issues(resume_story_tailoring.export_subject(merged_resume, protected))
+            if protected:
+                merged_resume["_protected_story_bullets"] = protected
             if writing_errors:
                 return jsonify(success=False, error='Resume writing rules failed before export: ' + ' | '.join(writing_errors[:4])), 400
             merged_resume['_writing_policy_version'] = jd_experiment.WRITING_POLICY_VERSION

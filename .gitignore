@@ -97,3 +97,9 @@ config/resume_tool.db-wal
 
 # Local scratch files and generated test artifacts
 tmp/
+
+config/saved_resumes/
+
+.env.resume-storage
+sandbox/
+

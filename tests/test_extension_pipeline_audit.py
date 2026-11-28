@@ -255,6 +255,7 @@ def test_worker_uses_shared_jd_only_workflow_and_saves_normal_versions(tmp_path,
 
 
 def test_retry_uses_persisted_jd_plan_and_regenerate_discards_it(tmp_path, monkeypatch):
+    monkeypatch.setenv("RESUME_STORY_TAILORING", "0")
     store = pipeline_store(tmp_path, monkeypatch)
     draft, task = queued_task(store)
     calls = []

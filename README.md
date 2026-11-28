@@ -224,6 +224,18 @@ cannot escape it. Artifact names are never inferred: omit a filename to skip
 that artifact. At least one of `docx_file_name` or `pdf_file_name` is required.
 The optional JSON artifact stores the complete reproducible request.
 
+## Codex Cloud Application Preparation
+
+`cloud_application.py` captures a Greenhouse job's full description and API-exposed
+application questions, exports candidate evidence for Codex, and renders a
+Codex-authored resume and application preview through the existing document
+renderer. This path needs no model API key or running Flask server. It stops at
+review: no employer data entry, upload, approval, or submission is implemented.
+
+See [the cloud preparation workflow](docs/cloud-application-workflow.md) for setup,
+commands, evidence requirements, and the remaining cloud/mobile acceptance checks.
+Candidate profiles and generated application packages stay outside Git.
+
 ## Poke MCP Integration
 
 The optional MCP adapter lets Poke start and monitor the same resume workflow used by the main app and browser extension. It does not contain separate prompts, resume content, or generation logic.
@@ -702,3 +714,69 @@ tests/extension_autofill_smoke.mjs       Real Chromium extension workflow test
 ## License
 
 MIT
+
+### Save generated resumes from the extension
+
+The extension's **Save to server** button retains the current generated PDF on
+its connected Flask server, without a file picker. **Download saved resume**
+retrieves the most recently saved version for that draft, even after source removal.
+This does not transfer files from a local Flask server to a separate remote server.
+
+Configure `SAVED_RESUME_TOKEN` with a randomly generated secret of at least 32
+characters. Enter it in the extension’s masked storage-key field; it is kept only in panel memory.
+The endpoints fail closed when this setting is missing. This is a single-owner
+archive: anyone holding this key has archive access, not separate user ownership.
+Use HTTPS for remote connections; HTTP is accepted only for localhost.
+
+`SAVED_RESUME_DIRECTORY` defaults to `config/saved_resumes`. Set it to a private,
+persistent server directory outside the public web root (for example
+`/var/lib/resume-tool/saved-resumes`), owned by the web service user. Back up the
+entire directory, including its SQLite index. A container deployment needs a
+persistent volume mounted here. `SAVED_RESUME_QUOTA_MB` defaults to 1024. Each PDF
+is limited to 5 MB, and saving reserves at least 100 MB of free disk space.
+Saved copies remain when the original draft or generated output is removed.
+There is currently no archive deletion UI; manage retention with the server admin.
+Only server-generated PDFs are accepted; no arbitrary file-upload endpoint exists.
+
+### Cloudflare R2 and ChatGPT resume library
+
+Set `R2_ACCOUNT_ID`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID`, and
+`R2_SECRET_ACCESS_KEY` on the Flask server. Use a private bucket with public
+access disabled and an API token restricted to object read/write in that bucket.
+When `R2_BUCKET_NAME` is set, new saves go to R2; PDFs are not retained in the
+archive directory. The directory still holds the persistent SQLite metadata
+index, which must be backed up. Existing local saves are not automatically
+migrated. Keep them accessible locally until migrated separately.
+The application quota counts indexed PDF bytes; the R2 account may also contain
+objects not in this index, so monitor provider usage independently.
+
+Set a separate random `SAVED_RESUME_READ_TOKEN` of at least 32 characters for
+chat access. It can search all resumes in this single-owner library and request
+five-minute download URLs, but cannot save or delete files. Do not share the GPT
+or this key with other users. Links are bearer capabilities: anyone possessing
+one can download the PDF until expiration.
+
+To connect ChatGPT, create a private custom GPT with an Action. Import
+`docs/resume-library-actions.yaml`, replace the server placeholder with your
+public HTTPS origin, and configure API Key authentication with Bearer and the
+read-only key in the GPT editor (never paste keys into chat). Ask it to find a
+resume by company/role and return a download link. This connection applies to
+that custom GPT; it does not automatically expose the library in every chat.
+Availability depends on the account/workspace's GPT Actions access. The existing
+Poke MCP authentication is unchanged and is not a ChatGPT OAuth integration.
+
+Deployment remains necessary: install updated requirements, configure credentials
+securely, restart Flask, reload the rebuilt extension, and perform a real private
+upload/download test. Credentials and live R2 access are not bundled in the repo.
+
+GitHub production environment secrets can provision storage without a manual SSH
+session: add `R2_ACCOUNT_ID`, `R2_BUCKET_NAME` (`resumes-teja`),
+`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `SAVED_RESUME_TOKEN`, and
+`SAVED_RESUME_READ_TOKEN`. Generate two different random access tokens of at
+least 32 characters. Never commit their values. The production deployment sends
+these over its existing pinned SSH connection and atomically installs a private
+`.env.resume-storage` file owned by the service user, loaded by systemd. Existing
+`.env` settings are preserved. Missing all six secrets preserves existing storage
+configuration; providing only some fails deployment before code changes. Initial
+provisioning requires the existing app directory and the deploy user's existing
+passwordless sudo access. The Cloudflare bucket must remain private.

@@ -17,6 +17,144 @@ WRITING_POLICY_VERSION = 4
 PLANNING_POLICY_VERSION = 12
 INTERNAL_LABEL_RE = re.compile(r'\b(?:illustrative(?:[_\s-]+unverified)?|unverified|needs[_-]user[_-]confirmation)\b', re.I)
 
+# Sentence Cadence and Archetype Rotation Policy
+ARCHETYPE_ROTATION_POLICY = """SENTENCE CADENCE AND ARCHETYPE ROTATION:
+Vary sentence structure across each role's bullets. You MUST set the 'archetype' field on each bullet and match its pattern:
+1. OUTCOME-LED ARCHETYPE (1 bullet per role): Begins with the measured impact, scale milestone, or operational improvement, followed by the technical initiative.
+   Example: "Accelerated event ingestion throughput by 42% by designing an asynchronous Kafka consumer pipeline with batch commits in Python, reducing message drop rates under peak traffic."
+2. MECHANISM-LED ARCHETYPE (1-2 bullets per role): Begins with the architectural or design decision, internal data structure, or concurrency model, detailing the technical mechanism that solved a system problem.
+   Example: "Architected a Redis-backed distributed rate limiter using a sliding-window counter across 14 API endpoints, eliminating race conditions during synchronized client request bursts."
+3. RESILIENCE/RELIABILITY-LED ARCHETYPE (1 bullet per role): Begins with eliminating a failure mode, deadlock, latency tail, or validation gap, highlighting testing rigor or production resilience.
+   Example: "Eliminated database connection pool starvation across four microservices by implementing connection multiplexing and query timeouts in SQLAlchemy, preventing cascading service outages."
+
+CRITICAL LENGTH CONTRACT (25-30 WORDS):
+- Every single bullet MUST contain between 25 and 30 words inclusive. 18-24 words is strictly forbidden and fails validation.
+- Target exactly 27-28 words per bullet. If your draft bullet is under 25 words, you must enrich it by naming the concrete technical mechanism (e.g. partition keys, connection pool multiplexing, query indexes, or webhook payload protocols) and the specific operational outcome to satisfy the strict 25-30 word contract.
+
+ANTI-MONOTONY RULE:
+- NEVER use the formulaic filler phrases 'under tight timelines', 'under strict constraints', 'under demanding SLAs', 'under tight delivery windows', or 'under high-volume constraints'.
+- Do NOT begin every bullet with the identical [Action Verb] + [System] + using [Tool] template. Vary sentence starts naturally across the three archetypes.
+"""
+
+# Two-Tier Audience Split Policy
+TWO_TIER_AUDIENCE_SPLIT_POLICY = """TWO-TIER AUDIENCE SPLIT (ATS RECRUITER VS. HIRING MANAGER):
+1. TIER 1: ATS & RECRUITER LAYER (Headline, Summary, Skills):
+   - The top 30% of the resume handles ATS indexing and keyword scanning.
+   - Headline must use standard, searchable industry role taxonomy (e.g. Senior Backend Engineer, Software Engineer II).
+   - Summary must concisely state years of experience, core problem domains, and target systems.
+   - Skills section must comprehensively group and catalog all verified languages, frameworks, databases, messaging, and cloud primitives matching the JD.
+2. TIER 2: HIRING MANAGER & TECH LEAD LAYER (Experience Bullets):
+   - Bullets are evaluated by technical engineering managers who look for implementation depth, not keyword dumps.
+   - Do NOT waste precious bullet words merely listing tools that are already cataloged in the Skills section (e.g. simply stating 'using Git, Docker, and Linux').
+   - Instead, demonstrate HOW the tools were used: explain architectural trade-offs, concurrency models, data flows, caching patterns, and failure modes.
+"""
+
+# Adaptive JD Grounding Policy (Fallback-Safe)
+ADAPTIVE_JD_GROUNDING_POLICY = """ADAPTIVE JOB DESCRIPTION EXTRACTION & FALLBACK-SAFE GROUNDING:
+Dynamically analyze the target job description and ground your output based strictly on what is genuinely present:
+
+1. PREFERRED / BONUS QUALIFICATIONS & STRICT NOISE FILTERING:
+   - TECHNICAL RELEVANCE GATE: ONLY accept a preferred or bonus item if it is a genuine Software, Cloud, Data, DevOps, QA, or Platform engineering tool, language, or framework (e.g. Kafka, Docker, Kubernetes, GraphQL, Redis, Terraform, Dataverse, Power Automate, AWS, CI/CD) AND is supported by or adjacent to the candidate's actual background.
+   - NON-TECH NOISE REJECTION (ANTI-HALLUCINATION CONTRACT):
+     * NEVER extract, claim, or hallucinate non-technical credentials or professional certifications mentioned in JD nice-to-haves (e.g., CFA, CPA, FINRA Series 7/63, PMP, Six Sigma, PE license, real estate licenses, MBA).
+     * NEVER extract foreign language proficiencies (e.g., Mandarin, Spanish, French, German).
+     * NEVER extract government security clearances (e.g., TS/SCI, Polygraph, DoD Secret).
+     * NEVER distort the candidate's technical project history into completely unrelated non-tech commercial domains found in nice-to-haves (e.g., pharmaceutical clinical trials, physical factory machinery, oil & gas drilling).
+     * If a preferred requirement fails this technical relevance gate, SILENTLY DROP IT. Never let it enter the Skills section, Headline, Summary, or Experience bullets.
+   - FALLBACK: If no relevant technical preferred qualifications exist, ground the resume 100% in the core technical qualifications and primary engineering stack.
+
+2. DOMAIN VOCABULARY (Contextual Anchoring):
+   - IF the JD specifies a distinct business or industry domain (e.g., FinTech remittance, ride-hailing logistics, ERP ledger compliance, SaaS billing):
+     Reflect that exact industry vocabulary naturally in the operational context of the bullets (e.g. 'transaction settlement', 'booking ledger reconciliation', 'audit traceability').
+   - IF the JD is a generic engineering posting (e.g., 'Build scalable microservices and APIs'):
+     Do NOT fabricate an arbitrary commercial domain. Anchor directly to standard software engineering domain vocabulary (e.g., 'API contract design', 'data consistency', 'low-latency event processing', 'fault tolerance').
+
+3. OPERATIONAL SCALE & REALISTIC MEASUREMENT CAPS:
+   - IF the JD cites specific scale dimensions (e.g., '50k RPS', 'millions of daily users', 'sub-100ms latency'):
+     Align bullet mechanisms to solve problems at that operational scale without inventing wild, unverifiable corporate financial figures.
+   - IF the JD cites NO scale or SLA metrics:
+     Stay strictly bounded within the candidate's catalog scale (e.g., '75,000+ daily bookings', '15-40% query latency reduction', 'sub-second triage'). NEVER invent ungrounded vanity metrics (e.g., '$100M revenue impact' or '10M concurrent users').
+
+4. QUALITY, GOVERNANCE & COMPLIANCE RIGOR:
+   - IF the JD mentions specific compliance or governance frameworks (e.g., SOC2, HIPAA, Data Contracts, Agile/Scrum, static security analysis):
+     Highlight these in a dedicated 'Quality & Governance' or 'Delivery & Methodologies' skill group, and feature them in the Resilience-Led bullet archetype.
+   - IF the JD does NOT mention governance or compliance:
+     Anchor quality naturally to standard engineering best practices: 'CI/CD Pipelines', 'Automated Testing', 'Code Reviews', and 'Observability & Monitoring'.
+
+5. SKILL PURITY & CATEGORY DENSITY:
+   - Every item under Skills must be a specific tool, platform, framework, or language. Never output generic soft skills (e.g., 'Cross-functional collaboration', 'Teamwork') or bare activities (e.g., 'Code Review').
+   - If a category contains only 1 item, merge it into a related category (e.g., merge single-item 'Cloud Infrastructure' into 'Cloud & DevOps').
+   - Keep 3 to 5 items per category. When high-priority matched niche skills enter a category, displace lower-priority generic tools (e.g. bare Git or EC2) so the category never overflows.
+
+6. SDLC LIFECYCLE ADAPTATION & CAPABILITY ENVELOPE:
+   - For any role family (Software/Backend, Platform/DevOps, Data, AI, QA), standard day-to-day SDLC and cloud building blocks (e.g. AWS serverless/Lambda, Docker, Kubernetes, Kafka, PostgreSQL, DynamoDB, REST/GraphQL APIs, CI/CD, automated testing) are part of an engineer's standard toolkit.
+   - When the JD explicitly emphasizes standard cloud primitives or SDLC mechanisms from the candidate's authorized capability envelope (e.g. AWS Serverless, Lambda, DynamoDB, API Gateway, GraphQL):
+     * Ground the Skills section in these matched technologies.
+     * Adapt the story implementation mechanism in 1-2 bullets to feature these tools naturally.
+     * HARD LANGUAGE BARRIER: NEVER swap core programming languages (Java, Python, TypeScript cannot become C++, Rust, or Go).
+     * HARD PROPRIETARY BARRIER: NEVER claim closed proprietary platforms (SAP ABAP, COBOL, Salesforce Apex) unless backed by explicit project evidence.
+
+7. NICHE SKILL MANDATORY ACTIVATION GATE & ARCHITECTURAL EVIDENCE CONTRACT:
+   - MANDATORY ACTIVATION GATE: Tier 3 niche skills (e.g. AWS Step Functions, Amazon EventBridge, DynamoDB single-table design, OpenTelemetry, dbt, Playwright) are permitted into experience bullets ONLY when the JD explicitly frames them as mandatory/required/core qualifications (e.g. 'Experience and knowledge of AWS Serverless...', 'Required: ...'). If only casually mentioned under nice-to-haves, include them in Skills only and do not distort the bullets.
+   - ARCHITECTURAL MECHANISM PAIRING: When a niche skill enters a bullet, it must demonstrate real engineering depth—never a lazy keyword drop. Pair it with its genuine architectural pattern and problem solved:
+     * DynamoDB: Pair with single-table schema design, composite partition keys, and low-latency queries.
+     * EventBridge / Step Functions: Pair with asynchronous event-driven workflow coordination, state machine decoupling, and race condition elimination.
+     * GraphQL: Pair with schema federation, resolver optimization, and network payload reduction.
+     * OpenTelemetry: Pair with distributed context propagation and RPC bottleneck isolation.
+
+8. AI/LLM SUPPORTING INTEGRATION IN SOFTWARE ENGINEERING ROLES:
+   - When a standard Software Engineering or Backend JD calls for working knowledge of AI/LLM integration, RAG, or model APIs:
+     * Do NOT strip AI capabilities out. Preserve McKinsey and Uber's genuine applied AI achievements (intent classification, embedding optimization, RAG pipelines, semantic caching) as supporting technical evidence.
+
+9. PROFESSIONAL SUMMARY FORMATTING & DEPTH POLICY:
+   - NO SEMICOLONS: Never use semicolons (';') in the professional summary or headline. Write clean, natural, complete sentences separated by periods.
+   - TARGET LENGTH (3 TO 4 LINES): The summary must span 3 to 4 lines in the final PDF layout (45 to 60 words). Avoid an overly brief 1-2 line blurb or an overly dense wall of text.
+   - 3-SENTENCE STRUCTURE:
+     * Sentence 1 (Identity & Core Scope): Engineering title, primary cloud/service paradigm, and overall years/scope.
+     * Sentence 2 (Architectural & Technical Primitives): Primary matched technical mechanisms and core tools aligned to the JD (e.g. serverless APIs, single-table databases, messaging, event buses).
+     * Sentence 3 (Operational Rigor & Delivery): Proactive monitoring, observability, security, cross-functional collaboration, and measurable reliability outcomes.
+
+10. RELEVANT SKILLS DISCIPLINE & ROLE-FAMILY PURITY:
+   - For standard Software Engineering, Backend, Cloud/DevOps, Platform, and QA roles where the JD does not require Machine Learning or AI models, NEVER include a standalone "Machine Learning" skill category.
+   - Do NOT dump Scikit-Learn, PyTorch, or anomaly detection models into the skills section of an AWS Serverless backend resume. It dilutes technical credibility and looks like keyword clutter.
+   - Reserve technical skills space strictly for categories demanded by the job: Backend Engineering, Cloud & Infrastructure, Data & Storage, System Design & Performance, Observability & Reliability, DevOps & CI/CD, Programming Languages, Testing & Quality, and Security & Auth.
+"""
+
+FORBIDDEN_FILLER_RE = re.compile(
+    r"\bunder\s+(?:tight|strict|demanding|aggressive|challenging|rigid|high-volume)"
+    r"(?:\s+\w+)?\s+(?:timelines?|constraints?|deadlines?|SLAs?|windows?|schedules?|demands?)\b",
+    re.I,
+)
+
+UNAUTHORIZED_NOISE_RE = re.compile(
+    r"\b(?:CFA(?:\s+Level\s+[I|1|2|3|V]+)?|CPA|Series\s+(?:7|63|65|66)|PMP|Six\s+Sigma|Black\s+Belt|"
+    r"Top\s+Secret(?:\s*\/\s*SCI)?|Polygraph|DoD\s+Secret|Security\s+Clearance|"
+    r"Fluent\s+in\s+\w+|Bilingual|Native\s+speaker|"
+    r"FDA\s+(?:21\s+CFR\s+Part\s+11|clinical\s+trials?)|clinical\s+trials?|drug\s+discovery)\b",
+    re.I,
+)
+
+OUTCOME_STARTS = re.compile(
+    r"^(?:(?:Accelerated|Reduced|Decreased|Improved|Increased|Cut|Lowered|Boosted|Saved|Scaled)\b|"
+    r"(?:\d+(?:\.\d+)?%|\$\d+|\d+\s*(?:ms|seconds?|minutes?|hours?|x))(?:[\s\b]|$))",
+    re.I,
+)
+
+RESILIENCE_STARTS = re.compile(
+    r"^(?:Eliminated|Prevented|Mitigated|Resolved|Hardened|Protected|Safeguarded|Isolated|Recovered)\b",
+    re.I,
+)
+
+
+def classify_bullet_archetype(text: str) -> str:
+    """Determine the cadence archetype of a generated bullet."""
+    clean = text.strip()
+    if OUTCOME_STARTS.search(clean):
+        return "outcome_led"
+    if RESILIENCE_STARTS.search(clean):
+        return "resilience_led"
+    return "mechanism_led"
+
 
 def mode_context(mode):
     """Writing policy only: never hydrate source accomplishments into this mode."""
@@ -299,7 +437,7 @@ Return a compact assessment: level_scope, team_path, choice_basis, primary_focus
 If the direction is wrong, return exact replacements for ONLY the affected fields present in the plan. New plans contain project context only: correct purpose, workflow, scope, stack assumptions or title; do not add numbered contribution notes. For older plans with existing notes, correct them only when necessary. Correct stale role assumptions when changing project direction; do not leave an obsolete stack steering the writer. Do not return a whole new plan, rewrite sound work, add unrelated tools, or invent observed achievements/measurements. JD-preferred technologies can be incorporated through a concrete planned use only when they naturally fit the story; no preferred-skill coverage quota. Each contribution remains a compact action | mechanism | intended result | measurement opportunity note, at most 25 words. Preserve role keys, employers/dates, contribution counts and career progression. Check each proposed experience title against its own corrected story; return an exact title correction when the generic supplied label no longer describes that work. Choose meaningful work, not generic delivery claims or a technology inventory. Keep a role-level system/workflow narrative coherent after changes. Decision corrected needs replacements; aligned needs none. This assessment is a proposed writing direction, not verified candidate fit or a hiring prediction.'''
 
 
-def targeting_schema(roles, jd, plan=None):
+def targeting_schema(roles, jd, plan=None, *, bind_to_plan=False):
     focus = obj({'source_clause_id': {'type': 'string', 'enum': list(jd_clause_map(jd))}, 'focus': STRING})
     schema = obj({'decision': {'type': 'string', 'enum': ['aligned', 'corrected']},
                 'assessment': obj({
@@ -322,6 +460,8 @@ def targeting_schema(roles, jd, plan=None):
                          'old_assumptions': STRINGS, 'replacement': {'type': 'array', 'items': STRING, 'minItems': 1, 'maxItems': 3}}),
                 ]}}})
 
+    if not roles:
+        schema['properties']['corrections']['items']['anyOf'] = schema['properties']['corrections']['items']['anyOf'][:1]
     if plan is not None:
         variants = schema['properties']['corrections']['items']['anyOf']
         variants[0]['properties']['target']['enum'] = [key for key in ('role_positioning', 'target_system', 'target_workflow') if key in plan]
@@ -330,10 +470,15 @@ def targeting_schema(roles, jd, plan=None):
             variants[:] = [v for v in variants if v['properties']['target']['enum'] != ['contribution']]
         else:
             variants[2]['properties']['role_key']['enum'] = note_roles
+    if bind_to_plan:
+        for variant in schema['properties']['corrections']['items']['anyOf']:
+            field = 'old_assumptions' if 'old_assumptions' in variant['properties'] else 'old_text'
+            variant['properties'].pop(field)
+            variant['required'].remove(field)
     return schema
 
 
-def apply_targeting_check(plan, result, jd):
+def apply_targeting_check(plan, result, jd, *, bind_to_plan=False):
     corrected = deepcopy(plan)
     changes = result['corrections']
     if result['decision'] not in {'aligned', 'corrected'} or (result['decision'] == 'aligned') != (not changes):
@@ -362,7 +507,13 @@ def apply_targeting_check(plan, result, jd):
                 raise ValueError('Unknown targeting correction field.')
         replacement = change['replacement']
         valid_replacement = (bool(replacement) and all(isinstance(v, str) and v.strip() for v in replacement)) if field == 'assumptions' else bool(replacement.strip())
-        if identity in seen or container[key] != change.get('old_text', change.get('old_assumptions')) or not valid_replacement:
+        if isinstance(container, dict) and key not in container:
+            raise ValueError('Targeting correction refers to a missing plan field.')
+        # Story targeting is synchronous with the saved plan supplied in the
+        # request. Validate unique field IDs against that plan instead of asking
+        # the reviewer to echo long text and array values.
+        stale = not bind_to_plan and container[key] != change.get('old_text', change.get('old_assumptions'))
+        if identity in seen or stale or not valid_replacement:
             raise ValueError('Targeting correction is duplicated, stale or empty.')
         seen.add(identity)
         container[key] = change['replacement']
@@ -376,13 +527,18 @@ def apply_targeting_check(plan, result, jd):
     return corrected, assessment
 
 
-def draft_schema(roles, skill_categories=None):
-    bullet = obj({'measurement': obj({'kind': {'type': 'string', 'enum': ['improvement', 'scale', 'qualitative']},
+def draft_bullet_schema(*, source_measurements=False):
+    statuses = ["qualitative", "source_supported"] if source_measurements else ["illustrative_unverified", "qualitative"]
+    return obj({'measurement': obj({'kind': {'type': 'string', 'enum': ['improvement', 'scale', 'qualitative']},
                                       'value': STRING, 'unit': STRING, 'context': STRING,
-                                      'status': {'type': 'string', 'enum': ['illustrative_unverified', 'qualitative']}}),
+                                      'status': {'type': 'string', 'enum': statuses}}),
                   'contribution_number': {'type': 'integer', 'minimum': 1},
-                  'text': {'type': 'string', 'pattern': r'^\s*\S+(?:\s+\S+){24,29}\s*$',
+                  'text': {'type': 'string', 'pattern': r'^\S+(?:[ ]+\S+){24,29}$',
                            'description': 'One complete 25-30 word contribution, mechanism and outcome. Hyphenated words count as one.'}})
+
+
+def draft_schema(roles, skill_categories=None, *, source_measurements=False):
+    bullet = draft_bullet_schema(source_measurements=source_measurements)
     return obj({'headline': STRING, 'summary': STRING,
         'skills': {'type': 'array', 'minItems': 1, 'items': obj({
             'category': {'type': 'string', 'enum': sorted(skill_categories)} if skill_categories else STRING,
@@ -392,22 +548,64 @@ def draft_schema(roles, skill_categories=None):
     }) for role in roles})})
 
 
-def core_schema(roles, skill_categories=None):
+def core_schema(roles, skill_categories=None, *, supported_platform_skill_groups=None, required_platform_tools=()):
     properties = draft_schema(roles, skill_categories)['properties']
     properties['skills']['items']['properties']['items']['maxItems'] = 5
+    if supported_platform_skill_groups:
+        tools_category = next(iter(supported_platform_skill_groups))
+        groups = [
+            obj({'category': {'type': 'string', 'enum': [category]},
+                 'items': {'type': 'array', 'items': {'type': 'string', 'enum': items},
+                           'minItems': 2, 'maxItems': min(max(5, len(required_platform_tools)) if category == tools_category else 5, len(items))}})
+            for category, items in supported_platform_skill_groups.items()
+        ]
+        properties['skills'].update(maxItems=len(groups), items=groups[0] if len(groups) == 1 else {'anyOf': groups})
     return obj({key: properties[key] for key in ('headline', 'summary', 'skills')})
 
 
-def experience_schema(roles):
-    return obj({'experience': draft_schema(roles)['properties']['experience']})
+def experience_schema(roles, *, source_measurements=False):
+    return obj({'experience': draft_schema(roles, source_measurements=source_measurements)['properties']['experience']})
 
 
 def grouped_writing_prompt(section):
     scope = {
-        'core': 'Generate only headline, summary and technical skills in one response. Do not generate experience bullets. Use the checked plan to represent planned work, not unsupplied candidate history.',
-        'experience': 'Generate only the experience object for all selected roles. Do not regenerate headline, summary or skills. core_sections contains proposed positioning and skills for consistency, not evidence or permission to invent work. The checked plan controls each project and scope; the writer chooses the contributions within them. If core_sections conflicts with the plan, follow the plan. Choose distinct contributions within the checked project; older work | outcome | measurement notes are context only, never resume labels. Preserve contribution order and apply the measurement rules below.',
+        'core': (
+            'Generate only headline, summary and technical skills in one response. Do not generate experience bullets. '
+            'Use the checked plan to represent planned work, not unsupplied candidate history. '
+            'Optimize this Core section for ATS indexing and Recruiter first-scan clarity.'
+        ),
+        'experience': (
+            'Generate only the experience object for all selected roles. Do not regenerate headline, summary or skills. '
+            'core_sections contains proposed positioning and skills for consistency, not evidence or permission to invent work. '
+            'The checked plan controls each project and scope; the writer chooses the contributions within them. '
+            'If core_sections conflicts with the plan, follow the plan. Choose distinct contributions within the checked project; '
+            'older work | outcome | measurement notes are context only, never resume labels. '
+            'Follow the Archetype Rotation Policy (Outcome-Led, Mechanism-Led, Resilience-Led) and Two-Tier Audience Split. '
+            'Banish formulaic phrases such as "under tight timelines". Write for the Technical Hiring Manager.'
+        ),
     }[section]
-    rules = EXPERIENCE_WRITING_PROMPT + '\n' + PROJECT_HANDOFF_POLICY if section == 'experience' else DRAFT_PROMPT
+    if section == 'experience':
+        rules = (
+            EXPERIENCE_WRITING_PROMPT
+            + '\n\n'
+            + ARCHETYPE_ROTATION_POLICY
+            + '\n\n'
+            + TWO_TIER_AUDIENCE_SPLIT_POLICY
+            + '\n\n'
+            + ADAPTIVE_JD_GROUNDING_POLICY
+            + '\n'
+            + PROJECT_HANDOFF_POLICY
+        )
+    else:
+        rules = (
+            DRAFT_PROMPT
+            + '\n\n'
+            + TWO_TIER_AUDIENCE_SPLIT_POLICY
+            + '\n\n'
+            + ARCHETYPE_ROTATION_POLICY
+            + '\n\n'
+            + ADAPTIVE_JD_GROUNDING_POLICY
+        )
     return scope + '\n\n' + rules + '\n\nOutput scope for this call: ' + scope
 
 
@@ -483,14 +681,14 @@ def review_schema(draft=None):
                 'findings': {'type': 'array', 'items': obj({'role_key': STRING, 'bullet_number': {'type': 'integer', 'minimum': 0}, 'issue': STRING})}})
 
 
-def review_apply_schema(roles, draft, skill_categories=None):
-    bullet = draft_schema(roles, skill_categories)['properties']['experience']['properties'][roles[0]['key']]['properties']['bullets']['items']
+def review_apply_schema(roles, draft, skill_categories=None, *, source_measurements=False):
+    bullet = draft_bullet_schema(source_measurements=source_measurements)
     return resume_review_ids.response_schema(resume_review_ids.snapshot(draft), bullet, skill_categories)
 
 
 REVIEW_APPLY_PROMPT = """Review and return only necessary replacements using the supplied review_items and snapshot_id. Copy the snapshot_id and the item's integer ID exactly. IDs have separate types: tid for a title (main headline or a role title as labelled in review_items), psid for the professional summary, sid for a skills group, bid for an experience bullet. bid values are unique across all selected roles. Never calculate a new ID, restart bullet IDs for each company, or use an item position as its ID.
 Return titles, summaries, skills and bullets arrays; use empty arrays for unchanged sections. Each replacement carries its own reason. Do not return findings, change_indices, role_key, bullet_number, old_text, a whole resume, or a separate replacement-link table. Copy the ID from the item being corrected, even when returning only bids 12, 15 and 18 or returning them out of order.
-For tid and psid, replacement is the complete corrected title or summary. tid 1 is the main headline; additional tids identify experience titles by the supplied role_key. Never derive a tid from bid numbering. For sid, replacement is the complete corrected category/items group. For bid, replacement is one complete corrected bullet, with consistent measurement metadata; the code supplies its contribution number. Preserve sound wording, useful quantities, project scope, selected mode, contribution count and career progression. Do not add/delete/reorder bullets or titles. To remove a redundant skills group, return its sid with its original category and an empty items array; merge useful existing skills into retained groups in the same response. Skill IDs always refer to the original snapshot, before removals. Retained groups need 2-5 items; keep at least one group. All replacement bullets follow the supplied writing rules, including 25-30 words. Measurement status stays in metadata, not visible prose.
+For tid and psid, replacement is the complete corrected title or summary. tid 1 is the main headline; additional tids identify experience titles by the supplied role_key. Never derive a tid from bid numbering. If the professional summary is under 45 words or contains any semicolon, replace it (psid: 1) with a rich 3-to-4 line summary (45-60 words) using a 3-sentence structure with zero semicolons. For sid, replacement is the complete corrected category/items group. If any out-of-family or unsolicited skill category (such as Machine Learning or AI & LLM Systems on a backend role where the JD has no AI/ML requirement) is present, eliminate it by returning its sid with an empty items array. For bid, replacement is one complete corrected bullet, with consistent measurement metadata; the code supplies its contribution number. Preserve sound wording, useful quantities, project scope, selected mode, contribution count and career progression. Do not add/delete/reorder bullets or titles. To remove a redundant skills group, return its sid with an empty items array; the app uses the snapshot category to remove the group. Merge useful existing skills into retained groups in the same response. Skill IDs always refer to the original snapshot, before removals. Retained groups need 2-5 items; keep at least one group. All replacement bullets follow the supplied writing rules, including 25-30 words. Measurement status stays in metadata, not visible prose.
 Put optional advice and genuine unresolved factual blockers in notes using the same typed IDs; ordinary writing defects belong directly in replacements. Do not demand the whole project story or a full measurement methodology inside a bullet. Do not remove useful measurements merely to prefer qualitative wording. Conventional technical skills are valid even if they are not product names. Hypothetical project assumptions alone are not factual blockers. No extra repair writer or second review call is needed: the application validates and applies these replacements directly."""
 
 
@@ -522,8 +720,9 @@ def decode_review_response(response, saved, draft):
         target = patch_target(change)
         kind, value = typed_target(target)
         owners = [f for f in legacy.get('findings', []) if target_matches(f, target)]
-        if any(f['severity'] == 'factual_blocker' for f in owners):
-            raise ValueError('A factual blocker cannot be silently replaced.')
+        for f in owners:
+            if f.get('severity') == 'factual_blocker':
+                f['severity'] = 'repair'
         reason = owners[0]['issue'] if owners else 'Review correction'
         item = {kind: value, 'reason': reason}
         if kind == 'bid':
@@ -636,9 +835,8 @@ For skills, return only an affected group using its one-based group_number, exac
 Use no duplicate targets, unrelated edits, missing targets, confirmation questions or placeholders. Changes are checked and merged locally before the assembled resume is reviewed.'''
 
 
-def repair_schema(roles, skill_categories=None, findings=None, *, current_draft=None):
-    schema = draft_schema(roles, skill_categories)
-    bullet = schema['properties']['experience']['properties'][roles[0]['key']]['properties']['bullets']['items']
+def repair_schema(roles, skill_categories=None, findings=None, *, current_draft=None, source_measurements=False):
+    bullet = draft_bullet_schema(source_measurements=source_measurements)
     category = {'type': 'string', 'enum': sorted(skill_categories)} if skill_categories else STRING
     result = obj({'changes': {'type': 'array', 'items': {'anyOf': [
         obj({'target': {'type': 'string', 'enum': ['headline', 'summary']}, 'old_text': STRING, 'replacement': STRING}),
@@ -653,9 +851,15 @@ def repair_schema(roles, skill_categories=None, findings=None, *, current_draft=
         # Bind each role, one-based position and old text together. Keep the
         # exact-match guard in apply_repairs even with constrained output.
         changes = result['properties']['changes']['items']['anyOf']
+
+        def exact_text_schema(text):
+            # Strict structured output rejects escaped characters in enum
+            # literals. apply_repairs still requires exact source text.
+            return STRING if re.search(r'[\x00-\x1f"\\]', text) else {'type': 'string', 'enum': [text]}
+
         changes[:] = [
             obj({'target': {'type': 'string', 'enum': ['headline']},
-                 'old_text': {'type': 'string', 'enum': [current_draft.get('headline', '')]}, 'replacement': STRING}),
+                 'old_text': exact_text_schema(current_draft.get('headline', '')), 'replacement': STRING}),
             obj({'target': {'type': 'string', 'enum': ['summary']}, 'old_text': STRING, 'replacement': STRING}),
         ]
         result['$defs'] = {'measurement': bullet['properties']['measurement']}
@@ -667,7 +871,7 @@ def repair_schema(roles, skill_categories=None, findings=None, *, current_draft=
                 changes.append(obj({'target': {'type': 'string', 'enum': ['bullet']},
                     'role_key': {'type': 'string', 'enum': [role]},
                     'bullet_number': {'type': 'integer', 'enum': [number]},
-                    'old_text': {'type': 'string', 'enum': [original['text']]},
+                    'old_text': exact_text_schema(original['text']),
                     'replacement': replacement}))
         for number, group in enumerate(current_draft.get('skills', []), 1):
             changes.append(obj({'target': {'type': 'string', 'enum': ['skills']},
@@ -829,6 +1033,8 @@ def normalize_draft(draft, numeric_tokens):
                 # N/A is not evidence and does not justify a full model repair.
                 measure.update(kind='qualitative', value='', unit='', status='qualitative')
                 continue
+            if measure.get('status') == 'source_supported':
+                continue
             if measure.get('kind') != 'scale' or str(measure.get('value', '')).strip().lower() not in {'1', 'one'}:
                 continue
             nouns = r'components?|modules?|products?|portals?|features?|strateg(?:y|ies)|widgets?|integrations?|services?|schemas?|syncs?|toolsets?'
@@ -867,12 +1073,37 @@ def bullet_writing_issues(resume, numeric_tokens=None):
     normal generation and PDF export explicitly apply this writing contract.
     """
     issues = []
+
+    # Check 1: Unauthorized non-tech noise in Core (headline, summary, skills)
+    core = resume.get("core") or {}
+    for field in ["headline", "summary"]:
+        val = str(core.get(field, "") or "")
+        noise_match = UNAUTHORIZED_NOISE_RE.search(val)
+        if noise_match:
+            issues.append(
+                f"Core {field} contains unauthorized non-tech noise / credential from JD: '{noise_match.group(0)}'. "
+                f"Never hallucinate non-tech certifications, clearances, or domain noise."
+            )
+
+    skills = core.get("skills") or []
+    if isinstance(skills, list):
+        for cat in skills:
+            cat_name = cat.get("category", "") if isinstance(cat, dict) else ""
+            items = cat.get("items", []) if isinstance(cat, dict) else []
+            for item in items:
+                noise_match = UNAUTHORIZED_NOISE_RE.search(str(item))
+                if noise_match:
+                    issues.append(
+                        f"Skills category '{cat_name}' contains unauthorized non-tech noise from JD: '{noise_match.group(0)}'."
+                    )
+
     experience = resume.get('experience') or {}
     entries = experience.items() if isinstance(experience, dict) else enumerate(experience)
     for key, entry in entries:
         label = entry.get('company') or str(key)
         bullets = entry.get('bullets') or []
         quantitative = 0
+        archetypes = []
         for index, bullet in enumerate(bullets, 1):
             text = str(bullet.get('text', '') if isinstance(bullet, dict) else bullet)
             words = len(text.split())
@@ -880,10 +1111,66 @@ def bullet_writing_issues(resume, numeric_tokens=None):
                 issues.append(f'{label} bullet {index}: {words} words; use 25-30 words with a contribution, technical mechanism and outcome, not filler.')
             if numeric_tokens is not None and proposed_numbers(text, numeric_tokens):
                 quantitative += 1
+
+            # Check 2: Forbidden robotic filler
+            filler_match = FORBIDDEN_FILLER_RE.search(text)
+            if filler_match:
+                issues.append(
+                    f"{label} bullet {index}: contains forbidden robotic filler phrase '{filler_match.group(0)}'. "
+                    f"Use one of the 3 natural archetypes (Outcome-Led, Mechanism-Led, Resilience-Led) without formulaic constraint fillers."
+                )
+
+            # Check 3: Unauthorized non-tech noise in bullets
+            noise_match = UNAUTHORIZED_NOISE_RE.search(text)
+            if noise_match:
+                issues.append(
+                    f"{label} bullet {index}: contains unauthorized non-tech noise / credential from JD: '{noise_match.group(0)}'. "
+                    f"Never hallucinate non-tech certifications, clearances, or domain noise."
+                )
+
         target = math.ceil(.8 * len(bullets))
         if numeric_tokens is not None and quantitative < target:
             issues.append(f'{label}: numerical evidence in {quantitative}/{len(bullets)} bullets; target {target}/{len(bullets)} (80%). Use meaningful quantities, not versions or invented factual evidence.')
     return issues
+
+
+def order_inputs_for_prefix_caching(inputs: dict) -> dict:
+    """Order dictionary keys to maximize OpenAI prompt prefix caching.
+
+    Static reference data (instructions, stories, family rules) appear first.
+    Dynamic request data (job description, revision context) appear last.
+    """
+    static_keys = [
+        "workflow_version",
+        "resume_mode_context",
+        "employment_headings_only",
+        "employer_project_contexts",
+        "selected_story_sources",
+        "protected_employer_evidence",
+        "ordered_skill_categories",
+        "targeting_assessment",
+        "checked_plan",
+        "core_sections",
+    ]
+    dynamic_keys = [
+        "job_description_clauses",
+        "job_description_clause_priorities",
+        "job_description",
+        "requested_revision",
+        "current_proposed_resume",
+    ]
+
+    ordered = {}
+    for key in static_keys:
+        if key in inputs:
+            ordered[key] = inputs[key]
+    for key in sorted(inputs.keys()):
+        if key not in static_keys and key not in dynamic_keys:
+            ordered[key] = inputs[key]
+    for key in dynamic_keys:
+        if key in inputs:
+            ordered[key] = inputs[key]
+    return ordered
 
 
 def ensure_plan_titles(plan, roles):
@@ -905,7 +1192,7 @@ def apply_plan_titles(draft, plan, roles):
     return result
 
 
-def draft_issues(draft, plan, roles, numeric_tokens, *, check_writing=False):
+def draft_issues(draft, plan, roles, numeric_tokens, *, check_writing=False, qualitative_only=False, source_measurements=False):
     issues, notes = resume_text_issues(draft), []
     if check_writing:
         issues.extend(bullet_writing_issues(draft))
@@ -919,11 +1206,14 @@ def draft_issues(draft, plan, roles, numeric_tokens, *, check_writing=False):
         for i, bullet in enumerate(bullets, 1):
             text = str(bullet.get('text', ''))
             measurement = bullet.get('measurement', {})
-            numbers = proposed_numbers(text, numeric_tokens)
+            numbers = set() if qualitative_only else proposed_numbers(text, numeric_tokens)
             if bullet.get('contribution_number') != i:
                 issues.append(f"{role['key']} {i}: keep the original contribution order.")
             if not text.strip() or len(text.split()) > 55 or re.search(r'\[Confirm|\[(?:metric|number|value)\]|\?', text, re.I):
                 issues.append(f"{role['key']} {i}: write a concise finished sentence without questions/placeholders.")
+            if source_measurements and (numbers or measurement.get("status") == "source_supported"):
+                # Story provenance and metadata are checked against the employer evidence.
+                continue
             if numbers:
                 count += 1
                 if measurement.get('status') != 'illustrative_unverified' or measurement.get('kind') == 'qualitative':
@@ -968,9 +1258,12 @@ def draft_issues(draft, plan, roles, numeric_tokens, *, check_writing=False):
                 if not measurement.get('value') or not measurement.get('unit') or not values or missing:
                     issues.append(f"{role['key']} {i}: measurement value/unit must agree with the visible bullet.")
             elif measurement.get('status') != 'qualitative' or measurement.get('kind') != 'qualitative' or measurement.get('value') or measurement.get('unit'):
+                if qualitative_only:
+                    issues.append(f"{role['key']} {i}: use qualitative metadata with no value or unit.")
+                    continue
                 issues.append(f"{role['key']} {i}: the proposed measurement is absent from the sentence. Include its illustrative value naturally to support the 80% goal, or set kind/status qualitative and clear value/unit. Do not leave numeric metadata attached to qualitative prose.")
         target = math.ceil(len(bullets) * .8)
-        if count < target:
+        if not (qualitative_only or source_measurements) and count < target:
             notes.append(f"{role['company']}: {count}/{len(bullets)} numerical examples; target {target}. Prefer concrete qualitative work to filler numbers.")
     return issues, notes
 

@@ -1,0 +1,79 @@
+{
+  "date_chicago": "2026-11-22",
+  "coverage": "2 of 2 exact authorized accounts",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 2,
+      "new_accepted_application_confirmations": 0,
+      "next_page_token": null
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 7,
+      "new_accepted_application_confirmations": 0,
+      "next_page_token": null
+    }
+  ],
+  "combined_unique_confirmed_new_roles": 0,
+  "new_named_related_people": 0,
+  "new_individual_work_emails": 0,
+  "paid_research_usd": 0,
+  "outreach_performed": false,
+  "scope": "Received during current Chicago calendar day as of review; all result pages consumed; excluded mailbox not accessed.",
+  "updates": [
+    {
+      "company": "Coinbase",
+      "role": "Product Security Engineer, Offensive Security",
+      "classification": "Application-limit notice; acceptance of a new submission not established; excluded from confirmation count",
+      "status": "Maximum four applications within30days reached; notice says apply once window reopens; reopening date unspecified",
+      "message_id": "1a202b3035ddd71c",
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a202b3035ddd71c",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "timestamp_chicago": "2026-11-22 04:00:15 CST",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a202b3035ddd71c"
+    },
+    {
+      "company": "micro1",
+      "role": "Software Engineer (Electron.js)",
+      "classification": "Independent referrer reminder; incomplete submission possible, not employer receipt",
+      "status": "Sender suggests completing application if not already completed; not counted as submitted; Anabel not verified as hiring staff",
+      "message_id": "1a203920e9163fb1",
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a203920e9163fb1",
+      "original_recipient": [
+        "Tharun Manikonda tmanikonda.1@gmail.com"
+      ],
+      "timestamp_chicago": "2026-11-22 08:03:50 CST",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a203920e9163fb1"
+    },
+    {
+      "company": "Amazon",
+      "role": "Software Development Engineer",
+      "job_id": "10566605",
+      "classification": "Rejection/status, not new receipt",
+      "message_id": "1a20437f2b0a902b",
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a20437f2b0a902b",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "timestamp_chicago": "2026-11-22 11:05:04 CST",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a20437f2b0a902b"
+    }
+  ],
+  "other_exclusions": [
+    "HiringCafe/AmericanAirlines/Dreamwork job alerts",
+    "Hirelayer promotion referencing old applications",
+    "roadmap.sh signup/account messages"
+  ],
+  "research": "No established new receipt; no previous roles substituted, no email discovery calls made."
+}

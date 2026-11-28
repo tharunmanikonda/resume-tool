@@ -1,0 +1,133 @@
+{
+  "date_chicago": "2026-11-18",
+  "review_trigger": "2026-11-18T23:57:41.148Z",
+  "coverage": "2 of 2 authorized accounts",
+  "scope": "Incoming received today as of review; no other mailbox accessed; all returned Gmail pages consumed.",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 6,
+      "next_page_token": null,
+      "new_application_confirmations": 0
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 14,
+      "next_page_token": null,
+      "new_application_confirmations": 0
+    }
+  ],
+  "combined_unique_new_roles": 0,
+  "new_named_people": 0,
+  "new_individual_emails": 0,
+  "paid_research_charge_usd": 0,
+  "application_updates_excluded_from_new_totals": [
+    {
+      "account": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "message_id": "1a1f05759671f4dd",
+      "thread_id": "1a1e284ae2795141",
+      "original_recipient": [
+        "Tharun tmanikon.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-18 14:26:46 CST",
+      "source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a1f05759671f4dd",
+      "classification": "Outreach reply",
+      "note": "Cole says he is not hiring for the UFCW role, asks whether you applied, and offers to answer questions. Not a new application or confirmed hiring contact."
+    },
+    {
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a1f0c49cd6c1dbd",
+      "thread_id": "1a1f0c49cd6c1dbd",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-18 16:26:19 CST",
+      "source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1f0c49cd6c1dbd",
+      "classification": "Rejection",
+      "note": "Scopely Senior Game Security Engineer: rejected; previous Nov17 application."
+    },
+    {
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a1f01c7007cb6d4",
+      "thread_id": "1a1f01c7007cb6d4",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-18 13:22:37 CST",
+      "source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1f01c7007cb6d4",
+      "classification": "Status only",
+      "note": "GoDaddy Software Development Engineer: still under consideration; not a new application."
+    },
+    {
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a1ef6d58be2d0d0",
+      "thread_id": "1a1ef6d58be2d0d0",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-18 10:11:22 CST",
+      "source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1ef6d58be2d0d0",
+      "classification": "Rejection",
+      "note": "Fnality Senior Platform Engineer (DevOps): not shortlisted."
+    },
+    {
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a1ef4d57c764a24",
+      "thread_id": "1a1ef4d57c764a24",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-18 09:36:24 CST",
+      "source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1ef4d57c764a24",
+      "classification": "Rejection",
+      "note": "Temporal Senior Software Engineer, Cloud Applications; forwarded by Jobbie; original application recipient tharun.m@mailbluff.com."
+    },
+    {
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a1eefef71e914f3",
+      "thread_id": "1a1eefef71e914f3",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-18 08:10:48 CST",
+      "source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eefef71e914f3",
+      "classification": "Rejection",
+      "note": "Snowplow Forward Deployed Engineer, Applied AI - US V.2."
+    },
+    {
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a1ee799fed73c30",
+      "thread_id": "1a1ee799fed73c30",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-18 05:45:09 CST",
+      "source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1ee799fed73c30",
+      "classification": "Rejection",
+      "note": "Vibe Senior Software Engineer - Supply; forwarded by Jobbie; original application recipient tharun.m@mailbluff.com."
+    },
+    {
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a1edc4761cd1975",
+      "thread_id": "1a1edc4761cd1975",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-18 02:27:17 CST",
+      "source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1edc4761cd1975",
+      "classification": "Rejection",
+      "note": "Workday Software Development Engineer - US Federal; forwarded by Jobbie; original application recipient tharun.m@mailbluff.com."
+    }
+  ],
+  "outreach_performed": false
+}

@@ -248,7 +248,8 @@ def _add_section_borders(para):
 def build_resume_docx(resume_data: dict, output_docx: str, format_profile: str = "outlook") -> None:
     if resume_data.get('_writing_policy_version'):
         from jd_draft_experiment import bullet_writing_issues
-        issues = bullet_writing_issues(resume_data)
+        from resume_story_tailoring import export_subject
+        issues = bullet_writing_issues(export_subject(resume_data, resume_data.get('_protected_story_bullets', {})))
         if issues:
             raise ValueError('Resume writing rules failed before export: ' + ' | '.join(issues[:4]))
     # Load reference template — inherits ALL styles, A4 page, 0.197" margins

@@ -1,0 +1,891 @@
+{
+  "date_chicago": "2026-11-26",
+  "coverage": "2 of 2 authorized accounts",
+  "excluded_account_accessed": false,
+  "review_scope": "Incoming received Chicago November 26 through scheduled review; all pages consumed. Receipt confirms submission; actual submission date not independently established.",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 21,
+      "confirmations": 11,
+      "known_role_titles": 9,
+      "unidentified_roles": 2,
+      "next_page_token": null
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 6,
+      "confirmations": 0,
+      "next_page_token": null
+    }
+  ],
+  "counts": {
+    "application_confirmations": 11,
+    "companies": 11,
+    "combined_unique_identified_roles": 9,
+    "generic_receipts_unidentified_roles": 2,
+    "cross_account_duplicates": 0,
+    "named_related_people": 12,
+    "companies_with_named_related_people": 9,
+    "individual_work_emails": 9,
+    "provider_reported_verified_emails": 8,
+    "public_unverified_emails": 1
+  },
+  "applications": [
+    {
+      "company": "Piper Sandler",
+      "role": "DevOps Engineer",
+      "department": "Technology / cloud platform",
+      "location": "Minneapolis, MN; hybrid",
+      "seniority": "Mid; 3–6 years",
+      "technical_area_responsibilities": "Azure, AWS, Terraform, CI/CD, Datadog, Windows/Linux; cloud infrastructure, monitoring, incident response and on-call.",
+      "posting_url": "https://devopsroles.co/jobs/pipersandler-devops-engineer-minneapolis-8bad76f937f89298",
+      "job_id": "R-100810 (public posting candidate; not in receipt)",
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "large >250",
+      "size_evidence": "1,850+ in official 2026 investor presentation",
+      "size_source": "https://www.pipersandler.com/sites/default/files/document/2026_Investor_Presentation_06.04.26.pdf",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a21a43de1438fd3",
+        "thread_id": "1a21a43de1438fd3",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 5:49:45 PM",
+        "confirmation_timestamp_utc": "2026-11-26T23:49:45+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a43de1438fd3"
+      }
+    },
+    {
+      "company": "Early Warning",
+      "role": "DevOps Engineer I",
+      "department": "Technology / DevOps; exact product team unknown",
+      "location": "Chicago; hybrid",
+      "seniority": "Entry; 3 months minimum, 2+ years preferred",
+      "technical_area_responsibilities": "IaC, containers, Chef/Ansible, Terraform, Docker/Kubernetes, Linux, AWS/Azure/GCP; deployment troubleshooting and UAT/production on-call.",
+      "posting_url": "https://www.builtinchicago.org/job/devops-engineer-i/12484209",
+      "job_id": null,
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "large >250",
+      "size_evidence": "LinkedIn 1,001–5,000",
+      "size_source": "https://www.linkedin.com/company/early-warning-services",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a21a3d8965f739a",
+        "thread_id": "1a21a3d8965f739a",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 5:42:49 PM",
+        "confirmation_timestamp_utc": "2026-11-26T23:42:49+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a3d8965f739a"
+      }
+    },
+    {
+      "company": "Manulife / John Hancock",
+      "role": "AI Engineer",
+      "department": "Technology / Long-Term Care AI (candidate posting)",
+      "location": "Boston / Toronto; hybrid, pending exact requisition",
+      "seniority": "3+ years",
+      "technical_area_responsibilities": "Production AI/ML/GenAI, Python, Azure, Databricks, OpenAI, MLflow, RAG, MLOps/LLMOps, React and APIs; responsible AI governance.",
+      "posting_url": "https://careers.manulife.com/latam/es/job/JR26111069/AI-Engineer",
+      "job_id": "JR26111069 (current matching-title candidate; not proven applied ID)",
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "large >250",
+      "size_evidence": "Company LinkedIn says more than 40,000 employees",
+      "size_source": "https://ca.linkedin.com/company/manulife-financial",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a21a36ae51c3a2b",
+        "thread_id": "1a21a36ae51c3a2b",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 5:35:20 PM",
+        "confirmation_timestamp_utc": "2026-11-26T23:35:20+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a36ae51c3a2b"
+      }
+    },
+    {
+      "company": "Quo",
+      "role": "Mobile Engineer",
+      "department": "Engineering / mobile product; reports to unnamed mobile Engineering Manager",
+      "location": "Remote US / Canada",
+      "seniority": "Mid; level not explicit in receipt",
+      "technical_area_responsibilities": "Kotlin Multiplatform, native Swift/SwiftUI, Kotlin, GraphQL, Ktor, OpenTelemetry, Room/Realm; product delivery and call reliability.",
+      "posting_url": "https://jobs.generalcatalyst.com/companies/quo-2/jobs/100808536-mobile-engineer",
+      "job_id": null,
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "midsized 26–250 estimate",
+      "size_evidence": "LinkedIn 51–200; 213 associated profiles, not audited headcount",
+      "size_source": "https://www.linkedin.com/company/gowithquo",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a21a24c81391545",
+        "thread_id": "1a21a24c81391545",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 5:15:47 PM",
+        "confirmation_timestamp_utc": "2026-11-26T23:15:47+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a24c81391545"
+      }
+    },
+    {
+      "company": "Safari Circuits, LLC",
+      "role": "AI Engineer",
+      "department": "Internal application development / AI infrastructure",
+      "location": "Otsego Township, MI (public mirror)",
+      "seniority": "Mid (mirror); exact level not stated in receipt",
+      "technical_area_responsibilities": "Build/run/support internal web application's AI infrastructure and self-hosted model; collaborate with application developers. Official ADP text unavailable.",
+      "posting_url": "https://safaricircuits.com/safari-careers/",
+      "job_id": null,
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "midsized or large; unresolved across 250 threshold",
+      "size_evidence": "LinkedIn 201–500; 131 associated profiles not headcount",
+      "size_source": "https://www.linkedin.com/company/safari-circuits-llc",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a21a21cb92c48e7",
+        "thread_id": "1a21a21cb92c48e7",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 5:12:31 PM",
+        "confirmation_timestamp_utc": "2026-11-26T23:12:31+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a21cb92c48e7"
+      }
+    },
+    {
+      "company": "Arista Networks",
+      "role": null,
+      "department": null,
+      "location": null,
+      "seniority": null,
+      "technical_area_responsibilities": null,
+      "posting_url": null,
+      "job_id": null,
+      "posting_match_status": "Generic receipt; role/title/ID/posting unknown; Needs deeper research",
+      "company_size": "large >250",
+      "size_evidence": "LinkedIn 1,001–5,000; associated profiles 5,833",
+      "size_source": "https://www.linkedin.com/company/arista-networks-inc",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a21a1df978b2a43",
+        "thread_id": "1a21a1df978b2a43",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 5:08:20 PM",
+        "confirmation_timestamp_utc": "2026-11-26T23:08:20+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a1df978b2a43"
+      }
+    },
+    {
+      "company": "Honeycomb Insurance",
+      "role": null,
+      "department": null,
+      "location": null,
+      "seniority": null,
+      "technical_area_responsibilities": null,
+      "posting_url": null,
+      "job_id": null,
+      "posting_match_status": "Generic receipt; role/title/ID/posting unknown; Needs deeper research",
+      "company_size": "midsized 26–250 estimate",
+      "size_evidence": "LinkedIn 51–200, 214 associated profiles",
+      "size_source": "https://www.linkedin.com/company/honeycombinsurance/",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a21a0ff3c4793f8",
+        "thread_id": "1a21a0ff3c4793f8",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 4:53:02 PM",
+        "confirmation_timestamp_utc": "2026-11-26T22:53:02+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a0ff3c4793f8"
+      }
+    },
+    {
+      "company": "Crafty",
+      "role": "Software Engineer II",
+      "department": "Engineering / Crafty Platform; reports to Director of Engineering",
+      "location": "Chicago; 3 office days/week",
+      "seniority": "Mid; 2–4 years",
+      "technical_area_responsibilities": "Ruby/Rails, Postgres, Vue, CI/CD and Claude Code; own scoped full-stack features, testing, code review and platform quality.",
+      "posting_url": "https://ats.rippling.com/crafty/jobs/dff5bfd3-320b-480b-a9f9-356b5a31fa29",
+      "job_id": "dff5bfd3-320b-480b-a9f9-356b5a31fa29 (public posting candidate)",
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "large >250 estimate",
+      "size_evidence": "LinkedIn 201–500 and 260 associated profiles; threshold estimate uncertain",
+      "size_source": "https://www.linkedin.com/company/craftydelivers",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a21a0a7b7128055",
+        "thread_id": "1a21a0a7b7128055",
+        "original_recipient": [
+          "Manikonda Tharun tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 4:47:03 PM",
+        "confirmation_timestamp_utc": "2026-11-26T22:47:03+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a0a7b7128055"
+      }
+    },
+    {
+      "company": "CrowdStrike",
+      "role": "DevOps Engineer (Remote)",
+      "department": "Engineering / DevOps; exact platform team unknown",
+      "location": "USA remote CA in candidate postings",
+      "seniority": "2–3 years in R30873 candidate",
+      "technical_area_responsibilities": "CI/CD, IaC, scripting Python/Bash, Terraform/Ansible, containers, cloud, observability and security; escalates to senior engineers/platform owners.",
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote-CA/DevOps-Engineer--Remote-_R30873",
+      "job_id": "R30873 / R30874 same-title variants; applied ID unresolved",
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "large >250",
+      "size_evidence": "Built In 11,000 employees",
+      "size_source": "https://builtin.com/company/crowdstrike/jobs/content",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a219faa49f6aca0",
+        "thread_id": "1a219faa49f6aca0",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 4:29:45 PM",
+        "confirmation_timestamp_utc": "2026-11-26T22:29:45+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a219faa49f6aca0"
+      }
+    },
+    {
+      "company": "CarGurus",
+      "role": "Software Development Engineer II",
+      "department": "Engineering; candidate Conversion/backend team, exact team unresolved",
+      "location": "Boston or Dublin variants; receipt unspecified",
+      "seniority": "Mid; candidate 2–4 years",
+      "technical_area_responsibilities": "Candidate Conversion posting: Java/Spring Boot, Kafka, MongoDB, Redis, AWS, REST and LLM-backed dealer insights. Do not assign this team without applied requisition.",
+      "posting_url": "https://careers.cargurus.com/us/en/c/engineering-technology-jobs",
+      "job_id": null,
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "large >250",
+      "size_evidence": "LinkedIn 1,001–5,000",
+      "size_source": "https://pm.linkedin.com/company/cargurus",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a219ed33cf5d98b",
+        "thread_id": "1a219ed33cf5d98b",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 4:15:04 PM",
+        "confirmation_timestamp_utc": "2026-11-26T22:15:04+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a219ed33cf5d98b"
+      }
+    },
+    {
+      "company": "Vestwell",
+      "role": "Software Engineer",
+      "department": "Engineering / distributed financial savings platform",
+      "location": "New York / Austin / King of Prussia / Scottsdale (candidate posting)",
+      "seniority": "Individual contributor; independently scoped delivery",
+      "technical_area_responsibilities": "Event-driven financial services, APIs, Angular/React, testing, CI/CD and AI coding agents; correctness/security/auditability.",
+      "posting_url": "https://job-boards.greenhouse.io/vestwell/jobs/8209319003",
+      "job_id": "8209319003 (candidate; not in receipt)",
+      "posting_match_status": "Public candidate posting; receipt contains title but no requisition. Do not assume exact team/location/ID.",
+      "company_size": "large >250 estimate",
+      "size_evidence": "Built In 500 employees",
+      "size_source": "https://www.builtinaustin.com/company/vestwell/jobs",
+      "application_status": "Submission received; reviewing",
+      "source": {
+        "account": "tmanikon.1@gmail.com",
+        "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+        "message_id": "1a218c7573192b6e",
+        "thread_id": "1a218c7573192b6e",
+        "original_recipient": [
+          "tmanikon.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "11/26/2026, 10:54:05 AM",
+        "confirmation_timestamp_utc": "2026-11-26T16:54:05+00:00",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a218c7573192b6e"
+      }
+    }
+  ],
+  "people": [
+    {
+      "slug": "crafty",
+      "run_id": "01M8D599MKKHPESDYN9ZZ8WEJB",
+      "cost": 0.026,
+      "name": "David Boyer",
+      "title": "Director of Engineering",
+      "email": "david@craftydelivers.com",
+      "email_status": "Verified — provider-reported; not independently identity-verified",
+      "linkedin_url": "http://www.linkedin.com/in/david-boyer-b66b89a2",
+      "company": "Crafty",
+      "domain": "craftydelivers.com",
+      "catch_all": false,
+      "priority": 1,
+      "department": "Engineering",
+      "relationship": "Strong hiring-manager inference: official team page names him Director of Engineering; matching job explicitly reports to that title. Specific requisition ownership not independently confirmed.",
+      "confidence": "High",
+      "role_relevance": 5,
+      "hiring_influence": 5,
+      "evidence_quality": 5,
+      "reachability": 5,
+      "evidence_urls": [
+        "https://www.craftydelivers.com/about",
+        "https://ats.rippling.com/crafty/jobs/dff5bfd3-320b-480b-a9f9-356b5a31fa29"
+      ],
+      "verifier_status": "No separate verifier called; Apollo email_status verified",
+      "best_route": "Individual work email; LinkedIn alternative",
+      "x_url": null,
+      "application_message_id": "1a21a0a7b7128055",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a0a7b7128055"
+    },
+    {
+      "slug": "safari",
+      "run_id": "01M8D5AAMMN1KBPV5F3GRGKJPY",
+      "cost": 0.026,
+      "name": "Katelin Hill",
+      "title": "HR / Recruiter",
+      "email": "kdhill@safaricircuits.com",
+      "email_status": "Verified — provider-reported; not independently identity-verified",
+      "linkedin_url": "http://www.linkedin.com/in/katelin-hill-570744286",
+      "company": "Safari Circuits, LLC",
+      "domain": "safaricircuits.com",
+      "catch_all": false,
+      "priority": 1,
+      "department": "HR / Recruiting",
+      "relationship": "Company reposts her current hiring invitations across Safari positions; appropriate recruiting route for AI Engineer, not proven owner.",
+      "confidence": "High",
+      "role_relevance": 4,
+      "hiring_influence": 4,
+      "evidence_quality": 5,
+      "reachability": 5,
+      "evidence_urls": [
+        "https://www.linkedin.com/company/safari-circuits-llc",
+        "https://www.linkedin.com/in/katelin-hill-570744286"
+      ],
+      "verifier_status": "No separate verifier called; Apollo email_status verified",
+      "best_route": "Individual work email; LinkedIn alternative",
+      "x_url": null,
+      "application_message_id": "1a21a21cb92c48e7",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a21cb92c48e7"
+    },
+    {
+      "slug": "early",
+      "run_id": "01M8D5ARC9WPZD7JG7QYCPA6P0",
+      "cost": 0.026,
+      "name": "Heather Gomez",
+      "title": "Lead Technical Recruiter",
+      "email": "heather.gomez@earlywarning.com",
+      "email_status": "Verified — provider-reported; not independently identity-verified",
+      "linkedin_url": "http://www.linkedin.com/in/heather-gomez-1b053226",
+      "company": "Early Warning",
+      "domain": "earlywarning.com",
+      "catch_all": true,
+      "priority": 1,
+      "department": "Technical recruiting",
+      "relationship": "Official employer recruiter spotlight and public engineering hiring references; appropriate technical recruiting route, exact DevOps requisition not proven.",
+      "confidence": "Medium",
+      "role_relevance": 4,
+      "hiring_influence": 4,
+      "evidence_quality": 4,
+      "reachability": 4,
+      "evidence_urls": [
+        "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7151635719185125377/",
+        "https://www.linkedin.com/in/heather-gomez-1b053226"
+      ],
+      "verifier_status": "No separate verifier called; Apollo email_status verified",
+      "best_route": "Individual work email; LinkedIn alternative",
+      "x_url": null,
+      "application_message_id": "1a21a3d8965f739a",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a3d8965f739a"
+    },
+    {
+      "slug": "vestwell",
+      "run_id": "01M8D5BW3XFP5TR1NHN36CSXQN",
+      "cost": 0.026,
+      "name": "Shane Vierra",
+      "title": "Head of Recruiting",
+      "email": "shane.vierra@vestwell.com",
+      "email_status": "Verified — provider-reported; not independently identity-verified",
+      "linkedin_url": "http://www.linkedin.com/in/shanevierra",
+      "company": "Vestwell",
+      "domain": "vestwell.com",
+      "catch_all": true,
+      "priority": 1,
+      "department": "Recruiting",
+      "relationship": "Public job poster identifies Head of Recruiting; own post invites engineering candidates. Routing lead, not proven Software Engineer owner. Older directory GTM/Ops title conflicts with newer public title.",
+      "confidence": "High",
+      "role_relevance": 4,
+      "hiring_influence": 4,
+      "evidence_quality": 5,
+      "reachability": 4,
+      "evidence_urls": [
+        "https://www.linkedin.com/jobs/view/contract-recruiter-at-vestwell-4474421007",
+        "https://www.linkedin.com/posts/shanevierra_ive-been-a-part-of-the-built-in-community-activity-7417979960629293056-5HNJ"
+      ],
+      "verifier_status": "No separate verifier called; Apollo email_status verified",
+      "best_route": "Individual work email; LinkedIn alternative",
+      "x_url": null,
+      "application_message_id": "1a218c7573192b6e",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a218c7573192b6e"
+    },
+    {
+      "slug": "piper",
+      "run_id": "01M8D5CB4E6SPZQ6WXEEHNTHQ3",
+      "cost": 0.026,
+      "name": "Michael Ujifusa",
+      "title": "Platform Engineering Senior",
+      "email": "michael.ujifusa@psc.com",
+      "email_status": "Verified — provider-reported; not independently identity-verified",
+      "linkedin_url": "http://www.linkedin.com/in/michael-ujifusa-7528a548",
+      "company": "Piper Sandler",
+      "domain": "pipersandler.com",
+      "catch_all": false,
+      "priority": 3,
+      "department": "Platform Engineering",
+      "relationship": "Current platform engineer and public DevOps/software engineering background. Relevant team referral route; do not call hiring manager. Corporate psc.com email domain confirmed on official site.",
+      "confidence": "Medium",
+      "role_relevance": 4,
+      "hiring_influence": 2,
+      "evidence_quality": 4,
+      "reachability": 5,
+      "evidence_urls": [
+        "https://www.linkedin.com/in/michael-ujifusa-7528a548",
+        "https://www.pipersandler.com/do-not-email-registry"
+      ],
+      "verifier_status": "No separate verifier called; Apollo email_status verified",
+      "best_route": "Individual work email; LinkedIn alternative",
+      "x_url": null,
+      "application_message_id": "1a21a43de1438fd3",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a43de1438fd3"
+    },
+    {
+      "slug": "quo",
+      "run_id": "01M8D5DFH86TWNTW3MACCWK6G1",
+      "cost": 0.026,
+      "name": "Leah Bent",
+      "title": "VP of Recruiting",
+      "email": "leah@quo.com",
+      "email_status": "Verified — provider-reported; not independently identity-verified",
+      "linkedin_url": "http://www.linkedin.com/in/leahebent",
+      "company": "Quo",
+      "domain": "quo.com",
+      "catch_all": true,
+      "priority": 1,
+      "department": "Recruiting",
+      "relationship": "Official careers page names VP Recruiting; can route Mobile Engineer request to assigned recruiter/mobile manager. No evidence she directly handles this requisition.",
+      "confidence": "High",
+      "role_relevance": 4,
+      "hiring_influence": 4,
+      "evidence_quality": 5,
+      "reachability": 4,
+      "evidence_urls": [
+        "https://www.quo.com/careers",
+        "https://www.quo.com/blog/es/author/leahbgrav/"
+      ],
+      "verifier_status": "No separate verifier called; Apollo email_status verified",
+      "best_route": "Individual work email; LinkedIn alternative",
+      "x_url": null,
+      "application_message_id": "1a21a24c81391545",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a24c81391545"
+    },
+    {
+      "slug": "crowd",
+      "run_id": "01M8D5DV7RWZYM9B8EHX5N68HT",
+      "cost": 0.026,
+      "name": "Daniella Gray",
+      "title": "Lead Technical Sourcer",
+      "email": "daniella.gray@crowdstrike.com",
+      "email_status": "Verified — provider-reported; not independently identity-verified",
+      "linkedin_url": "http://www.linkedin.com/in/daniellalgray",
+      "company": "CrowdStrike",
+      "domain": "crowdstrike.com",
+      "catch_all": true,
+      "priority": 1,
+      "department": "Technical talent acquisition",
+      "relationship": "US technical recruiting background; current provider title Lead Technical Sourcer. Routing lead for DevOps, no proven requisition ownership.",
+      "confidence": "Medium",
+      "role_relevance": 4,
+      "hiring_influence": 3,
+      "evidence_quality": 4,
+      "reachability": 4,
+      "evidence_urls": [
+        "https://www.linkedin.com/in/daniellalgray"
+      ],
+      "verifier_status": "No separate verifier called; Apollo email_status verified",
+      "best_route": "Individual work email; LinkedIn alternative",
+      "x_url": null,
+      "application_message_id": "1a219faa49f6aca0",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a219faa49f6aca0"
+    },
+    {
+      "slug": "manulife",
+      "run_id": "01M8D5EB6PGRER0BD3YHDJ9HXH",
+      "cost": 0.026,
+      "name": "Nitakshi Sood",
+      "title": "Director of Artificial Intelligence",
+      "email": "nitakshi_sood@manulife.com",
+      "email_status": "Verified — provider-reported; not independently identity-verified",
+      "linkedin_url": "http://www.linkedin.com/in/nitakshisood",
+      "company": "Manulife / John Hancock",
+      "domain": "manulife.com",
+      "catch_all": false,
+      "priority": 2,
+      "department": "Artificial Intelligence",
+      "relationship": "Full identity/employer publicly resolved from free preview; Apollo current AI Director title. Related AI department manager, not confirmed Long-Term Care team or applied job owner. Confirm team before tailoring outreach.",
+      "confidence": "Medium",
+      "role_relevance": 3,
+      "hiring_influence": 4,
+      "evidence_quality": 3,
+      "reachability": 5,
+      "evidence_urls": [
+        "https://ca.linkedin.com/in/nitakshisood"
+      ],
+      "verifier_status": "No separate verifier called; Apollo email_status verified",
+      "best_route": "Individual work email; LinkedIn alternative",
+      "x_url": null,
+      "application_message_id": "1a21a36ae51c3a2b",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a36ae51c3a2b"
+    },
+    {
+      "company": "CarGurus",
+      "name": "Bob Findlay",
+      "title": "Technical Sourcer / Recruiter",
+      "department": "Engineering recruiting",
+      "priority": 1,
+      "relationship": "Public profile explicitly focuses on engineering roles at CarGurus and invites messages to his email. Exact role ownership unresolved.",
+      "linkedin_url": "https://www.linkedin.com/in/bobfindlayrecruiter",
+      "evidence_urls": [
+        "https://www.linkedin.com/in/bobfindlayrecruiter"
+      ],
+      "email": "bfindlay@cargurus.com",
+      "email_status": "Public but unverified",
+      "confidence": "High",
+      "role_relevance": 4,
+      "hiring_influence": 4,
+      "evidence_quality": 5,
+      "reachability": 5,
+      "x_url": null,
+      "best_route": "Public individual work email",
+      "verifier_status": "Not checked",
+      "application_message_id": "1a219ed33cf5d98b",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a219ed33cf5d98b"
+    },
+    {
+      "company": "CarGurus",
+      "name": "Nick Picardi",
+      "title": "Technical recruiting team lead (public bio)",
+      "department": "Technical recruiting",
+      "priority": 1,
+      "relationship": "Own profile says he leads technical recruiting; relevant engineering recruiting escalation/routing contact.",
+      "linkedin_url": "https://www.linkedin.com/in/nick-picardi",
+      "evidence_urls": [
+        "https://www.linkedin.com/in/nick-picardi"
+      ],
+      "email": null,
+      "email_status": "Not found",
+      "confidence": "High",
+      "role_relevance": 4,
+      "hiring_influence": 4,
+      "evidence_quality": 5,
+      "reachability": 3,
+      "x_url": null,
+      "best_route": "LinkedIn",
+      "verifier_status": "Not checked",
+      "application_message_id": "1a219ed33cf5d98b",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a219ed33cf5d98b"
+    },
+    {
+      "company": "Quo",
+      "name": "Lee Morris",
+      "title": "VP of Engineering",
+      "department": "Engineering",
+      "priority": 2,
+      "relationship": "Official leadership page confirms engineering responsibility. Department routing contact for mobile manager; not proven mobile hiring manager.",
+      "linkedin_url": "https://www.linkedin.com/in/leeallanmorris",
+      "evidence_urls": [
+        "https://www.quo.com/about",
+        "https://www.quo.com/blog/author/leemorris/"
+      ],
+      "email": null,
+      "email_status": "Not found",
+      "confidence": "High",
+      "role_relevance": 4,
+      "hiring_influence": 4,
+      "evidence_quality": 5,
+      "reachability": 3,
+      "x_url": null,
+      "best_route": "LinkedIn",
+      "verifier_status": "Not checked",
+      "application_message_id": "1a21a24c81391545",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a24c81391545"
+    },
+    {
+      "company": "Early Warning",
+      "name": "Gulshan Almasbekova",
+      "title": "DevOps Engineer (public bio)",
+      "department": "DevOps",
+      "priority": 3,
+      "relationship": "Public profile lists current employer, DevOps background and Chicago location matching candidate posting. Same-function referral possibility; exact team unknown.",
+      "linkedin_url": "https://www.linkedin.com/in/gulshan-almas",
+      "evidence_urls": [
+        "https://www.linkedin.com/in/gulshan-almas"
+      ],
+      "email": null,
+      "email_status": "Not found",
+      "confidence": "Medium",
+      "role_relevance": 4,
+      "hiring_influence": 2,
+      "evidence_quality": 4,
+      "reachability": 3,
+      "x_url": null,
+      "best_route": "LinkedIn",
+      "verifier_status": "Not checked",
+      "application_message_id": "1a21a3d8965f739a",
+      "source_account": "tmanikon.1@gmail.com",
+      "source_link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a21a3d8965f739a"
+    }
+  ],
+  "research_cost_usd": 0.208,
+  "maximum_company_cost_usd": 0.026,
+  "wallet_balance_usd": 9.13302,
+  "company_paid_cap_usd": 0.11,
+  "outreach_performed": false,
+  "limitations": [
+    "Arista and Honeycomb cannot have role-specific research assigned until applied role is identified. No generic receipt was matched to a current vacancy.",
+    "Manulife current matching candidate JR26111069 official global page says expired, localized page still displays full posting. Receipt proves submission, not current vacancy status.",
+    "CarGurus candidate link 8243216 redirects to filled Backend Engineer II listing; not used as applied requisition. Boston/Dublin title variants remain ambiguous.",
+    "CrowdStrike R30873 and R30874 same-title variants not resolved to applied requisition.",
+    "Public profile/current employer evidence supports related leads, not proof of hiring ownership except strongest Crafty reporting-line inference.",
+    "No constructed emails, no deliverability probing, no paid employee discovery; free Apollo previews did not provide full names or email addresses."
+  ],
+  "excluded_messages": [
+    "Piper account activation: not application",
+    "Sutter duplicated status/rejection: not new submission",
+    "Rockwell application update: not new submission",
+    "SimSpace Manager Engineering position status update: not new submission",
+    "Hirelayer cumulative 4 jobs promotion: not new confirmations",
+    "Job alerts, Google/security/account setup, JustBacked verification and promotions excluded"
+  ],
+  "email_pattern_research": [
+    {
+      "company": "Piper Sandler",
+      "result": "Official individual examples first.last@psc.com, preferred names can differ. Corporate psc.com valid despite website pipersandler.com. No candidate constructed.",
+      "sources": [
+        "https://www.pipersandler.com/about/people/ben-allen",
+        "https://www.pipersandler.com/sites/default/files/document/PSC_Asset_Wealth_Management_Report_April_2025.pdf"
+      ],
+      "confidence": "High for domain; not proof for every mailbox"
+    },
+    {
+      "company": "Safari Circuits, LLC",
+      "result": "Historical djbriggs@safaricircuits.com from public 2022 supplier record; insufficient current company-wide format. Provider returned kdhill. No candidate constructed.",
+      "sources": [
+        "https://static.nhtsa.gov/odi/rcl/2022/RMISC-22V346-0569.pdf",
+        "https://safaricircuits.com/safari-careers/"
+      ],
+      "confidence": "Low for current pattern"
+    },
+    {
+      "company": "Crafty",
+      "result": "Historical public jpaul@craftydelivers.com; no multiple current individual examples. Provider returned david@; conflicting forms, no company-wide inference.",
+      "sources": [
+        "https://cake.fiu.edu/Publications/Bis%2Bal-19-LL.LaCAVR_Load_and_Constraints_Aware_Vehicle_Rerouting.IEEE.downloaded.pdf"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "company": "Vestwell",
+      "result": "Published individual first.last examples in sales map; insufficient to prove recruiter mailbox. Provider supplied Shane address.",
+      "sources": [
+        "https://save.with.vestwell.com/hubfs/Advisor%20Sales%20Map.pdf"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "company": "Manulife / John Hancock",
+      "result": "Official media contacts include underscore-separated names. Regional/name differences possible. No constructed candidate.",
+      "sources": [
+        "https://www.manulife.com/ca/en/about-us/contact/media"
+      ],
+      "confidence": "Medium"
+    },
+    {
+      "company": "CarGurus",
+      "result": "Bob Findlay explicitly publishes bfindlay@cargurus.com. No need to infer pattern for Bob or pay to reveal him. Nick email not guessed.",
+      "sources": [
+        "https://www.linkedin.com/in/bobfindlayrecruiter"
+      ],
+      "confidence": "High for Bob only"
+    },
+    {
+      "company": "Early Warning",
+      "result": "Public search found shared inboxes and masked directory results only; no adequate current individual pattern. Paid targeted enrichment used.",
+      "sources": [
+        "https://www.earlywarning.com/newsroom"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "company": "Quo",
+      "result": "Public pattern search found shared hello/support/security addresses; insufficient for individual format. Paid targeted enrichment used; no guessed candidates.",
+      "sources": [
+        "https://www.quo.com/privacy",
+        "https://trust.quo.com/"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "company": "CrowdStrike",
+      "result": "Public search found shared recruiting/press addresses, no adequate individual pattern. Paid targeted enrichment used.",
+      "sources": [
+        "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote-CA/DevOps-Engineer--Remote-_R30873"
+      ],
+      "confidence": "Low"
+    }
+  ],
+  "free_discovery_runs": [
+    {
+      "company": "Quo",
+      "run_id": "01M8D58A7X1QNETY608X3WZTQ4",
+      "cost_usd": 0,
+      "results": 5,
+      "note": "Masked engineering managers; no full names invented. Publicly resolved Manuela is Growth manager, not assumed mobile owner."
+    },
+    {
+      "company": "Quo",
+      "run_id": "01M8D5B5PD0H7RYXR69Q67PGZD",
+      "cost_usd": 0,
+      "results": 1,
+      "note": "Masked GTM recruiter preview not promoted as mobile contact."
+    },
+    {
+      "company": "Manulife",
+      "run_id": "01M8D5CR6DEYEVD01SA7N42V5X",
+      "cost_usd": 0,
+      "results": 5,
+      "note": "Nitakshi Sood identity resolved using public LinkedIn before paid targeted match."
+    }
+  ],
+  "cost_ledger": [
+    {
+      "company": "Crafty",
+      "run_id": "01M8D599MKKHPESDYN9ZZ8WEJB",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "max_reserved_usd": 0.026,
+      "actual_usd": 0.026,
+      "company_remaining_cap_usd": 0.084
+    },
+    {
+      "company": "Safari Circuits, LLC",
+      "run_id": "01M8D5AAMMN1KBPV5F3GRGKJPY",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "max_reserved_usd": 0.026,
+      "actual_usd": 0.026,
+      "company_remaining_cap_usd": 0.084
+    },
+    {
+      "company": "Early Warning",
+      "run_id": "01M8D5ARC9WPZD7JG7QYCPA6P0",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "max_reserved_usd": 0.026,
+      "actual_usd": 0.026,
+      "company_remaining_cap_usd": 0.084
+    },
+    {
+      "company": "Vestwell",
+      "run_id": "01M8D5BW3XFP5TR1NHN36CSXQN",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "max_reserved_usd": 0.026,
+      "actual_usd": 0.026,
+      "company_remaining_cap_usd": 0.084
+    },
+    {
+      "company": "Piper Sandler",
+      "run_id": "01M8D5CB4E6SPZQ6WXEEHNTHQ3",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "max_reserved_usd": 0.026,
+      "actual_usd": 0.026,
+      "company_remaining_cap_usd": 0.084
+    },
+    {
+      "company": "Quo",
+      "run_id": "01M8D5DFH86TWNTW3MACCWK6G1",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "max_reserved_usd": 0.026,
+      "actual_usd": 0.026,
+      "company_remaining_cap_usd": 0.084
+    },
+    {
+      "company": "CrowdStrike",
+      "run_id": "01M8D5DV7RWZYM9B8EHX5N68HT",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "max_reserved_usd": 0.026,
+      "actual_usd": 0.026,
+      "company_remaining_cap_usd": 0.084
+    },
+    {
+      "company": "Manulife / John Hancock",
+      "run_id": "01M8D5EB6PGRER0BD3YHDJ9HXH",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "max_reserved_usd": 0.026,
+      "actual_usd": 0.026,
+      "company_remaining_cap_usd": 0.084
+    }
+  ]
+}

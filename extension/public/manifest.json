@@ -70,17 +70,17 @@
     },
     {
       "matches": ["https://www.linkedin.com/jobs/*"],
-      "js": ["content-script.js"],
+      "js": ["content-script.js", "resume-pill.js"],
       "run_at": "document_idle"
     },
     {
       "matches": ["https://hiring.cafe/*", "https://www.hiring.cafe/*", "https://hiringcafe.com/*", "https://www.hiringcafe.com/*"],
-      "js": ["hiringcafe-content-script.js"],
+      "js": ["hiringcafe-content-script.js", "resume-pill.js"],
       "run_at": "document_idle"
     },
     {
       "matches": ["https://www.dice.com/*", "https://dice.com/*"],
-      "js": ["dice-content-script.js"],
+      "js": ["dice-content-script.js", "resume-pill.js"],
       "run_at": "document_idle"
     },
     {
@@ -98,7 +98,7 @@
         "*://jobs.ashbyhq.com/*", "*://*.ashbyhq.com/*", "*://*.ashby.com/*",
         "*://ats.rippling.com/*", "*://*.rippling.com/*"
       ],
-      "js": ["ats-content-script.js"],
+      "js": ["ats-content-script.js", "resume-pill.js"],
       "run_at": "document_idle"
     },
     {

@@ -1,0 +1,54 @@
+{
+  "date_chicago": "2026-11-20",
+  "coverage": "2 of 2 exact authorized accounts",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_messages_reviewed": 3,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_messages_reviewed": 12,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    }
+  ],
+  "scope": "Received during Chicago November20 as of review; all returned Gmail pages consumed. Excluded mailbox not accessed.",
+  "new_application_confirmations": 0,
+  "combined_unique_new_roles": 0,
+  "new_research_leads": 0,
+  "new_individual_work_emails": 0,
+  "paid_research_cost_usd": 0,
+  "contact_research": "No new receipts; no old roles substituted and no paid research performed.",
+  "material_update": {
+    "type": "Interview event confirmation; excluded from new applications",
+    "company": "Prominent",
+    "role": "Sr. Full Stack Developer",
+    "scheduled_start": "2026-11-20T21:00:00-06:00",
+    "scheduled_end": "2026-11-20T21:30:00-06:00",
+    "timezone": "America/Chicago",
+    "format": "Video",
+    "notes": "Confirmation says9:00PM CST; separate tips email says camera must be on and audio/video working. Sender Alex is not independently established as a real human; not counted as named contact.",
+    "source_account": "tmanikonda.1@gmail.com",
+    "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+    "message_id": "1a1f8db077c73303",
+    "thread_id": "1a1f8db077c73303",
+    "original_recipient": [
+      "tmanikonda.1@gmail.com"
+    ],
+    "confirmation_received_chicago": "2026-11-20 06:07:45 CST",
+    "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1f8db077c73303",
+    "tips_gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1f8db0ecade146"
+  },
+  "excluded_categories": [
+    "job alerts/promotions",
+    "account verification",
+    "VitVio/CrossCountry/Williams/Bloomerang/Zip/CrowdStrike/Milwaukee Tool rejection or application-status messages",
+    "Prominent interview confirmation and tips; not application submission"
+  ],
+  "outreach_performed": false
+}

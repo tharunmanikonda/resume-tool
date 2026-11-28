@@ -26,7 +26,7 @@
     },
     {
       "category": "Cloud & DevOps",
-      "items": "AWS (EC2, S3, SageMaker), CI/CD (GitHub Actions), Prometheus, Grafana, Git"
+      "items": "AWS (Lambda, API Gateway, S3, DynamoDB, EventBridge, EC2), CI/CD (GitHub Actions), Docker, Prometheus, Grafana, Git"
     }
   ],
   "experience": [
@@ -36,13 +36,12 @@
       "title": "Applied AI Engineer / Full Stack Developer",
       "dates": "May 2025 – Present",
       "bullets": [
-        "Architected an enterprise AI referral system by designing prompt-evaluated classification pipelines using LangChain, increasing weekly active interactions from 5,000 to 7,000.",
-        "Improved intent classification F1-score from 0.72 to 0.86 by benchmarking zero-shot vs. few-shot prompting strategies, reducing customer support ticket volume by 120 weekly.",
-        "Productionized secure LLM gateway services using Node.js and JWT, implementing rate-limiting and token-cost optimization strategies that reduced API overhead by 18%.",
-        "Integrated AI-powered static analysis into CI/CD workflows, utilizing prompt engineering techniques to identify 15% more logical edge cases prior to deployment.",
-        "Designed scalable backend APIs using Node.js and FastAPI to support AI-driven workflows, maintaining sub-second response times under high concurrency.",
-        "Partnered with product and analytics teams to define evaluation metrics and run A/B experiments for LLM-driven features, iteratively improving model performance based on user behavior signals.",
-        "Integrated AI-powered code reviews into the CI/CD workflow, utilizing Prompt Engineering to identify 15% more edge cases in Python microservices before production deployment."
+        "Architected an enterprise referral intake and classification system using workflow pipelines, increasing weekly active interactions from 5,000 to 7,000.",
+        "Productionized secure API gateway services using Node.js and JWT, implementing distributed rate-limiting strategies that reduced API overhead by 18%.",
+        "Integrated automated static analysis into CI/CD workflows, identifying 15% more logical edge cases prior to deployment.",
+        "Designed scalable backend APIs using Node.js and FastAPI to support workflow services, maintaining sub-second response times under high concurrency.",
+        "Partnered with product and analytics teams to define evaluation metrics and run A/B experiments for features, iteratively improving performance based on user behavior signals.",
+        "Integrated automated code reviews into the CI/CD workflow, identifying 15% more edge cases in Python microservices before production deployment."
       ]
     },
     {
@@ -51,12 +50,12 @@
       "title": "Full Stack Developer",
       "dates": "February 2024 – May 2025",
       "bullets": [
-        "Designed and productionized AI infrastructure for trip audits, implementing anomaly detection (Isolation Forest) on ride metadata across 200,000+ weekly trips.",
-        "Built feature engineering pipelines in Python to normalize time-series and categorical ride data, improving anomaly detection consistency and model stability.",
-        "Implemented embedding-based semantic caching with similarity thresholds greater than 0.85, supporting 1M+ monthly transactions and reducing inference latency by 32%.",
+        "Architected and productionized backend services and ingestion pipelines for trip audits in Python, validating ride metadata across 200,000+ weekly trips to detect and isolate transaction discrepancies.",
+        "Developed asynchronous data processing and ETL pipelines in Python to normalize time-series and categorical ride data, improving data consistency and audit pipeline reliability.",
+        "Implemented distributed in-memory caching and query optimization layers in Python and Redis, supporting 1M+ monthly transactions and reducing backend API response latency by 32%.",
         "Orchestrated real-time data pipelines using Kafka and Python microservices to validate fare adjustments for 75,000+ daily bookings.",
-        "Developed model observability dashboards using Prometheus and Grafana, analyzing over 50,000 telemetry metrics to maintain inference reliability and reduce average UI latency to 1.2 seconds.",
-        "Implemented inference fallback and rate-control mechanisms to maintain 99.9% service uptime during peak ride demand periods."
+        "Developed observability dashboards using Prometheus and Grafana, analyzing over 50,000 telemetry metrics to maintain service reliability and reduce average UI latency to 1.2 seconds.",
+        "Implemented request fallback and rate-limiting controls across backend microservices to maintain 99.9% service uptime during peak ride demand periods."
       ]
     },
     {
@@ -67,7 +66,7 @@
       "bullets": [
         "Formulated dashboard views with JSP, HTML, and CSS, integrating with Spring Boot controllers to track 120+ operational KPIs, resulting in real-time monitoring of financial audit metrics.",
         "Created REST APIs in Spring Boot and J2EE, enabling data exchange between PostgreSQL and frontend layers, resulting in consistent synchronization across 10 enterprise audit applications.",
-        "Implemented Spring Security with JWT, enforcing user-level authentication, resulting in secure handling of 50,000+ monthly audit transactions without data integrity failures.",
+        "Implemented Spring Security with JWT for user-level authentication and role-based access control across 50,000+ monthly audit transactions.",
         "Integrated document workflows with AWS S3 and configured storage using Python scripts, resulting in audit traceability for 15,000+ compliance files across multiple business units.",
         "Refactored backend classes into modular services and applied Thymeleaf templates for UI rendering, resulting in simplified code maintenance and reduced bug resolution effort by 200+ developer hours.",
         "Collaborated with compliance teams to translate regulatory requirements into automated backend validation workflows, reducing manual review effort."

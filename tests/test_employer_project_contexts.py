@@ -21,6 +21,7 @@ def test_selected_profile_contexts_do_not_include_unselected_employers():
 
 
 def test_changing_preset_changes_generation_fingerprint(monkeypatch):
+    monkeypatch.setenv("RESUME_STORY_TAILORING", "0")
     import app
     calls = []
     def stop(stage, schema, prompt, inputs):

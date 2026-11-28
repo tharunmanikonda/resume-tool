@@ -1,0 +1,128 @@
+{
+  "resume": {
+    "name": "MANIKONDA THARUN",
+    "title": "Full Stack Engineer | Applied AI & Autonomous Systems",
+    "contact": {
+      "location": "California, USA",
+      "phone": "(205)259-8634",
+      "email": "tharun.manikonda1@outlook.com"
+    },
+    "summary": "Full Stack and Applied AI Engineer with 4+ years of experience building production systems that connect model decisions to reliable software execution. Experienced in real-time pipelines, inference fallback, monitoring, anomaly detection, LLM evaluation, document workflows, and cloud-native APIs. Strong fit for physical-AI teams working across planning, tool use, control, simulation, and feedback because I focus on making automated actions observable, recoverable, measurable, and safe to operate.",
+    "technical_skills": [
+      {
+        "category": "AI & Autonomous Systems",
+        "items": "LLM Evaluation, RAG, LangChain, Prompt Benchmarking, Model Routing, Hallucination Mitigation, Anomaly Detection, Inference Fallback, Tool-Use Workflows"
+      },
+      {
+        "category": "Backend & Distributed Systems",
+        "items": "Python, FastAPI, Node.js, TypeScript, Java Spring Boot, Kafka, REST APIs, Microservices, Real-Time Pipelines"
+      },
+      {
+        "category": "Observability & Reliability",
+        "items": "Prometheus, Grafana, Monitoring, Rate Control, Validation Pipelines, CI/CD, GitHub Actions, Docker, Kubernetes"
+      },
+      {
+        "category": "Data & Document Workflows",
+        "items": "Pandas, Scikit-Learn, Embedding Optimization, Pinecone, pgvector, AWS S3, Document Extraction, Semantic Search"
+      },
+      {
+        "category": "Frontend",
+        "items": "React.js, Redux, HTML, CSS, Bootstrap, Tailwind CSS, Jest"
+      }
+    ],
+    "experience": [
+      {
+        "company": "McKinsey & Company",
+        "location": "CA, USA",
+        "title": "Applied AI Engineer / Full Stack Developer",
+        "dates": "May 2025 – Present",
+        "bullets": [
+          "Architected an enterprise AI referral system with prompt-evaluated classification pipelines, increasing weekly active interactions from 5,000 to 7,000.",
+          "Improved intent-classification F1 score from 0.72 to 0.86 by benchmarking zero-shot and few-shot strategies, reducing customer-support ticket volume by 120 per week.",
+          "Partnered with product and analytics teams to define evaluation metrics and run A/B experiments for LLM-driven features, using user behavior signals to improve model performance.",
+          "Productionized secure LLM gateway services with Node.js and JWT, adding rate limiting and token-cost optimization that reduced API overhead by 18%.",
+          "Built scalable Node.js and FastAPI services for AI-driven workflows, maintaining sub-second response times under high concurrency.",
+          "Integrated AI-powered static analysis and code-review workflows into CI/CD, identifying 15% more logical edge cases before deployment."
+        ]
+      },
+      {
+        "company": "Uber",
+        "location": "CA, USA",
+        "title": "Full Stack Developer",
+        "dates": "February 2024 – May 2025",
+        "bullets": [
+          "Designed and productionized AI infrastructure for trip audits using Isolation Forest anomaly detection across 200,000+ weekly trips.",
+          "Orchestrated real-time Kafka and Python microservice pipelines to validate fare adjustments for 75,000+ daily bookings.",
+          "Implemented inference fallback and rate-control mechanisms that maintained 99.9% service uptime during peak demand periods.",
+          "Built Prometheus and Grafana model-observability dashboards across 50,000+ telemetry metrics, reducing average UI latency to 1.2 seconds.",
+          "Implemented embedding-based semantic caching with similarity thresholds above 0.85 for 1M+ monthly transactions, reducing inference latency by 32%.",
+          "Built Python feature-engineering pipelines for time-series and categorical ride data, improving anomaly-detection consistency and model stability."
+        ]
+      },
+      {
+        "company": "KPMG",
+        "location": "India",
+        "title": "Java Full Stack Developer",
+        "dates": "September 2021 – July 2022",
+        "bullets": [
+          "Created Spring Boot and J2EE REST APIs connecting PostgreSQL and frontend layers across 10 enterprise audit applications.",
+          "Integrated document workflows with AWS S3 using Python automation, creating audit traceability for 15,000+ compliance files.",
+          "Implemented Spring Security and JWT authentication for 50,000+ monthly audit transactions without data-integrity failures.",
+          "Translated compliance requirements into automated backend validation workflows, reducing manual review effort.",
+          "Refactored backend classes into modular services, reducing bug-resolution effort by more than 200 developer hours."
+        ]
+      },
+      {
+        "company": "Trigent Software",
+        "location": "India",
+        "title": "Frontend Developer",
+        "dates": "March 2020 – August 2021",
+        "bullets": [
+          "Migrated 10+ legacy UI pages from jQuery to React.js with reusable components and consistent feature-update workflows.",
+          "Built responsive interfaces from 15+ Figma designs across five device types using CSS Grid and Bootstrap.",
+          "Created Jest unit and integration tests that detected and fixed 15+ UI regressions before release cycles.",
+          "Connected REST APIs through Axios and custom React middleware for secure session flows across eight application modules."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Enterprise AI Document Assistant (RAG System)",
+        "bullets": [
+          "Architected a Python and LangChain RAG system that automated information extraction across 5,000+ enterprise documents with 92% retrieval precision.",
+          "Implemented Pinecone vector search with tuned chunking strategies, delivering semantic search responses in under 500ms.",
+          "Built FastAPI endpoints and React dashboards and integrated AWS S3 for document storage and traceable retrieval workflows."
+        ]
+      },
+      {
+        "name": "NotchSafe — macOS Productivity Utility",
+        "bullets": [
+          "Engineered a native Swift and SwiftUI utility with AES-256-GCM encryption, Touch ID authentication, and persistent clipboard monitoring.",
+          "Designed a lightweight encrypted-storage workflow with a footprint below 5MB and no external dependencies."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "degree": "Master's in Computer Science",
+        "institution": "University of Alabama at Birmingham",
+        "dates": "August 2022 – December 2023"
+      },
+      {
+        "degree": "Bachelor of Engineering in Computer Science",
+        "institution": "K.S. Institute of Technology, Karnataka, India",
+        "dates": "June 2018 – May 2022"
+      }
+    ],
+    "certifications": [
+      "AWS Certified Solutions Architect – Associate"
+    ]
+  },
+  "output": {
+    "relative_directory": "Origin - Physical AI and Autonomous Systems",
+    "docx_file_name": "Manikonda Tharun - Origin Physical AI Engineer.docx",
+    "pdf_file_name": "Manikonda Tharun - Origin Physical AI Engineer.pdf",
+    "json_file_name": "origin-resume-request.json",
+    "format_profile": "outlook"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "tested_at": "2026-11-08",
+  "environment": "Signed-in ChatGPT web default Cloud environment",
+  "cloud_chat_url": "https://chatgpt.com/local/01a1be4a-2624-7115-991e-2883cdb650ee",
+  "status": "passed_isolated_cloud_fixture_with_inner_browser_sandbox_disabled",
+  "platform": {
+    "os": "Debian GNU/Linux 13.6 x86_64",
+    "kernel": "6.18.57",
+    "node": "24.22.1",
+    "npm": "11.9.0",
+    "python": "3.12.14"
+  },
+  "playwright": "1.65.0",
+  "chromium": "158.0.8127.18",
+  "passed": [
+    "Cloud shell execution",
+    "Playwright npm installation",
+    "Chromium download",
+    "No missing linked libraries",
+    "Loopback multipart fixture server startup",
+    "Server and browser process cleanup"
+  ],
+  "failed": [
+    "Sandboxed Chromium launch: No usable sandbox; SIGTRAP"
+  ],
+  "not_tested": [
+    "Public ATS networking",
+    "Actual employer forms and PDF upload",
+    "Login and CAPTCHA",
+    "Mobile approvals",
+    "Scheduling",
+    "Durable application history"
+  ],
+  "real_application_submitted": false,
+  "interpretation": "Core scripted submission mechanics work in the default cloud runtime with the approved diagnostic configuration. Native browser tool availability is not a blocker for this script-based test. Safe real-site execution, ATS compatibility and operational workflow remain separate gates.",
+  "initial_sandboxed_attempt": {
+    "success": false,
+    "error": "No usable sandbox!",
+    "signal": "SIGTRAP"
+  },
+  "approved_retry": {
+    "success": true,
+    "authorization": "Explicit approval for isolated synthetic diagnostic only; no authorization for real employer browsing without Chromium sandbox.",
+    "launch_options": {
+      "headless": true,
+      "chromiumSandbox": false
+    },
+    "playwright_added_no_sandbox_flag": true,
+    "outer_cloud_controls_changed": false,
+    "checks_passed": [
+      "Loopback server on random port",
+      "Non-fixture request rejected",
+      "page.pdf() synthetic PDF",
+      "Name and email fill",
+      "setInputFiles PDF selection",
+      "Explicit fixture approval",
+      "Submit click",
+      "Multipart fields and exact PDF SHA256 verified by server",
+      "Browser confirmation readback"
+    ],
+    "receipt": {
+      "filename": "synthetic.pdf",
+      "bytes": 14474,
+      "sha256": "3d4726b54ce30a71a6fa80ce880ace3f0c316ef61f6ca722e502eae89d4c2eb8"
+    },
+    "confirmation": "Success: synthetic application received",
+    "cleanup": {
+      "browser_exit_code": 0,
+      "remaining_test_browser_processes": 0,
+      "server_closed": true,
+      "connection_after_close": "ECONNREFUSED"
+    },
+    "failures": []
+  }
+}

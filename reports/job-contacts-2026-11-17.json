@@ -1,0 +1,1342 @@
+{
+  "date_chicago": "2026-11-17",
+  "automation_id": "daily-job-application-contact-research",
+  "coverage": "2 of 2 authorized accounts; all search pages consumed",
+  "scope": "Chicago Nov17 only; received-date confirmations, not independently proven submission timestamps except where explicitly stated",
+  "query": "after:1794895200 before:1794981600 -in:sent -in:drafts",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_messages": 3,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_messages": 40,
+      "new_application_confirmations": 25,
+      "next_page_token": null
+    }
+  ],
+  "counts": {
+    "new_application_confirmations": 25,
+    "companies": 25,
+    "identified_company_title_records": 21,
+    "role_unspecified_confirmations": 4,
+    "combined_unique_identified_roles": 21,
+    "unique_role_total_including_unspecified": "Unresolved; do not treat25 as proven unique roles",
+    "supported_named_people": 17,
+    "supported_contact_companies": 11,
+    "hold_people": 1,
+    "individual_public_work_emails": 2,
+    "identity_and_deliverability_verified_emails": 0
+  },
+  "paid_charges_usd": 0,
+  "paid_calls": 0,
+  "budget_per_company_usd": 0.11,
+  "research_status": "Inbox review complete; contact research partial with explicit deeper-research gaps. No drafts or messages created or sent.",
+  "applications": [
+    {
+      "company": "Risk & Insurance Education Alliance",
+      "title": "Technical Applications Specialist",
+      "id": "1a1eb87067914499",
+      "status": "Rejected at 16:46:31 CST; no outreach recommended",
+      "size": "Unknown; not estimated",
+      "location": "Unknown",
+      "seniority": "Unknown",
+      "team": "Application support; exact team unknown",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb87067914499",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 16:00:55 CST",
+      "original_timestamp": "2026-11-17T22:00:55+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb87067914499",
+      "job_evidence": "Not found",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Scopely",
+      "title": "Senior Game Security Engineer",
+      "id": "1a1eb8584873b210",
+      "status": "Received",
+      "size": "Large; official posting says thousands of staff",
+      "location": "US remote / Culver City hybrid",
+      "seniority": "Senior IC",
+      "team": "AAA cross-platform game security; C/C++, anti-cheat, reverse engineering",
+      "url": "https://job-boards.greenhouse.io/scopely/jobs/5482240008",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb8584873b210",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:59:18 CST",
+      "original_timestamp": "2026-11-17T21:59:18+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb8584873b210",
+      "job_evidence": "https://job-boards.greenhouse.io/scopely/jobs/5482240008",
+      "size_evidence": "https://job-boards.greenhouse.io/scopely/jobs/5482240008",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Quince",
+      "title": "Software Engineering in Test II, (SDET II)",
+      "id": "1a1eb83a03700c9b",
+      "status": "Received; email explicitly dates application Nov17",
+      "size": "Large; LinkedIn displays 2,006 employee profiles",
+      "location": "United States",
+      "seniority": "Mid; 3–5 years",
+      "team": "Engineering quality; UI/API/mobile automation, Playwright/Selenium, Java/Python/TypeScript, CI/CD",
+      "url": "https://job-boards.greenhouse.io/quince/jobs/5463919008",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb83a03700c9b",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:57:14 CST",
+      "original_timestamp": "2026-11-17T21:57:14+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb83a03700c9b",
+      "job_evidence": "https://job-boards.greenhouse.io/quince/jobs/5463919008",
+      "size_evidence": "https://in.linkedin.com/company/onequince/jobs",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Elvoro",
+      "title": "AI Creative Engineer (Social Media)",
+      "id": "1a1eb82f94058a05",
+      "status": "Received",
+      "size": "Unknown; founder-led does not establish headcount",
+      "location": "Worldwide remote, per syndicated JD",
+      "seniority": "Experienced contractor; exact level unconfirmed",
+      "team": "AI marketing content engine; Python/media APIs; official JD not recovered",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb82f94058a05",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:56:31 CST",
+      "original_timestamp": "2026-11-17T21:56:31+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb82f94058a05",
+      "job_evidence": "https://elvoro.com/about ; https://dab0tum8yfhtz.cloudfront.net/remote-jobs/elvoro-ai-creative-engineer-social-media",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Chronograph",
+      "title": "Role not stated",
+      "id": "1a1eb81e9ed4f868",
+      "status": "Received; exact role unresolved",
+      "size": "Unknown",
+      "location": "Unknown",
+      "seniority": "Unknown",
+      "team": "Unknown; cannot infer from current vacancies",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb81e9ed4f868",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:55:21 CST",
+      "original_timestamp": "2026-11-17T21:55:21+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb81e9ed4f868",
+      "job_evidence": "Not found",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Inductive Automation LLC",
+      "title": "Senior Software Engineer I (Java Security)",
+      "id": "1a1eb7d11eb1c759",
+      "status": "Received",
+      "size": "Likely large; 201–500 LinkedIn range crosses250; secondary423 estimate",
+      "location": "US remote indicated by current syndicated listing; official full JD not recovered",
+      "seniority": "Senior",
+      "team": "Software engineering; Java product security; historical JD not substituted for current requirements",
+      "url": "https://inductiveautomation.com/about/careers/division/software-engineering",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb7d11eb1c759",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:50:04 CST",
+      "original_timestamp": "2026-11-17T21:50:04+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb7d11eb1c759",
+      "job_evidence": "https://inductiveautomation.com/about/careers/division/software-engineering",
+      "size_evidence": "https://www.linkedin.com/company/inductive-automation/ ; https://aventure.vc/people/sabrina-reis",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Harrison.ai",
+      "title": "Site Reliability Engineer, Teleradiology",
+      "id": "1a1eb7c05b15eb8a",
+      "status": "Received",
+      "size": "Provisional midsized; Built In223; LinkedIn201–500 crosses250",
+      "location": "United States remote",
+      "seniority": "Experienced SRE; formal level unstated",
+      "team": "Infrastructure squad; teleradiology availability; GCP, Kubernetes, Grafana, SLO/error budgets",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb7c05b15eb8a",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:48:55 CST",
+      "original_timestamp": "2026-11-17T21:48:55+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb7c05b15eb8a",
+      "job_evidence": "https://builtin.com/job/site-reliability-engineer-teleradiology/12284825",
+      "size_evidence": "https://builtin.com/company/harrisonai/jobs ; https://www.linkedin.com/company/harrison-ai",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Zotec Partners",
+      "title": "Role not stated",
+      "id": "1a1eb7b5ba97fd53",
+      "status": "Received; exact role unresolved",
+      "size": "Unknown",
+      "location": "Unknown",
+      "seniority": "Unknown",
+      "team": "Unknown; cannot infer from current vacancies",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb7b5ba97fd53",
+      "original_recipient": [
+        "MANIKONDA THARUN tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:48:12 CST",
+      "original_timestamp": "2026-11-17T21:48:12+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb7b5ba97fd53",
+      "job_evidence": "Not found",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Hummingbird",
+      "title": "Role not stated",
+      "id": "1a1eb77e7892be83",
+      "status": "Received; exact role unresolved",
+      "size": "Unknown",
+      "location": "Unknown",
+      "seniority": "Unknown",
+      "team": "hummingbird.co; regtech company; applied team unknown",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb77e7892be83",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:44:25 CST",
+      "original_timestamp": "2026-11-17T21:44:25+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb77e7892be83",
+      "job_evidence": "Not found",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Coalition",
+      "title": "Embedded AI Builder",
+      "id": "1a1eb7317c4e10b7",
+      "status": "Received",
+      "size": "Large; LinkedIn501–1,000",
+      "location": "US remote, per syndicated JD",
+      "seniority": "2–6 years per syndicated JD",
+      "team": "Internal business AI automation; Claude/Glean, Python, APIs/MCP; exact reporting owner unknown",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb7317c4e10b7",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:39:10 CST",
+      "original_timestamp": "2026-11-17T21:39:10+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb7317c4e10b7",
+      "job_evidence": "https://www.olive.jobs/job/pst_618da16bd659ac71",
+      "size_evidence": "https://www.linkedin.com/company/coalitioninc/",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Glitch Productions",
+      "title": "Senior Pipeline TD, Lighting/Rendering",
+      "id": "1a1eb7110c55d6af",
+      "status": "Received",
+      "size": "Midsized; company LinkedIn51–200",
+      "location": "Sydney and Vancouver versions exist; applied location unresolved",
+      "seniority": "Senior",
+      "team": "3D production pipeline; Blender, Python, Maya/Unreal integration, lighting/rendering",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb7110c55d6af",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:36:57 CST",
+      "original_timestamp": "2026-11-17T21:36:57+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb7110c55d6af",
+      "job_evidence": "https://hitmarker.net/jobs/glitch-productions-senior-pipeline-td-lighting-rendering-5634195 ; https://hitmarker.net/jobs/glitch-productions-senior-pipeline-td-lighting-rendering-5634193",
+      "size_evidence": "https://www.linkedin.com/company/glitch-productions-pty-ltd/",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Coinbase",
+      "title": "Role not stated",
+      "id": "1a1eb705a958486b",
+      "status": "Received; exact role unresolved; cannot deduplicate against Nov16 role by company alone",
+      "size": "Unknown",
+      "location": "Unknown",
+      "seniority": "Unknown",
+      "team": "Unknown; cannot infer from current vacancies",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb705a958486b",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:36:11 CST",
+      "original_timestamp": "2026-11-17T21:36:11+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb705a958486b",
+      "job_evidence": "Not found",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "SimSpace",
+      "title": "Senior Software Engineer",
+      "id": "1a1eb6c52fd4df87",
+      "status": "Received; confirmation asks candidates not to make external application-status inquiries",
+      "size": "Provisional midsized; LinkedIn195 profiles; other201–500 ranges cross250",
+      "location": "Unknown; several similarly named variants exist",
+      "seniority": "Senior",
+      "team": "Engineering; exact team cannot be established without applied jobID",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb6c52fd4df87",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:31:46 CST",
+      "original_timestamp": "2026-11-17T21:31:46+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb6c52fd4df87",
+      "job_evidence": "Not found",
+      "size_evidence": "https://www.linkedin.com/company/simspace-corporation/jobs",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Snoonu",
+      "title": "Middle QA Engineer II",
+      "id": "1a1eb68f7577990d",
+      "status": "Received",
+      "size": "Uncertain midsized/large; LinkedIn201–500 crosses250",
+      "location": "Remote per syndicated JD; permitted countries unconfirmed",
+      "seniority": "Mid; 3+ years per syndicated JD",
+      "team": "Native iOS/Android QA, regression/exploratory and E2E automation; API/network logs",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb68f7577990d",
+      "original_recipient": [
+        "MANIKONDA THARUN tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:28:05 CST",
+      "original_timestamp": "2026-11-17T21:28:05+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb68f7577990d",
+      "job_evidence": "https://jobs.codemind.site/jobs/middle-qa-engineer-ii-snoonu-6afc90131f1f6b21b5afa25c",
+      "size_evidence": "https://www.linkedin.com/company/snoonu-qatar",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Clover Health",
+      "title": "Senior Software Engineer, Interoperability",
+      "id": "1a1eb6565c9b4047",
+      "status": "Received",
+      "size": "Large; LinkedIn772 employee profiles",
+      "location": "Remote USA",
+      "seniority": "Senior; 5+ years per syndicated JD",
+      "team": "Counterpart Health Engineering; healthcare data interoperability; exact reporting manager unknown",
+      "url": "https://job-boards.greenhouse.io/cloverhealth",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb6565c9b4047",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:24:12 CST",
+      "original_timestamp": "2026-11-17T21:24:12+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb6565c9b4047",
+      "job_evidence": "https://hireclover.com/jobs/clover-health-senior-software-engineer-interoperability-3e8h",
+      "size_evidence": "https://www.linkedin.com/company/cloverhealth/",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Zen Educate",
+      "title": "Product Engineer (Remote - US CT/ET)",
+      "id": "1a1eb641c6090f77",
+      "status": "Received; receipt says assume unsuccessful after2weeks without reply",
+      "size": "Uncertain midsized/large; Wellfound201–500; oldTheOrg51–200 conflict",
+      "location": "US remote CT/ET, Chicago hub",
+      "seniority": "Product engineer; exact level unstated",
+      "team": "Product & Technology; end-to-end product delivery; posting names Martin CTO and Sean SrEngineeringManager as interviewers",
+      "url": "https://jobs.lever.co/zeneducate/183d297c-a219-4ff5-8c30-ee82335e941d",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb641c6090f77",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:22:48 CST",
+      "original_timestamp": "2026-11-17T21:22:48+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb641c6090f77",
+      "job_evidence": "https://jobs.lever.co/zeneducate/183d297c-a219-4ff5-8c30-ee82335e941d",
+      "size_evidence": "https://wellfound.com/company/zen-educate ; https://theorg.com/org/zen-educate",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Databricks",
+      "title": "Sr. Solutions Engineer",
+      "id": "1a1eb61e3e78d149",
+      "status": "Received",
+      "size": "Large; company LinkedIn5,001–10,000",
+      "location": "Unknown; many regional same-title vacancies",
+      "seniority": "Senior",
+      "team": "Likely Field Engineering; exact territory/customer segment unresolved",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb61e3e78d149",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:20:22 CST",
+      "original_timestamp": "2026-11-17T21:20:22+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb61e3e78d149",
+      "job_evidence": "Not found",
+      "size_evidence": "https://www.linkedin.com/company/databricks",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Clarasight",
+      "title": "Solutions Architect",
+      "id": "1a1eb6192216b759",
+      "status": "Received",
+      "size": "Provisional small; ITM10–20; LinkedIn11–50 crosses25",
+      "location": "Remote / Boston / NYC",
+      "seniority": "5–8 years",
+      "team": "Customer Success; enterprise solution delivery, SQL/data workflows, AI prototypes and integrations",
+      "url": "https://jobs.ashbyhq.com/clarasight/762098a4-6e70-416a-943b-724d7049fdf8",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb6192216b759",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:20:02 CST",
+      "original_timestamp": "2026-11-17T21:20:02+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb6192216b759",
+      "job_evidence": "https://jobs.ashbyhq.com/clarasight/762098a4-6e70-416a-943b-724d7049fdf8",
+      "size_evidence": "https://www.itm.org.uk/organisation/detail?id=65cc8f24eab2d6128e8f61c8 ; https://www.linkedin.com/company/clarasight-cpa/",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Highmark Health",
+      "title": "Data Engineer",
+      "id": "1a1eb6029b2acc14",
+      "status": "Received; subsequent notice says current-employee answer yes; application needs recruiter reactivation if selected in error",
+      "size": "Unknown; not quantified in this run",
+      "location": "PA, Working at Home—Pennsylvania (follow-up email)",
+      "seniority": "Unknown",
+      "team": "Data engineering; exact reqID/team unresolved",
+      "url": "https://highmarkhealth.wd1.myworkdayjobs.com/highmark",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb6029b2acc14",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:18:29 CST",
+      "original_timestamp": "2026-11-17T21:18:29+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb6029b2acc14",
+      "job_evidence": "https://highmarkhealth.wd1.myworkdayjobs.com/highmark",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Oracle",
+      "title": "Software Developer 3 —350771",
+      "id": "1a1eb5a8c3f1289d",
+      "status": "Received",
+      "size": "Unknown; not quantified in this run",
+      "location": "Unknown",
+      "seniority": "Developer3; exact level requirements unconfirmed",
+      "team": "Unknown until official350771 posting recovered",
+      "url": "https://careers.oracle.com/s/VFJbHsfHUn",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb5a8c3f1289d",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:12:21 CST",
+      "original_timestamp": "2026-11-17T21:12:21+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb5a8c3f1289d",
+      "job_evidence": "https://careers.oracle.com/s/VFJbHsfHUn",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "GitHub",
+      "title": "Software Engineer II, Enterprise Server —2026-7503",
+      "id": "1a1eb57e3acea816",
+      "status": "Received",
+      "size": "Unknown; not quantified in this run",
+      "location": "Remote United States",
+      "seniority": "EngineerII; 2+years or listed education alternatives",
+      "team": "GHES team; Ruby/Go, Linux/Bash, containers, Redis/MySQL/Nomad; enterprise deployment and reliability; full JD embedded in receipt read",
+      "url": "Not found; full official JD retained in confirmation",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb57e3acea816",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 15:09:26 CST",
+      "original_timestamp": "2026-11-17T16:09:26-05:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb57e3acea816",
+      "job_evidence": "Not found; full official JD retained in confirmation",
+      "size_evidence": "Not found; needs deeper research",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "EDB",
+      "title": "Platform Engineer-Kubernetes Operators",
+      "id": "1a1eb4cbf1e3507d",
+      "status": "Received",
+      "size": "Large; company LinkedIn501–1,000",
+      "location": "Remote United States per syndicated listing",
+      "seniority": "Exact level unconfirmed",
+      "team": "Postgres Kubernetes operators; packaging/delivery; relationship to CloudNativePG inferred, exact manager unconfirmed",
+      "url": "Not found",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb4cbf1e3507d",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 14:57:17 CST",
+      "original_timestamp": "2026-11-17T20:57:17+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb4cbf1e3507d",
+      "job_evidence": "https://movojobs.com/edb/jobs/platform-engineer-kubernetes-operators-13494678",
+      "size_evidence": "https://www.linkedin.com/company/edbpostgres",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Bask Health",
+      "title": "Junior Implementation Engineer",
+      "id": "1a1eb4aa05bbf3c7",
+      "status": "Successfully submitted",
+      "size": "Midsized; company LinkedIn51–200",
+      "location": "United States remote",
+      "seniority": "Junior / entry",
+      "team": "Implementation + Customer Success; SaaS configuration, storefronts, questionnaires/checkout, APIs/webhooks, testing/troubleshooting",
+      "url": "https://jobs.workable.com/view/ef6c315e-9bcc-4c89-8c6f-a34fbb97247a?preview=true",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb4aa05bbf3c7",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 14:54:58 CST",
+      "original_timestamp": "2026-11-17T20:54:58+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb4aa05bbf3c7",
+      "job_evidence": "https://builtin.com/job/junior-implementation-engineer/12299384",
+      "size_evidence": "https://www.linkedin.com/company/bask-health",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    },
+    {
+      "company": "Calligo",
+      "title": "Software Engineer",
+      "id": "1a1eb47f9e14b676",
+      "status": "Received; confirmation says replies route to hiring team, but no named person given",
+      "size": "Uncertain midsized/large; company LinkedIn201–500 crosses250",
+      "location": "Unknown",
+      "seniority": "Unknown",
+      "team": "calligo.io data services company; not calligotech.com; exact development team unresolved",
+      "url": "https://www.calligo.io/careers/",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb47f9e14b676",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 14:52:04 CST",
+      "original_timestamp": "2026-11-17T20:52:04+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb47f9e14b676",
+      "job_evidence": "https://www.calligo.io/careers/",
+      "size_evidence": "https://www.linkedin.com/company/calligo-limited",
+      "research_status": "Needs deeper research"
+    },
+    {
+      "company": "Affirm",
+      "title": "Senior Software Engineer, Backend (Continuous Delivery)",
+      "id": "1a1eb41bfcc93071",
+      "status": "Received",
+      "size": "Large; company LinkedIn1,001–5,000",
+      "location": "Remote US posting found; receipt lacks unique reqID",
+      "seniority": "Senior",
+      "team": "Developer Productivity → Continuous Delivery; independent releases, CI/CD, rollouts/recovery, shared delivery systems",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8181191003",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "thread_id": "1a1eb41bfcc93071",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "confirmation_timestamp_chicago": "2026-11-17 14:45:15 CST",
+      "original_timestamp": "2026-11-17T20:45:15+00:00",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb41bfcc93071",
+      "job_evidence": "https://job-boards.greenhouse.io/affirm/jobs/8181191003",
+      "size_evidence": "https://www.linkedin.com/company/affirm",
+      "research_status": "Supported research lead(s); exact hiring ownership unconfirmed"
+    }
+  ],
+  "people": [
+    {
+      "company": "Quince",
+      "name": "Darby Wayner",
+      "current_title": "Senior Technical Recruiter",
+      "department_company": "Quince",
+      "priority": "Priority 1",
+      "relationship": "Public profile says she helps grow Quince engineering; relevant recruiting route for SDET. Exact SDET ownership unconfirmed.",
+      "linkedin": "https://www.linkedin.com/in/darby-wayner",
+      "x": "Not found",
+      "evidence": [
+        "https://www.linkedin.com/in/darby-wayner",
+        "https://www.signalhire.com/profiles/darby-wayner%27s-email/126309831"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 4,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb83a03700c9b",
+          "thread_id": "1a1eb83a03700c9b",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:57:14 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb83a03700c9b"
+        }
+      ]
+    },
+    {
+      "company": "Inductive Automation LLC",
+      "name": "Sabrina Reis",
+      "current_title": "Director of Software Engineering",
+      "department_company": "Inductive Automation LLC",
+      "priority": "Priority 2",
+      "relationship": "Official leadership page identifies engineering director; her profile shares historical Java Security hiring. Current exact requisition ownership unconfirmed.",
+      "linkedin": "https://www.linkedin.com/in/sabrina-reis-b3185621",
+      "x": "Not found",
+      "evidence": [
+        "https://links.inductiveautomation.com/about/who-we-are",
+        "https://www.linkedin.com/in/sabrina-reis-b3185621"
+      ],
+      "confidence": "High",
+      "scores": {
+        "role_relevance": 5,
+        "hiring_influence": 4,
+        "evidence_quality": 5,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb7d11eb1c759",
+          "thread_id": "1a1eb7d11eb1c759",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:50:04 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb7d11eb1c759"
+        }
+      ]
+    },
+    {
+      "company": "Zen Educate",
+      "name": "Sean Hawkridge",
+      "current_title": "Product Engineer in profile About; Senior Engineering Manager identity match needs confirmation",
+      "department_company": "Zen Educate",
+      "priority": "Hold",
+      "relationship": "Official job names Senior Engineering Manager Sean as interviewer. Public Sean Hawkridge profile establishes Zen and engineering recruitment but its About says Product Engineer. Do not assume these are conclusively the same role/person.",
+      "linkedin": "https://uk.linkedin.com/in/sean-hawkridge",
+      "x": "Not found",
+      "evidence": [
+        "https://jobs.lever.co/zeneducate/183d297c-a219-4ff5-8c30-ee82335e941d",
+        "https://uk.linkedin.com/in/sean-hawkridge",
+        "https://www.linkedin.com/posts/sean-hawkridge_zen-educate-product-engineer-remote-activity-7437880458056687616-vOy-"
+      ],
+      "confidence": "Low",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 3,
+        "evidence_quality": 3,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb641c6090f77",
+          "thread_id": "1a1eb641c6090f77",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:22:48 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb641c6090f77"
+        }
+      ]
+    },
+    {
+      "company": "Clarasight",
+      "name": "Amanda Bangs",
+      "current_title": "Head / Global Lead, Customer Success (title wording varies)",
+      "department_company": "Clarasight",
+      "priority": "Priority 2",
+      "relationship": "Applied job sits in Customer Success. Public hiring activity describes Amanda leading the customer accounts team; likely relevant department leader, not confirmed manager of this role.",
+      "linkedin": "https://www.linkedin.com/in/amanda-bangs",
+      "x": "Not found",
+      "evidence": [
+        "https://www.linkedin.com/in/amanda-bangs",
+        "https://www.signalhire.com/companies/climate-club",
+        "https://jobs.ashbyhq.com/clarasight/762098a4-6e70-416a-943b-724d7049fdf8"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 5,
+        "hiring_influence": 4,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb6192216b759",
+          "thread_id": "1a1eb6192216b759",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:20:02 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb6192216b759"
+        }
+      ]
+    },
+    {
+      "company": "Clarasight",
+      "name": "David Justiniano",
+      "current_title": "Head of Solutions Engineering (directory title; employer confirmed publicly)",
+      "department_company": "Clarasight",
+      "priority": "Priority 2",
+      "relationship": "Solutions and enterprise customer work aligns with role; public posts confirm Clarasight work. Exact title and reporting line should be reconfirmed; older sources use other titles.",
+      "linkedin": "https://uk.linkedin.com/in/david-justiniano-28950627",
+      "x": "Not found",
+      "evidence": [
+        "https://uk.linkedin.com/in/david-justiniano-28950627",
+        "https://www.insideorg.com/org/clarasight"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 3,
+        "evidence_quality": 3,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb6192216b759",
+          "thread_id": "1a1eb6192216b759",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:20:02 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb6192216b759"
+        }
+      ]
+    },
+    {
+      "company": "Coalition",
+      "name": "Danny Catalano",
+      "current_title": "Technical Recruiter",
+      "department_company": "Coalition",
+      "priority": "Priority 1",
+      "relationship": "Free Apollo preview resolved via public profile; current posts recruit software/data roles at Coalition. Embedded AI Builder allocation unconfirmed.",
+      "linkedin": "https://www.linkedin.com/in/dannycatalano",
+      "x": "Not found",
+      "evidence": [
+        "https://www.linkedin.com/in/dannycatalano",
+        "https://wellfound.com/company/coalitioninc/people"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 4,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb7317c4e10b7",
+          "thread_id": "1a1eb7317c4e10b7",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:39:10 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb7317c4e10b7"
+        }
+      ]
+    },
+    {
+      "company": "Glitch Productions",
+      "name": "Lisa Kalmanson",
+      "current_title": "Senior Recruiter, animation US/Canada",
+      "department_company": "Glitch Productions",
+      "priority": "Priority 1",
+      "relationship": "Her joining/hiring posts and company people leader identify current animation recruiter. Relevant to lighting/pipeline hiring; applied geography and exact role allocation unresolved.",
+      "linkedin": "https://www.linkedin.com/in/lisak-creative-recruiter",
+      "x": "Not found",
+      "evidence": [
+        "https://www.linkedin.com/in/lisak-creative-recruiter",
+        "https://au.linkedin.com/in/laurachuck",
+        "https://ca.linkedin.com/in/sumit-suri-b663481"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 5,
+        "hiring_influence": 4,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb7110c55d6af",
+          "thread_id": "1a1eb7110c55d6af",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:36:57 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb7110c55d6af"
+        }
+      ]
+    },
+    {
+      "company": "Snoonu",
+      "name": "Aiganym Alibek",
+      "current_title": "Senior Tech Recruiter (Apollo); public profile confirms technical recruitment",
+      "department_company": "Snoonu",
+      "priority": "Priority 1",
+      "relationship": "Public current Snoonu employer and technical recruiting background support routing QA application. Directory varies senior/middle wording; exact ownership unconfirmed.",
+      "linkedin": "https://kz.linkedin.com/in/aiganym-alibek",
+      "x": "Not found",
+      "evidence": [
+        "https://kz.linkedin.com/in/aiganym-alibek",
+        "https://www.linkedin.com/posts/luyra-almeida_what-an-incredible-experience-at-web-summit-activity-7425264845555679232-gUKn"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 4,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb68f7577990d",
+          "thread_id": "1a1eb68f7577990d",
+          "original_recipient": [
+            "MANIKONDA THARUN tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:28:05 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb68f7577990d"
+        }
+      ]
+    },
+    {
+      "company": "Clover Health",
+      "name": "Bret Cococcia",
+      "current_title": "Lead Recruiter, Technology & Product",
+      "department_company": "Clover Health",
+      "priority": "Priority 1",
+      "relationship": "Apollo preview resolved against current Clover public profile; public engineering hiring posts support technical recruiting connection. Interoperability req ownership unconfirmed.",
+      "linkedin": "https://www.linkedin.com/in/bretcococcia",
+      "x": "Not found",
+      "evidence": [
+        "https://www.linkedin.com/in/bretcococcia",
+        "https://www.linkedin.com/in/kendall-blake-17301a86"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 4,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb6565c9b4047",
+          "thread_id": "1a1eb6565c9b4047",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:24:12 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb6565c9b4047"
+        }
+      ]
+    },
+    {
+      "company": "Databricks",
+      "name": "Meredith (Landers) Cotter",
+      "current_title": "Senior Recruiter, Field Engineering",
+      "department_company": "Databricks",
+      "priority": "Priority 1",
+      "relationship": "Current profile shares solutions engineering recruiting and public testimonials mention recruiting SEs. Exact Sr Solutions Engineer territory and requisition unresolved.",
+      "linkedin": "https://www.linkedin.com/in/meredithlanders",
+      "x": "Not found",
+      "evidence": [
+        "https://www.linkedin.com/in/meredithlanders",
+        "https://www.signalhire.com/profiles/meredith-landers%27s-email/44739814"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 4,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb61e3e78d149",
+          "thread_id": "1a1eb61e3e78d149",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 15:20:22 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb61e3e78d149"
+        }
+      ]
+    },
+    {
+      "company": "EDB",
+      "name": "Gabriele Bartolini",
+      "current_title": "VP and Distinguished Engineer; CloudNativePG cofounder/maintainer",
+      "department_company": "EDB",
+      "priority": "Priority 2",
+      "relationship": "EDB Nov9 2026 article confirms title and Kubernetes/Postgres work. Strong technical area match; not proven hiring manager for Platform Engineer.",
+      "linkedin": "https://it.linkedin.com/in/gbartolini",
+      "x": "Not found",
+      "evidence": [
+        "https://www.enterprisedb.com/blog/postgresr-belongs-kubernetes-cloudnativepgtm-reaches-cncf-incubation",
+        "https://www.postgresql.org/community/people/gbartolini/",
+        "https://github.com/cncf/toc/issues/1961"
+      ],
+      "confidence": "High",
+      "scores": {
+        "role_relevance": 5,
+        "hiring_influence": 3,
+        "evidence_quality": 5,
+        "reachability": 4
+      },
+      "individual_work_email": "gabriele.bartolini@enterprisedb.com",
+      "email_status": "Public but unverified",
+      "email_evidence": "https://www.postgresql.org/community/people/gbartolini/",
+      "best_route": "Published individual work email; no deliverability test performed",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb4cbf1e3507d",
+          "thread_id": "1a1eb4cbf1e3507d",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 14:57:17 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb4cbf1e3507d"
+        }
+      ]
+    },
+    {
+      "company": "EDB",
+      "name": "Leonardo Cecchi",
+      "current_title": "Principal Engineer; CloudNativePG maintainer",
+      "department_company": "EDB",
+      "priority": "Priority 3",
+      "relationship": "Official EDB material and CloudNativePG bio tie him directly to operator development. Potential technical referral contact; no hiring ownership evidence.",
+      "linkedin": "Not found",
+      "x": "Not found",
+      "evidence": [
+        "https://cloudnative-pg.io/authors/leonardoce/",
+        "https://www.linkedin.com/posts/edbpostgres_edb-engineer-leonardo-cecchi-recognized-for-activity-7208909304916000768-xy0o",
+        "https://github.com/cncf/toc/issues/1961"
+      ],
+      "confidence": "High",
+      "scores": {
+        "role_relevance": 5,
+        "hiring_influence": 2,
+        "evidence_quality": 5,
+        "reachability": 4
+      },
+      "individual_work_email": "leonardo.cecchi@enterprisedb.com",
+      "email_status": "Public but unverified",
+      "email_evidence": "https://github.com/cncf/toc/issues/1961",
+      "best_route": "Published individual work email; no deliverability test performed",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb4cbf1e3507d",
+          "thread_id": "1a1eb4cbf1e3507d",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 14:57:17 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb4cbf1e3507d"
+        }
+      ]
+    },
+    {
+      "company": "Bask Health",
+      "name": "Jasmine Mobley",
+      "current_title": "Recruiter",
+      "department_company": "Bask Health",
+      "priority": "Priority 1",
+      "relationship": "Official team page names recruiter; her own posts demonstrate Customer Success recruitment. Appropriate routing option for implementation opening; exact assignment unknown.",
+      "linkedin": "https://www.linkedin.com/in/jasmine-mobley-b1245587",
+      "x": "Not found",
+      "evidence": [
+        "https://bask.health/team",
+        "https://www.linkedin.com/posts/jasmine-mobley-b1245587_404-not-found-bask-health-the-platform-activity-7329312529304682496-bgXO"
+      ],
+      "confidence": "High",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 4,
+        "evidence_quality": 5,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb4aa05bbf3c7",
+          "thread_id": "1a1eb4aa05bbf3c7",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 14:54:58 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb4aa05bbf3c7"
+        }
+      ]
+    },
+    {
+      "company": "Bask Health",
+      "name": "Angela Wauthier",
+      "current_title": "Customer Success, Lead",
+      "department_company": "Bask Health",
+      "priority": "Priority 2",
+      "relationship": "Official team page establishes CS leadership, and role works with CS for customer onboarding. Relevant manager to request routing, not confirmed direct supervisor.",
+      "linkedin": "https://www.linkedin.com/in/angela-wauthier",
+      "x": "Not found",
+      "evidence": [
+        "https://bask.health/team",
+        "https://www.linkedin.com/in/angela-wauthier"
+      ],
+      "confidence": "High",
+      "scores": {
+        "role_relevance": 5,
+        "hiring_influence": 3,
+        "evidence_quality": 5,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb4aa05bbf3c7",
+          "thread_id": "1a1eb4aa05bbf3c7",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 14:54:58 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb4aa05bbf3c7"
+        }
+      ]
+    },
+    {
+      "company": "Bask Health",
+      "name": "Abdelaziz Waheed",
+      "current_title": "Director of Software Engineering",
+      "department_company": "Bask Health",
+      "priority": "Priority 2",
+      "relationship": "Official team page identifies engineering leader. Role collaborates with engineering; less direct than recruiter/CS lead; direct ownership unknown.",
+      "linkedin": "Not found",
+      "x": "Not found",
+      "evidence": [
+        "https://bask.health/team"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 4,
+        "evidence_quality": 5,
+        "reachability": 1
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb4aa05bbf3c7",
+          "thread_id": "1a1eb4aa05bbf3c7",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 14:54:58 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb4aa05bbf3c7"
+        }
+      ]
+    },
+    {
+      "company": "Affirm",
+      "name": "Katherine Cass",
+      "current_title": "Manager, Release Engineering (Developer Productivity, CI/CD)",
+      "department_company": "Affirm",
+      "priority": "Priority 2",
+      "relationship": "Current Affirm employer confirmed on public profile; detailed release-engineering title in current directory aligns closely with CD. Title and exact hiring ownership still require primary confirmation.",
+      "linkedin": "https://www.linkedin.com/in/katherinecass",
+      "x": "Not found",
+      "evidence": [
+        "https://www.linkedin.com/in/katherinecass",
+        "https://www.signalhire.com/profiles/katherine-cass%27s-email/3095947"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 5,
+        "hiring_influence": 4,
+        "evidence_quality": 3,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb41bfcc93071",
+          "thread_id": "1a1eb41bfcc93071",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 14:45:15 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb41bfcc93071"
+        }
+      ]
+    },
+    {
+      "company": "Affirm",
+      "name": "Daniel Martin",
+      "current_title": "Senior Director of Engineering, Developer Productivity",
+      "department_company": "Affirm",
+      "priority": "Priority 2",
+      "relationship": "Authored company engineering article with this title; official JD places role in his department. Department leader rather than proven direct manager.",
+      "linkedin": "https://www.linkedin.com/in/dcmart",
+      "x": "Not found",
+      "evidence": [
+        "https://tech.affirm.com/how-affirm-retooled-its-engineering-organization-for-agentic-software-development-in-one-week-1fd35268fde6",
+        "https://www.linkedin.com/in/dcmart"
+      ],
+      "confidence": "High",
+      "scores": {
+        "role_relevance": 5,
+        "hiring_influence": 4,
+        "evidence_quality": 5,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb41bfcc93071",
+          "thread_id": "1a1eb41bfcc93071",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 14:45:15 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb41bfcc93071"
+        }
+      ]
+    },
+    {
+      "company": "Affirm",
+      "name": "Matthew Thoreson",
+      "current_title": "Senior Software Engineer, Developer Productivity",
+      "department_company": "Affirm",
+      "priority": "Priority 3",
+      "relationship": "Self-described current department is the same as applied job's parent org. Potential referral/routing peer, with CD subteam unconfirmed.",
+      "linkedin": "https://www.linkedin.com/in/matthew-thoreson-72589010b",
+      "x": "Not found",
+      "evidence": [
+        "https://www.linkedin.com/in/matthew-thoreson-72589010b"
+      ],
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 4,
+        "hiring_influence": 2,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "email_evidence": null,
+      "best_route": "LinkedIn profile (research only; no message sent)",
+      "verifier_status": "Not run",
+      "job_ownership": "Not confirmed for the exact applied requisition",
+      "originating_account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "application_sources": [
+        {
+          "message_id": "1a1eb41bfcc93071",
+          "thread_id": "1a1eb41bfcc93071",
+          "original_recipient": [
+            "tmanikonda.1@gmail.com"
+          ],
+          "confirmation_timestamp_chicago": "2026-11-17 14:45:15 CST",
+          "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1eb41bfcc93071"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "date_chicago": "2026-11-24",
+  "coverage": "2 of2 authorized accounts",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 5,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 12,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    }
+  ],
+  "combined_unique_new_roles": 0,
+  "new_application_research_leads": 0,
+  "new_application_research_work_emails": 0,
+  "incoming_recruiter_contact": {
+    "name": "Adam Nix",
+    "title": "Talent Acquisition / Recruiting (email signature)",
+    "company": "Databricks",
+    "email": "adam.nix@databricks.com",
+    "status": "Directly provided in company interview invitation; not independently verified",
+    "exact_application_match": "Unresolved; invitation does not identify requisition",
+    "source": {
+      "company": "Databricks",
+      "type": "Interview availability request, not a new application",
+      "note": "Provide at least three time slots for a45-minute recruiter phone call. Adam Nix, adam.nix@databricks.com, directly supplied in incoming company email. Exact job not specified; do not automatically attach to Sr Solutions Engineer.",
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a20e3f087b2f109",
+      "thread_id": "1a20e3f087b2f109",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-24 09:49:01 CST",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a20e3f087b2f109"
+    }
+  },
+  "paid_research_usd": 0,
+  "updates": [
+    {
+      "company": "Databricks",
+      "type": "Interview availability request, not a new application",
+      "note": "Provide at least three time slots for a45-minute recruiter phone call. Adam Nix, adam.nix@databricks.com, directly supplied in incoming company email. Exact job not specified; do not automatically attach to Sr Solutions Engineer.",
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a20e3f087b2f109",
+      "thread_id": "1a20e3f087b2f109",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-24 09:49:01 CST",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a20e3f087b2f109"
+    },
+    {
+      "company": "IDEMIA",
+      "type": "Incomplete application reminder, not submitted",
+      "note": "Software Engineer III: employer explicitly says application incomplete; completion required if still interested.",
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a20c83fe3c927d4",
+      "thread_id": "1a20c83fe3c927d4",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-24 01:45:06 CST",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a20c83fe3c927d4"
+    },
+    {
+      "company": "Ease Mize",
+      "type": "Meeting reply, not application",
+      "note": "Offers November25 or26 via calendar; no scheduling performed.",
+      "account": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "message_id": "1a20ca3d2628ac1f",
+      "thread_id": "1a2090742cdca88e",
+      "original_recipient": [
+        "Tharun tmanikon.1@gmail.com"
+      ],
+      "received_chicago": "2026-11-24 02:19:40 CST",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikon.1%40gmail.com#all/1a20ca3d2628ac1f"
+    }
+  ],
+  "outreach_performed": false,
+  "scope": "Current Chicago calendar day as of review; all search pages consumed, current exact email mappings resolved, excluded mailbox not accessed.",
+  "exclusions": [
+    "Atoms thank-you subject is full-body no-matching-opening response, not new receipt.",
+    "Motorola R62543 full body rejection.",
+    "GoEngineer/Videa/Relativity/Glassbox/Health-E status/rejections.",
+    "Mercor referrer reminder suggests incomplete direct application; no submission established.",
+    "Job alerts/promotions, meeting reminders and signup messages excluded."
+  ]
+}

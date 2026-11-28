@@ -22,6 +22,10 @@ const STATUS_LABELS = {
   applied: "Applied",
 };
 const GENERATION_STAGE_LABELS = {
+  jd_story_selection: "Selecting work stories…",
+  jd_story_routing: "Identifying the job family…",
+  jd_story_requirements: "Checking experience requirements…",
+  jd_story_decision: "Preparing selected work stories…",
   jd_plan: "Planning project stories…",
   jd_targeting: "Checking the project direction…",
   jd_plan_repair: "Refining project stories…",
@@ -47,7 +51,7 @@ function send(message) {
 }
 
 async function api(path, options = {}) {
-  const result = await send({ type: "API_REQUEST", path, method: options.method || "GET", body: options.body });
+  const result = await send({ type: "API_REQUEST", path, method: options.method || "GET", body: options.body, storageToken: options.storageToken });
   if (!result?.success) {
     const error = new Error(result?.error || "The local resume server is unavailable.");
     error.data = result;
@@ -1015,6 +1019,8 @@ function JobSearchWorkspace({ onLinkedInJobSearch, onDiscoverySearch, onResource
 
 function App() {
   const [server, setServer] = useState(null);
+  const [resumeStorageKey, setResumeStorageKey] = useState("");
+  const [savedResumeNotice, setSavedResumeNotice] = useState("");
   const [serverUrl, setServerUrl] = useState("http://127.0.0.1:5001");
   const [context, setContext] = useState(null);
   const [contextForm, setContextForm] = useState(emptyContext());
@@ -1022,6 +1028,7 @@ function App() {
   const [drafts, setDrafts] = useState([]);
   const [hiddenDraftIds, setHiddenDraftIds] = useState([]);
   const [draft, setDraft] = useState(null);
+  useEffect(() => setSavedResumeNotice(""), [draft?.id, draft?.resume_revision]);
   const [viewingCurrent, setViewingCurrent] = useState(true);
   const draftRef = useRef(null);
   const viewingCurrentRef = useRef(true);
@@ -1658,6 +1665,36 @@ function App() {
     }
   }
 
+  async function saveServerResume(download = false) {
+    const storageToken = resumeStorageKey.trim();
+    if (!storageToken) { setError("Enter your resume storage access key first."); return; }
+    const actionDraftId = draft.id;
+    setBusy("save-resume");
+    setError("");
+    try {
+      const result = await api(`/api/extension/drafts/${draft.id}/save-resume`, {
+        method: "POST", storageToken, body: { revision: draft.resume_revision, download },
+      });
+      if (download && result.download_url) {
+        const target = new URL(result.download_url);
+        if (target.protocol !== "https:" || !target.hostname.endsWith(".r2.cloudflarestorage.com")) throw new Error("Invalid download destination");
+        window.open(target.href, "_blank", "noopener,noreferrer");
+      } else if (download) {
+        const bytes = Uint8Array.from(atob(result.pdf), (c) => c.charCodeAt(0));
+        const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+        const link = document.createElement("a");
+        link.href = url; link.download = "saved-resume.pdf"; link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      } else {
+        setSavedResumeNotice(`Saved revision ${draft.resume_revision} for ${draft.company_name || "this role"}.`);
+      }
+    } catch (error) {
+      setError(error.message, actionDraftId);
+    } finally {
+      setBusy("");
+    }
+  }
+
   async function runDraftAction(action, body = {}) {
     if (!draft) return;
     const actionDraftId = draft.id;
@@ -2178,6 +2215,10 @@ function App() {
                     </div>
                   )}
                   <div className="action-bar">
+                    <label>Resume storage key <input type="password" autoComplete="off" value={resumeStorageKey} onChange={(event) => setResumeStorageKey(event.target.value)} placeholder="Kept only while this panel is open" /></label>
+                    {savedResumeNotice ? <span role="status">{savedResumeNotice}</span> : null}
+                    <button disabled={busy !== "" || draft.pdf_stale || !draft.pdf_path || draft.pdf_revision !== draft.resume_revision} onClick={() => saveServerResume(false)}>{busy === "save-resume" ? "Working..." : "Save to server"}</button>
+                    <button disabled={busy !== ""} onClick={() => saveServerResume(true)}>Download saved resume</button>
                     <button onClick={() => send({ type: "OPEN_EDITOR", draftId: draft.id })}>Open Full Editor</button>
                     <button disabled={resumeCopyState === "copying"} onClick={copyResumeContent}>{resumeCopyState === "copying" ? "Copying..." : resumeCopyState === "copied" ? "Copied" : "Copy Content"}</button>
                     {!draft.locked ? <button disabled={busy !== "" || !canRegenerateDraft(draft, busy)} onClick={regenerateDraft}>{busy === "regenerate" ? "Starting..." : "Regenerate"}</button> : null}

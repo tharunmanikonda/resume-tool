@@ -97,7 +97,7 @@ async function configureExtension() {
     return chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["panel-host.js"] }).catch(() => {});
   }));
   await Promise.all(webTabs.filter((tab) => isKnownAtsUrl(tab.url)).map((tab) => ensureAutofillRuntime(tab)));
-  await Promise.all(webTabs.filter((tab) => isInspectableWebUrl(tab.url)).map((tab) => chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["job-site-config.js", "job-board-content-script.js"] }).catch(() => {})));
+  await Promise.all(webTabs.filter((tab) => isInspectableWebUrl(tab.url)).map((tab) => chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["job-site-config.js", "job-board-content-script.js", "resume-pill.js"] }).catch(() => {})));
 }
 
 configureExtension();
@@ -558,10 +558,17 @@ async function contextForTab(tabId) {
 async function apiRequest(message) {
   const base = await serverUrl();
   const request = async (serverBase) => {
+    if (message.storageToken) {
+      const endpoint = new URL(serverBase);
+      if (endpoint.protocol !== "https:" && !["127.0.0.1", "localhost", "[::1]"].includes(endpoint.hostname)) {
+        throw new Error("Resume storage requires HTTPS for remote servers.");
+      }
+    }
     const response = await fetch(`${serverBase}${message.path}`, {
       method: message.method || "GET",
-      headers: message.body === undefined ? undefined : { "Content-Type": "application/json" },
+      headers: { ...(message.body === undefined ? {} : { "Content-Type": "application/json" }), ...(message.storageToken ? { Authorization: `Bearer ${message.storageToken}` } : {}) },
       body: message.body === undefined ? undefined : JSON.stringify(message.body),
+      ...(message.storageToken ? { redirect: "error" } : {}),
     });
     const payload = await response.json().catch(() => ({ success: false, error: `Server returned ${response.status}` }));
     return { response, payload };
@@ -570,11 +577,12 @@ async function apiRequest(message) {
   let result;
   try {
     result = await request(base);
-  } catch (_) {
+  } catch (error) {
+    if (message.storageToken) throw error;
     const discovered = await serverUrl({ forceDiscovery: true });
     result = await request(discovered);
   }
-  if (result.response.status === 404) {
+  if (result.response.status === 404 && !message.storageToken) {
     const discovered = await serverUrl({ forceDiscovery: true });
     if (discovered !== base) result = await request(discovered);
   }
@@ -634,6 +642,7 @@ async function publishJobContext(tabId, context, token) {
   chrome.action.setBadgeBackgroundColor({ color: "#0f9f78", tabId }).catch(() => {});
   chrome.action.setBadgeText({ text: "JOB", tabId }).catch(() => {});
   chrome.runtime.sendMessage({ type: "JOB_CONTEXT_CHANGED", tabId, context }).catch(() => {});
+  chrome.tabs.sendMessage(tabId, { type: "RESUME_PILL_CONTEXT", context }).catch(() => {});
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -671,9 +680,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     chrome.storage.session.remove([`jobContext:${tabId}`, `linkedinJobContext:${tabId}`]).then(() => {
       chrome.action.setBadgeText({ text: "", tabId }).catch(() => {});
       chrome.runtime.sendMessage({ type: "JOB_CONTEXT_CHANGED", tabId, context: null }).catch(() => {});
+      chrome.tabs.sendMessage(tabId, { type: "RESUME_PILL_CONTEXT", context: null }).catch(() => {});
       sendResponse({ success: true });
     });
     return true;
+  }
+
+  if (message?.type === "TOGGLE_ACTIVE_RESUME_PANEL") {
+    const tabId = sender.tab?.id;
+    if (!tabId) return false;
+    chrome.tabs.sendMessage(tabId, { type: "TOGGLE_RESUME_PANEL" }).catch(() => {
+      if (sender.tab?.windowId && chrome.sidePanel?.open) {
+        chrome.sidePanel.open({ windowId: sender.tab.windowId }).catch(() => {});
+      }
+    });
+    sendResponse({ success: true });
+    return false;
   }
 
   if (message?.type === "GET_ACTIVE_CONTEXT") {
@@ -691,6 +713,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message?.type === "API_REQUEST") {
+    if (message.storageToken && (sender.id !== chrome.runtime.id ||
+        !String(sender.url || "").startsWith(chrome.runtime.getURL("sidepanel.html")) ||
+        !/^\/api\/extension\/drafts\/[A-Za-z0-9_-]+\/save-resume$/.test(message.path || ""))) {
+      sendResponse({ success: false, error: "Storage requests must come from the resume panel." });
+      return false;
+    }
     apiRequest(message)
       .then((payload) => {
         if (String(message.path || "").includes("/autofill-profile") && message.method && message.method !== "GET") {

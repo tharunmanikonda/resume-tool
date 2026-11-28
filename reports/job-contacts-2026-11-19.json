@@ -1,0 +1,193 @@
+{
+  "date_chicago": "2026-11-19",
+  "coverage": "2 of 2 authorized accounts",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 6,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 17,
+      "new_application_confirmations": 1,
+      "next_page_token": null
+    }
+  ],
+  "combined_unique_new_roles": 1,
+  "receipt_date_vs_submission": "Receipt received Nov19; independent submission time not supplied.",
+  "applications": [
+    {
+      "company": "MiniMed",
+      "exact_title": "Sr. Advanced Analytics Analyst",
+      "job_id": "Not established by receipt",
+      "posting_url": "https://mdtkangaroo.wd108.myworkdayjobs.com/MiniMedCareers",
+      "status": "Received; currently under review",
+      "department": "Unresolved: Finance analytics and customer/installed-base analytics variants exist.",
+      "location": "Unresolved: Northridge/Virtual Minnesota and San Antonio variants exist.",
+      "seniority": "Senior by title; indexed variants require bachelor's+4 years or advanced degree+2 years.",
+      "team": "Unresolved until exact requisition matched.",
+      "size": "Large, over250",
+      "size_evidence": "https://www.linkedin.com/company/minimed-diabetes (5,001–10,000)",
+      "possible_postings": [
+        {
+          "url": "https://mdtkangaroo.wd108.myworkdayjobs.com/en-US/MiniMedCareers/job/Sr-Advanced-Analytics-Analyst_R-802322",
+          "job_id": "R-802322",
+          "match": "Title only; not established as applied",
+          "department": "Finance",
+          "location": "Virtual Minnesota / Northridge",
+          "technical_area": "FP&A, forecasting, CapEx, financial performance reporting; Power BI, Databricks, Excel, Python/R, ETL collaboration",
+          "reporting_structure": "Not named",
+          "hiring_signal": "Indexed deadline Nov9 vs syndicated Nov17; dates conflict and do not establish live availability."
+        },
+        {
+          "url": "https://mdtkangaroo.wd108.myworkdayjobs.com/minimedcareers/job/San-Antonio-Texas-United-States-of-America/Sr-Advanced-Analytics-Analyst_R-801535",
+          "job_id": "R-801535",
+          "match": "Title only; not established as applied",
+          "department": "Customer-centric advanced analytics; exact reporting unknown",
+          "location": "San Antonio remote",
+          "technical_area": "Purchases/exchanges/warranties/service history, installed-base analytics, reporting, predictive modeling",
+          "hiring_signal": "Indexed older deadline; not proof this is the applied role."
+        }
+      ],
+      "posting_access": "Full indexed official descriptions examined; direct Workday opens returned no readable lines.",
+      "research_status": "Recruiting routing leads identified; Needs deeper research to establish exact requisition and hiring manager.",
+      "source": {
+        "account": "tmanikonda.1@gmail.com",
+        "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+        "message_id": "1a1f494f3721695f",
+        "thread_id": "1a1f494f3721695f",
+        "original_recipient": [
+          "tmanikonda.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "2026-11-19 10:12:44 CST",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1f494f3721695f"
+      }
+    }
+  ],
+  "people": [
+    {
+      "name": "Elaine Murphy",
+      "current_title": "Americas Talent Acquisition Lead",
+      "company": "MiniMed",
+      "department": "Talent Acquisition",
+      "priority": "Priority 1 recruiting routing lead; exact requisition ownership unconfirmed",
+      "relevance": "US recruiting lead with current hiring activity across corporate/G&A functions; suitable to route an analytics application. No evidence she owns this exact requisition.",
+      "evidence": [
+        "https://www.linkedin.com/in/taelainemurphy",
+        "https://www.linkedin.com/posts/taelainemurphy_minimed-minimed-hrleadership-activity-7500320583285522432-KGlf",
+        "https://salaryguide.com/companies/minimed"
+      ],
+      "linkedin": "https://www.linkedin.com/in/taelainemurphy",
+      "x": "Not found",
+      "individual_work_email": "elaine.murphy@minimed.com",
+      "email_status": "Verified",
+      "verification_qualification": "Provider-reported verified association with exact current employer/person; not independently identity verified. Catch-all makes deliverability inconclusive.",
+      "provider": "Apollo /people/match",
+      "run_id": "01M7VH5W2KSVDDDM1GV0FK63CA",
+      "verifier_status": "Apollo verified; email_domain_catchall=true",
+      "best_route": "Individual work email with catch-all caution, or LinkedIn",
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 3,
+        "hiring_influence": 4,
+        "evidence_quality": 4,
+        "reachability": 4
+      },
+      "source": {
+        "account": "tmanikonda.1@gmail.com",
+        "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+        "message_id": "1a1f494f3721695f",
+        "thread_id": "1a1f494f3721695f",
+        "original_recipient": [
+          "tmanikonda.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "2026-11-19 10:12:44 CST",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1f494f3721695f"
+      }
+    },
+    {
+      "name": "Kim Shapiro",
+      "current_title": "Senior Talent Acquisition Specialist",
+      "company": "MiniMed",
+      "department": "Talent Acquisition",
+      "priority": "Priority 1 technical recruiting routing lead; exact requisition ownership unconfirmed",
+      "relevance": "Public MiniMed IT/software/pharmacy-platform hiring activity supports a technical recruiting route. Finance analytics allocation is not established.",
+      "evidence": [
+        "https://www.linkedin.com/in/kimshapiro",
+        "https://www.linkedin.com/posts/kimshapiro_careers-minimed-activity-7437922863057178624-zDAo"
+      ],
+      "linkedin": "https://www.linkedin.com/in/kimshapiro",
+      "x": "Not found",
+      "individual_work_email": "Not found",
+      "email_status": "Not found",
+      "verifier_status": "Not run",
+      "best_route": "LinkedIn",
+      "confidence": "Medium",
+      "scores": {
+        "role_relevance": 3,
+        "hiring_influence": 3,
+        "evidence_quality": 4,
+        "reachability": 3
+      },
+      "source": {
+        "account": "tmanikonda.1@gmail.com",
+        "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+        "message_id": "1a1f494f3721695f",
+        "thread_id": "1a1f494f3721695f",
+        "original_recipient": [
+          "tmanikonda.1@gmail.com"
+        ],
+        "confirmation_timestamp_chicago": "2026-11-19 10:12:44 CST",
+        "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a1f494f3721695f"
+      }
+    }
+  ],
+  "counts": {
+    "new_application_confirmations": 1,
+    "named_related_recruiting_leads": 2,
+    "confirmed_requisition_owners": 0,
+    "individual_work_emails": 1,
+    "publicly_published_individual_emails": 0,
+    "provider_reported_verified_work_emails": 1
+  },
+  "email_pattern_research": {
+    "sources": [
+      "https://leadiq.com/c/minimed/5a1ddd082300005300eb7a18/email-format",
+      "https://www.minimed.com/en-us/governance/suppliers/supplier-processes",
+      "https://news.minimed.com/contact"
+    ],
+    "conclusion": "Directory mixes companionmedical, medtronic and minimed formats. Official current pages provide shared addresses only. No reliable multiple-current-individual pattern established; old FDA contacts were not used. No guessed candidate constructed. Paid exact-profile discovery used after public pattern research."
+  },
+  "paid_research": {
+    "total_usd": 0.026,
+    "company": "MiniMed",
+    "company_cap_usd": 0.11,
+    "maximum_reserved_before_call_usd": 0.026,
+    "free_search_run": "01M7VH4S48RDQAA1WDYV15YSH9",
+    "free_search_parameters": {
+      "domain": "minimed.com",
+      "titles": [
+        "talent acquisition",
+        "finance analytics manager",
+        "FP&A director"
+      ],
+      "per_page": 5
+    },
+    "free_search_results": "5 masked previews out of8; Elaine and Kim resolved publicly before enrichment. has_email not treated as revealed.",
+    "paid_call": "Apollo /people/match, no personal emails or phones",
+    "paid_calls": 1
+  },
+  "exclusions": [
+    "Motorola Android Software Engineer R62561: full body is rejection, not new receipt.",
+    "SpecterOps Associate WordPress Developer: full body is rejection.",
+    "Nebius: full body is rejection, forwarded to authorized mailbox; original application recipient tharun.m@mailbluff.com.",
+    "ViaOne: full body rejection.",
+    "Station Casinos Software Engineer I: unsubmitted draft reminder; not applied.",
+    "Other messages: alerts, promotions, rejections/status, not new receipt."
+  ],
+  "outreach_performed": false
+}

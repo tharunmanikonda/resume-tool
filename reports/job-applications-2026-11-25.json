@@ -1,0 +1,75 @@
+{
+  "date_chicago": "2026-11-25",
+  "coverage": "2 of 2 authorized accounts",
+  "scope": "Current Chicago day through scheduled review; all pages consumed. Excluded account not accessed.",
+  "accounts": [
+    {
+      "email": "tmanikon.1@gmail.com",
+      "link_id": "link_6aa1ed8d9be881919f4601eea1cfa13b",
+      "incoming_reviewed": 4,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    },
+    {
+      "email": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "incoming_reviewed": 9,
+      "new_application_confirmations": 0,
+      "next_page_token": null
+    }
+  ],
+  "combined_unique_new_roles": 0,
+  "new_application_research_leads": 0,
+  "new_application_research_work_emails": 0,
+  "paid_research_usd": 0,
+  "outreach_performed": false,
+  "updates": [
+    {
+      "company": "Databricks",
+      "type": "Interview confirmation",
+      "role": "Sr. Solutions Engineer",
+      "job_id": null,
+      "interview": "2026-11-30 14:45–15:30 CST",
+      "contact": {
+        "name": "Adam Nix",
+        "title": "Talent Acquisition / Recruiting",
+        "email": "adam.nix@databricks.com",
+        "evidence": "Direct incoming company interview confirmation; explicitly associated with Sr. Solutions Engineer title. Exact requisition remains unspecified."
+      },
+      "action": "Prepare 2–3 STAR stories; employer will call directly.",
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a213adda4fcf34e",
+      "thread_id": "1a213adda4fcf34e",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "11/25/2026, 11:08:08 AM",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a213adda4fcf34e"
+    },
+    {
+      "company": "Snorkel AI",
+      "type": "Assessment request via Jobbie",
+      "role": "Senior Software Engineer",
+      "job_id": null,
+      "action": "Open Jobbie inbox for original employer assessment instructions and deadline. Notification itself contains neither assessment URL nor deadline.",
+      "portal": "https://jobbie.bot/inbox",
+      "account": "tmanikonda.1@gmail.com",
+      "link_id": "link_6afa4d50c04c8191b1f4921d2eb919c5",
+      "message_id": "1a213df7f355755e",
+      "thread_id": "1a213df7f355755e",
+      "original_recipient": [
+        "tmanikonda.1@gmail.com"
+      ],
+      "received_chicago": "11/25/2026, 12:02:23 PM",
+      "gmail_source": "https://mail.google.com/mail/u/?authuser=tmanikonda.1%40gmail.com#all/1a213df7f355755e"
+    }
+  ],
+  "exclusions": [
+    "Robert Half AI Engineer I: full-body rejection.",
+    "Hearst/Jobbie forwarding Noregon Software Engineer: full-body rejection; original recipient tharun.m@mailbluff.com.",
+    "Broadcom R027077 Software Engineer: rejection.",
+    "Interview invitations and assessment request are updates, not new application receipts.",
+    "Job alerts, promotions and Atlassian admin notification excluded."
+  ]
+}

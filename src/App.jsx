@@ -2981,6 +2981,7 @@ export default function App() {
         .map((line) => line.trim())
         .filter(Boolean),
       projects: parseProjects(profileDraft.projectsText || ""),
+      ...(Array.isArray(profileDraft.work_project_stories) ? { work_project_stories: profileDraft.work_project_stories } : {}),
       experience_history: normalizeExperienceHistory(profileDraft.experience_history || []),
     };
 

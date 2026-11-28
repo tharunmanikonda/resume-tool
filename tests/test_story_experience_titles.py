@@ -30,6 +30,7 @@ def model_plan():
 
 @pytest.mark.parametrize('mode', ['professional', 'new_grad', 'internship', 'coop'])
 def test_story_titles_survive_generation_display_and_export_parse(monkeypatch, mode):
+    monkeypatch.setenv("RESUME_STORY_TAILORING", "0")
     calls = []
     def generate(stage, schema, prompt, supplied):
         calls.append(stage)
