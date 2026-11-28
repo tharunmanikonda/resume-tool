@@ -36,7 +36,7 @@
     "software_engineer": {
       "query": "software engineer",
       "highest_seen_job_id": 291190,
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z",
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z",
       "known_job_ids": [
         "221942",
         "222387",
@@ -452,7 +452,7 @@
         "286354",
         "286844"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "platform_engineer": {
       "query": "platform engineer",
@@ -501,7 +501,7 @@
         "290873",
         "291190"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "data_engineer": {
       "query": "data engineer",
@@ -651,7 +651,7 @@
         "290642",
         "290935"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "backend_engineer": {
       "query": "backend engineer",
@@ -672,7 +672,7 @@
         "290048",
         "290092"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "full_stack_engineer": {
       "query": "full stack engineer",
@@ -702,7 +702,7 @@
         "287792",
         "289070"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "software_qa": {
       "query": "software QA",
@@ -717,7 +717,7 @@
         "287394",
         "287994"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "test_automation": {
       "query": "test automation",
@@ -732,7 +732,7 @@
         "287818",
         "290585"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "software_validation": {
       "query": "software validation",
@@ -782,19 +782,19 @@
         "288284",
         "289786"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "systems_analyst": {
       "query": "systems analyst",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "programmer_analyst": {
       "query": "programmer analyst",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "database_engineer": {
       "query": "database engineer",
@@ -802,13 +802,13 @@
       "known_job_ids": [
         "288435"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "database_administrator": {
       "query": "database administrator",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "integration": {
       "query": "systems integration engineer",
@@ -828,7 +828,7 @@
         "285779",
         "287125"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "production_engineer": {
       "query": "production engineer",
@@ -890,7 +890,7 @@
         "290212",
         "290213"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "release_engineer": {
       "query": "release engineer",
@@ -900,7 +900,7 @@
         "287001",
         "289289"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "build_engineer": {
       "query": "build engineer",
@@ -911,7 +911,7 @@
         "285801",
         "287254"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "deployment_engineer": {
       "query": "deployment engineer",
@@ -925,25 +925,25 @@
         "289936",
         "290390"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "systems_support_developer": {
       "query": "systems support developer",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "application_support_developer": {
       "query": "application support developer",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "production_support_developer": {
       "query": "production support developer",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "systems_engineer": {
       "query": "systems engineer",
@@ -1146,13 +1146,13 @@
         "291014",
         "291157"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "business_systems_analyst": {
       "query": "business systems analyst",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "automation_engineer": {
       "query": "automation engineer",
@@ -1252,7 +1252,7 @@
         "290585",
         "290642"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "security_engineer": {
       "query": "security engineer",
@@ -1314,7 +1314,7 @@
         "290879",
         "290890"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "cloud_engineer": {
       "query": "cloud engineer",
@@ -1325,13 +1325,13 @@
         "287684",
         "290478"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "devops_engineer": {
       "query": "devops engineer",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "software_engineering_intern": {
       "query": "software engineer intern",
@@ -1407,17 +1407,17 @@
         "289796",
         "290756"
       ],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     },
     "software_engineering_coop": {
       "query": "software engineering co-op",
       "highest_seen_job_id": 0,
       "known_job_ids": [],
-      "last_successful_scan_at": "2026-11-26T22:05:17.160Z"
+      "last_successful_scan_at": "2026-11-27T13:06:36.158Z"
     }
   },
   "highest_seen_job_id": 291190,
-  "last_successful_scan_at": "2026-11-26T22:05:17.160Z",
+  "last_successful_scan_at": "2026-11-27T13:06:36.158Z",
   "known_job_ids": [
     "221942",
     "222387",

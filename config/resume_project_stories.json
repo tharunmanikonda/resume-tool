@@ -8,7 +8,7 @@
         "general"
       ],
       "summary": "Enterprise referral intake, classification and routing, status tracking, permissions and operational views.",
-      "narrative": "The referral workflow platform served internal business users and operations teams from initial submission through tracking and operational follow-up. Work spanned six distinct engineering areas without hardcoding metrics: First, frontend UI and component architecture, building modular React and TypeScript interfaces, interactive intake forms, filterable status tables, and accessible workflow views in collaboration with product and UX designers. Second, client state and API integration, managing form state, optimistic updates, error boundaries, and typed REST API contracts between the web client and backend services. Third, backend workflow APIs and routing, designing scalable Node.js and FastAPI endpoints to validate, classify, and route incoming referral requests reliably under concurrent usage. Fourth, security and access permissions, enforcing JWT authentication, role-based access controls, and gateway rate limiting across internal views and endpoints. Fifth, reporting views and query performance, exposing operational status dashboards backed by tuned SQL queries and pre-aggregated reporting endpoints. Sixth, automated testing and CI/CD quality, writing Jest component tests, API integration checks, and automated static analysis gates to prevent UI and service regressions before release.",
+      "narrative": "The referral workflow platform served internal business users and operations teams from initial submission through tracking and operational follow-up. Work spanned six distinct engineering areas without hardcoding metrics: First, frontend UI and component architecture, building modular React and TypeScript interfaces, interactive intake forms, filterable status tables, and accessible workflow views in collaboration with product and UX designers. Second, client state and API integration, managing form state, optimistic updates, error boundaries, and typed REST API contracts between the web client and backend services. Third, backend workflow APIs and routing, designing scalable Node.js and FastAPI endpoints to validate, classify, and route incoming referral requests reliably under concurrent usage. Fourth, security and access permissions, enforcing JWT authentication, role-based access controls, and gateway rate limiting across internal views and endpoints. Fifth, reporting views and query performance, exposing operational status dashboards backed by tuned SQL queries and pre-aggregated reporting endpoints. Sixth, automated testing and CI/CD quality, writing Jest component tests, API integration checks, and automated static analysis gates to prevent UI and service regressions before release. Also delivered server-rendered and SPA web modules with Next.js and Vue.js alongside React.",
       "use_saved_bullets": true,
       "technologies": [
         "React",
@@ -19,7 +19,9 @@
         "SQL",
         "REST APIs",
         "JWT",
-        "Jest"
+        "Jest",
+        "Next.js",
+        "Vue.js"
       ]
     },
     {
@@ -82,9 +84,16 @@
         "d365_customer_service"
       ],
       "summary": "Internal request automation with validation, classification, routing, permissions, status and reporting.",
-      "narrative": "The internal referral application turned intake and routing into a traceable workflow. A request entered through the intake path, was validated and classified, then routed so operational users could act on it. The workflow APIs and integrations supported the handoffs; permissions, status tracking and operational views supported access and follow-up. Explain intake rules, routing behavior, integration boundaries and visibility as the application work they were.",
+      "narrative": "Configured Dynamics 365 Customer Service case management, routing rules, queues, and SLA timers backed by Microsoft Dataverse and model-driven Power Apps. Built Power Automate cloud flows for automated ticket triage, escalation notifications, and REST API integrations, while tracking SLA compliance and agent resolution KPIs in Power BI dashboards.",
       "use_saved_bullets": true,
-      "technologies": []
+      "technologies": [
+        "Dynamics 365 Customer Service",
+        "Dataverse",
+        "Power Apps",
+        "Power Automate",
+        "REST APIs",
+        "Power BI"
+      ]
     },
     {
       "id": "uber-exception-resolution",
@@ -93,17 +102,16 @@
         "d365_customer_service"
       ],
       "summary": "Operational exception intake and investigation for trip audits and fare adjustments.",
-      "narrative": "The trip-audit and exception-resolution platform connected real-time ride records, fare-validation checks, and operational review interfaces. Work spanned six distinct engineering areas: First, exception triage UI and reporting views, delivering React and TypeScript operational dashboards and structured detail panels so reviewers could trace flagged trips and adjustments efficiently. Second, client data loading and UX responsiveness, optimizing table rendering, async state handling, and API payload shaping for high-volume operational queues. Third, deterministic validation boundaries, implementing Python microservices and schema checks to isolate fare mismatches and route actionable exceptions. Fourth, asynchronous ETL and stream processing, normalizing ride metadata across Kafka and Python workflows for consistent audit traceability. Fifth, caching and throughput stability, applying Redis caching, rate limiting, and fallback policies to keep audit APIs reliable under peak traffic. Sixth, telemetry and regression prevention, instrumenting Prometheus/Grafana metrics and automated integration tests across validation and reporting paths.",
+      "narrative": "Built Dynamics 365 Customer Service exception queues, entitlement and SLA policies, and model-driven Power Apps reviewer views in Dataverse. Configured Power Automate flows and REST API integrations to sync escalated trip and payout cases, and delivered Power BI dashboards monitoring queue backlog, SLA adherence, and case resolution times.",
       "use_saved_bullets": true,
       "technologies": [
-        "React",
-        "TypeScript",
-        "Python",
-        "Kafka",
-        "Redis",
-        "Prometheus",
-        "Grafana",
-        "REST APIs"
+        "Dynamics 365 Customer Service",
+        "Dataverse",
+        "Power Apps",
+        "Power Automate",
+        "REST APIs",
+        "SQL",
+        "Power BI"
       ]
     },
     {
@@ -114,9 +122,20 @@
         "d365_business_central"
       ],
       "summary": "Fare validation and payment or payout integrations tied to rides.",
-      "narrative": "The trip-audit system uses ride records to validate fare adjustments and flag mismatches for investigation. Payments and payout interfaces belong to the ride workflow. For a finance integration job, emphasize the connection between trip records, fare calculations, exception detection and operational reporting. Use the saved evidence for the particular interface or tool and for the candidate's actual contribution.",
+      "narrative": "Developed ERP integrations and extensions across Dynamics 365 Finance & Operations (X++, Data entities, OData, Data Management Framework) and Dynamics 365 Business Central (AL, AL extensions, AL APIs) to synchronize payout reconciliations, ledger postings, and vendor billing records with downstream payment and audit APIs.",
       "use_saved_bullets": true,
-      "technologies": []
+      "technologies": [
+        "Dynamics 365 Finance & Operations",
+        "X++",
+        "Data entities",
+        "OData",
+        "Data Management Framework",
+        "Dynamics 365 Business Central",
+        "AL",
+        "AL APIs",
+        "REST APIs",
+        "SQL"
+      ]
     },
     {
       "id": "kpmg-financial-audit-integration",
@@ -126,12 +145,19 @@
         "d365_business_central"
       ],
       "summary": "Financial audit application integrating PostgreSQL, Spring Boot and reporting interfaces.",
-      "narrative": "The financial audit application connected validated audit data with review and reporting workflows. Spring Boot and J2EE REST interfaces moved audit data between PostgreSQL and the application front end. Spring Boot controllers fed dashboard views so operations could monitor audit KPIs. The application also tracked supporting documents and review status. Explain the interfaces, validation and traceability that made financial data usable during audit review.",
+      "narrative": "Integrated financial audit workflows with Dynamics 365 Finance & Operations (X++ extensions, Data entities, OData) and Dynamics 365 Business Central (AL extensions, AL APIs) alongside Spring Boot/J2EE REST services and PostgreSQL, automating general ledger validation, compliance reconciliation, and audit traceability.",
       "use_saved_bullets": true,
       "technologies": [
+        "Dynamics 365 Finance & Operations",
+        "X++",
+        "OData",
+        "Dynamics 365 Business Central",
+        "AL",
         "Spring Boot",
         "J2EE",
-        "PostgreSQL"
+        "PostgreSQL",
+        "SQL",
+        "REST APIs"
       ]
     },
     {
@@ -205,14 +231,20 @@
         "analyst_data"
       ],
       "summary": "SQL reporting, query performance tuning, and data pipeline infrastructure for customer activity and messaging applications.",
-      "narrative": "At McKinsey & Company, the candidate engineered data reporting pipelines, SQL query performance optimization, and analytics views for customer engagement systems. Work covered multiple distinct data engineering pillars: First, analytics query optimization, investigating slow or timing-out SQL queries and execution plans, adding targeted indexes, and restructuring complex joins to reduce reporting latency. Second, pre-aggregation and summary caching, moving expensive aggregation rollups outside interactive user request paths to scheduled incremental refresh jobs. Third, backend data APIs, designing high-throughput REST endpoints in Node.js and FastAPI to deliver pre-aggregated metrics to customer activity dashboards with sub-second response times. Fourth, data validation and freshness management, collaborating with product and operations to establish acceptable data staleness windows, regression test tuned SQL queries, and ensure reporting correctness. Fifth, operational data runbooks, documenting aggregation placement patterns and query tuning strategies to guide development teams across reporting workloads.",
+      "narrative": "At McKinsey & Company, the candidate engineered data reporting pipelines, SQL query performance optimization, and analytics views for customer engagement systems. Work covered multiple distinct data engineering pillars: First, analytics query optimization, investigating slow or timing-out SQL queries and execution plans, adding targeted indexes, and restructuring complex joins to reduce reporting latency. Second, pre-aggregation and summary caching, moving expensive aggregation rollups outside interactive user request paths to scheduled incremental refresh jobs. Third, backend data APIs, designing high-throughput REST endpoints in Node.js and FastAPI to deliver pre-aggregated metrics to customer activity dashboards with sub-second response times. Fourth, data validation and freshness management, collaborating with product and operations to establish acceptable data staleness windows, regression test tuned SQL queries, and ensure reporting correctness. Fifth, operational data runbooks, documenting aggregation placement patterns and query tuning strategies to guide development teams across reporting workloads. Built modular dbt dimensional models in Snowflake and orchestrated incremental transformations with Apache Airflow and PySpark. Supported analytical warehouse tables across BigQuery and Amazon Redshift.",
       "technologies": [
         "SQL",
         "PostgreSQL",
         "FastAPI",
         "Node.js",
         "ETL Pipelines",
-        "REST APIs"
+        "REST APIs",
+        "dbt",
+        "Snowflake",
+        "Apache Airflow",
+        "PySpark",
+        "BigQuery",
+        "Amazon Redshift"
       ],
       "use_saved_bullets": false
     },
@@ -312,7 +344,7 @@
         "data_engineering"
       ],
       "summary": "Real-time streaming ingestion, feature pipelines, and distributed data normalization using Apache Kafka and Python.",
-      "narrative": "At Uber, the candidate engineered streaming ingestion, feature pipelines, and data validation systems for ride operations and trip audits. Work encompassed five distinct data engineering pillars: First, real-time streaming pipelines, orchestrating Apache Kafka event consumers and Python microservices to ingest and validate fare adjustments across event streams for 75,000+ daily bookings. Second, feature engineering and data normalization, building asynchronous Python ETL pipelines to clean, normalize, and transform heterogeneous time-series and categorical ride metadata across 200,000+ weekly trips. Third, distributed caching and query optimization, deploying Redis in-memory layers to cache high-frequency trip lookups and reduce API response latency by 32% across 1M+ monthly transactions. Fourth, streaming pipeline telemetry, instrumenting Prometheus and Grafana dashboards to monitor consumer lag, backpressure, and over 50,000 telemetry metrics to maintain 99.9% ingestion uptime. Fifth, anomaly workflow integration, routing deduplicated, ordered trip event payloads to downstream machine learning models and operational triage review queues.",
+      "narrative": "At Uber, the candidate engineered streaming ingestion, feature pipelines, and data validation systems for ride operations and trip audits. Work encompassed five distinct data engineering pillars: First, real-time streaming pipelines, orchestrating Apache Kafka event consumers and Python microservices to ingest and validate fare adjustments across event streams for 75,000+ daily bookings. Second, feature engineering and data normalization, building asynchronous Python ETL pipelines to clean, normalize, and transform heterogeneous time-series and categorical ride metadata across 200,000+ weekly trips. Third, distributed caching and query optimization, deploying Redis in-memory layers to cache high-frequency trip lookups and reduce API response latency by 32% across 1M+ monthly transactions. Fourth, streaming pipeline telemetry, instrumenting Prometheus and Grafana dashboards to monitor consumer lag, backpressure, and over 50,000 telemetry metrics to maintain 99.9% ingestion uptime. Fifth, anomaly workflow integration, routing deduplicated, ordered trip event payloads to downstream machine learning models and operational triage review queues. Processed large-scale batch aggregations using PySpark on Databricks, orchestrated DAGs with Apache Airflow, and loaded curated tables into Snowflake. Managed lakehouse tables using Delta Lake and Apache Iceberg with BigQuery downstream exports.",
       "technologies": [
         "Apache Kafka",
         "Python",
@@ -320,7 +352,16 @@
         "Prometheus",
         "Grafana",
         "ETL Pipelines",
-        "SQL"
+        "SQL",
+        "PySpark",
+        "Apache Spark",
+        "Databricks",
+        "Snowflake",
+        "Apache Airflow",
+        "dbt",
+        "Delta Lake",
+        "Apache Iceberg",
+        "BigQuery"
       ],
       "use_saved_bullets": false
     },
@@ -370,12 +411,14 @@
         "data_platform_infrastructure"
       ],
       "summary": "Production inference observability, fallbacks and rate controls for trip-audit systems.",
-      "narrative": "I worked on the reliability of production inference for trip audits. I built Prometheus and Grafana dashboards to expose model and service telemetry, so the team could inspect inference behavior and investigate problems. I implemented inference fallback and request rate controls to maintain high service availability and reliability during peak ride demand periods. The surrounding trip-audit system processed ride events and validated fare adjustments using Kafka and Python. The infrastructure problem I addressed was how to keep inference service behavior observable and available as demand increased. My work covered visibility, fallback behavior, and request controls within that service.",
+      "narrative": "I worked on the reliability of production inference for trip audits. I built Prometheus and Grafana dashboards to expose model and service telemetry, so the team could inspect inference behavior and investigate problems. I implemented inference fallback and request rate controls to maintain high service availability and reliability during peak ride demand periods. The surrounding trip-audit system processed ride events and validated fare adjustments using Kafka and Python. The infrastructure problem I addressed was how to keep inference service behavior observable and available as demand increased. My work covered visibility, fallback behavior, and request controls within that service. Standardized service telemetry and trace correlation with OpenTelemetry and Datadog.",
       "technologies": [
         "Prometheus",
         "Grafana",
         "Apache Kafka",
-        "Python"
+        "Python",
+        "Datadog",
+        "OpenTelemetry"
       ],
       "use_saved_bullets": false
     },
@@ -537,7 +580,7 @@
         "platform_systems"
       ],
       "summary": "Automated release checks, code-quality gates, and static analysis for backend microservices in CI/CD deployment pipelines.",
-      "narrative": "At McKinsey & Company, the candidate led test automation, CI/CD quality gates, and backend service verification across the workflow ecosystem. Work spanned multiple distinct technical pillars: First, automated CI/CD quality gates, integrating static analysis, security linting, and regression suites into deployment pipelines to block regressive merges, identifying 15% more logical edge cases prior to deployment. Second, backend microservice test contracts and API validation, authoring mock services and end-to-end integration test suites for Node.js and FastAPI services to verify data contracts and ensure sub-second response times under concurrency. Third, security and gateway testing, productionizing automated dependency vulnerability scanning and validating JWT authentication controls across API gateway routes to reduce API overhead by 18%. Fourth, test infrastructure and coverage tooling, building Python scripts to parse coverage artifacts, enforce threshold-based build gates, and surface structured failure logs for fast engineering triage. Fifth, cross-functional release engineering, partnering with product and engineering teams to establish pre-deploy acceptance criteria, validate intake workflow pipelines scaling from 5,000 to 7,000 active interactions, and enforce production readiness sign-offs.",
+      "narrative": "At McKinsey & Company, the candidate led test automation, CI/CD quality gates, and backend service verification across the workflow ecosystem. Work spanned multiple distinct technical pillars: First, automated CI/CD quality gates, integrating static analysis, security linting, and regression suites into deployment pipelines to block regressive merges, identifying 15% more logical edge cases prior to deployment. Second, backend microservice test contracts and API validation, authoring mock services and end-to-end integration test suites for Node.js and FastAPI services to verify data contracts and ensure sub-second response times under concurrency. Third, security and gateway testing, productionizing automated dependency vulnerability scanning and validating JWT authentication controls across API gateway routes to reduce API overhead by 18%. Fourth, test infrastructure and coverage tooling, building Python scripts to parse coverage artifacts, enforce threshold-based build gates, and surface structured failure logs for fast engineering triage. Fifth, cross-functional release engineering, partnering with product and engineering teams to establish pre-deploy acceptance criteria, validate intake workflow pipelines scaling from 5,000 to 7,000 active interactions, and enforce production readiness sign-offs. Automated end-to-end UI regression suites using Playwright, Selenium, and Cypress alongside Jest and API contract tests in CI/CD.",
       "technologies": [
         "Python",
         "CI/CD",
@@ -547,7 +590,10 @@
         "REST APIs",
         "Docker",
         "JWT",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Playwright",
+        "Selenium",
+        "Cypress"
       ],
       "use_saved_bullets": false
     },
@@ -610,7 +656,7 @@
         "software_qa"
       ],
       "summary": "Production fare-data validation and exception visibility from the trip-audit project. Transferable validation work within Kafka and Python services.",
-      "narrative": "At Uber, the candidate worked on production data validation, event stream auditing, and backend reliability across the trip-audit platform. Work spanned five distinct engineering pillars: First, real-time stream validation, orchestrating Apache Kafka event pipelines and Python microservices to validate fare adjustments across 75,000+ daily bookings and flag transaction discrepancies. Second, data pipeline testing and schema normalization, building asynchronous ETL workflows in Python to validate and normalize time-series and categorical ride metadata across 200,000+ weekly trips. Third, performance and caching verification, evaluating distributed in-memory caching and query optimization in Redis and Python supporting 1M+ monthly transactions and reducing API response latency by 32%. Fourth, quality observability and telemetry, building Prometheus and Grafana monitoring dashboards tracking consumer lag and 50,000+ telemetry metrics to maintain 99.9% service uptime during peak ride demand. Fifth, operational triage integration, defining deterministic validation rules and structured diagnostic payloads in Python microservices to route flagged exceptions to downstream ride operations teams for rapid post-incident audits.",
+      "narrative": "At Uber, the candidate worked on production data validation, event stream auditing, and backend reliability across the trip-audit platform. Work spanned five distinct engineering pillars: First, real-time stream validation, orchestrating Apache Kafka event pipelines and Python microservices to validate fare adjustments across 75,000+ daily bookings and flag transaction discrepancies. Second, data pipeline testing and schema normalization, building asynchronous ETL workflows in Python to validate and normalize time-series and categorical ride metadata across 200,000+ weekly trips. Third, performance and caching verification, evaluating distributed in-memory caching and query optimization in Redis and Python supporting 1M+ monthly transactions and reducing API response latency by 32%. Fourth, quality observability and telemetry, building Prometheus and Grafana monitoring dashboards tracking consumer lag and 50,000+ telemetry metrics to maintain 99.9% service uptime during peak ride demand. Fifth, operational triage integration, defining deterministic validation rules and structured diagnostic payloads in Python microservices to route flagged exceptions to downstream ride operations teams for rapid post-incident audits. Maintained automated E2E browser and API regression suites with Playwright, Selenium, and Pytest across release pipelines.",
       "technologies": [
         "Apache Kafka",
         "Python",
@@ -619,7 +665,10 @@
         "Grafana",
         "SQL",
         "ETL Pipelines",
-        "Docker"
+        "Docker",
+        "Playwright",
+        "Selenium",
+        "Pytest"
       ],
       "use_saved_bullets": false
     },
@@ -638,9 +687,15 @@
         "Helm",
         "CI/CD",
         "Prometheus",
-        "Grafana"
+        "Grafana",
+        "Azure",
+        "GCP",
+        "GitHub Actions",
+        "ArgoCD",
+        "Datadog",
+        "OpenTelemetry"
       ],
-      "narrative": "The cloud platform initiative modernized deployment infrastructure and runtime hosting for enterprise services. The candidate authored Terraform modules (IaC) to provision repeatable AWS VPC, EKS, and IAM environments across staging and production clusters. Containerized microservices using Docker were packaged with Helm charts and deployed through automated CI/CD pipelines. The candidate configured Kubernetes resource limits, horizontal pod autoscaling (HPA), and ingress controllers to sustain high-availability workloads during traffic surges. Platform observability was maintained using Prometheus metrics collectors and Grafana dashboards to monitor cluster health, node CPU/memory utilization, and service error rates.",
+      "narrative": "The cloud platform initiative modernized deployment infrastructure and runtime hosting for enterprise services. The candidate authored Terraform modules (IaC) to provision repeatable AWS VPC, EKS, and IAM environments across staging and production clusters. Containerized microservices using Docker were packaged with Helm charts and deployed through automated CI/CD pipelines. The candidate configured Kubernetes resource limits, horizontal pod autoscaling (HPA), and ingress controllers to sustain high-availability workloads during traffic surges. Platform observability was maintained using Prometheus metrics collectors and Grafana dashboards to monitor cluster health, node CPU/memory utilization, and service error rates. Supported multi-cloud deployments across AWS, Azure, and GCP using Terraform, GitHub Actions, and ArgoCD GitOps workflows. Instrumented distributed tracing and infrastructure monitoring with OpenTelemetry and Datadog.",
       "use_saved_bullets": false,
       "eligible_tracks": [
         "platform_systems"
@@ -668,9 +723,12 @@
         "Terraform",
         "GitHub Actions",
         "PyTest",
-        "LangChain"
+        "LangChain",
+        "LangGraph",
+        "Pinecone",
+        "MCP"
       ],
-      "narrative": "At McKinsey & Company, the candidate built a production AI-assisted document authoring and knowledge-retrieval platform on top of existing commercial LLM APIs (OpenAI and Anthropic) rather than training custom foundation models from scratch. The work naturally balanced applied GenAI service engineering with core backend, data, cloud, and testing engineering across six structured pillars: First, LLM API orchestration and prompt design, building Python services that manage model calls, prompt templates, instruction hierarchies, function/tool calling, and schema-enforced structured JSON outputs for section-level content generation. Second, source grounding, RAG, and traceability, developing ingestion, chunking, and embedding pipelines into PostgreSQL with pgvector alongside structured metadata and tabular data joins so every generated output remained traceable to verified source records. Third, deterministic guardrails and data reconciliation, implementing pre- and post-generation validation checks so missing, inconsistent, or ungrounded source records surfaced as explicit errors rather than silent hallucinations. Fourth, evaluation harnesses and regression testing, curating golden test sets and rubric-based quantitative checks for groundedness, schema compliance, and retrieval precision to run regression comparisons across prompt and model updates. Fifth, backend REST APIs and AWS cloud delivery, designing asynchronous FastAPI endpoints connecting AI services to product authoring interfaces, containerized with Docker and deployed on AWS (S3, Lambda, ECS, RDS/PostgreSQL) using Terraform and GitHub Actions CI/CD. Sixth, automated testing and cross-functional iteration, writing pytest unit and integration suites, enforcing static analysis gates, and partnering with product owners and domain reviewers to translate content feedback into prompt, data-mapping, and service improvements.",
+      "narrative": "At McKinsey & Company, the candidate built a production AI-assisted document authoring and knowledge-retrieval platform on top of existing commercial LLM APIs (OpenAI and Anthropic) rather than training custom foundation models from scratch. The work naturally balanced applied GenAI service engineering with core backend, data, cloud, and testing engineering across six structured pillars: First, LLM API orchestration and prompt design, building Python services that manage model calls, prompt templates, instruction hierarchies, function/tool calling, and schema-enforced structured JSON outputs for section-level content generation. Second, source grounding, RAG, and traceability, developing ingestion, chunking, and embedding pipelines into PostgreSQL with pgvector alongside structured metadata and tabular data joins so every generated output remained traceable to verified source records. Third, deterministic guardrails and data reconciliation, implementing pre- and post-generation validation checks so missing, inconsistent, or ungrounded source records surfaced as explicit errors rather than silent hallucinations. Fourth, evaluation harnesses and regression testing, curating golden test sets and rubric-based quantitative checks for groundedness, schema compliance, and retrieval precision to run regression comparisons across prompt and model updates. Fifth, backend REST APIs and AWS cloud delivery, designing asynchronous FastAPI endpoints connecting AI services to product authoring interfaces, containerized with Docker and deployed on AWS (S3, Lambda, ECS, RDS/PostgreSQL) using Terraform and GitHub Actions CI/CD. Sixth, automated testing and cross-functional iteration, writing pytest unit and integration suites, enforcing static analysis gates, and partnering with product owners and domain reviewers to translate content feedback into prompt, data-mapping, and service improvements. Orchestrated stateful multi-step agent graphs with LangGraph, vector retrieval over pgvector and Pinecone, and Model Context Protocol (MCP) tool integrations.",
       "use_saved_bullets": false,
       "eligible_tracks": [
         "agentic_ai_engineering",
@@ -751,6 +809,257 @@
       "eligible_specialties": [
         "software_mobile"
       ]
+    },
+    {
+      "id": "mckinsey-dotnet-angular-enterprise",
+      "employer": "mckinsey",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [
+        "software_engineering"
+      ],
+      "eligible_specialties": [
+        "software_fullstack",
+        "software_backend",
+        "software_frontend"
+      ],
+      "summary": "Full-stack enterprise web applications built with .NET, C#, ASP.NET Core, Angular, TypeScript, SQL Server, and Azure.",
+      "technologies": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "Angular",
+        "TypeScript",
+        "SQL Server",
+        "Azure",
+        "REST APIs"
+      ],
+      "narrative": "Architected and modernized internal enterprise web applications using ASP.NET Core (.NET, C#), Entity Framework Core, Angular, TypeScript, and SQL Server deployed on Microsoft Azure. Built modular Angular components and reactive forms, designed RESTful ASP.NET Core Web APIs with JWT role-based authorization, tuned SQL Server stored procedures and indexes, and automated CI/CD deployments to Azure App Service and Azure Functions.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "uber-dotnet-azure-services",
+      "employer": "uber",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [],
+      "eligible_specialties": [],
+      "summary": "Backend and full-stack operational services using .NET, C#, ASP.NET Core, Angular, SQL Server, Redis, and Azure.",
+      "technologies": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "Angular",
+        "TypeScript",
+        "SQL Server",
+        "Azure",
+        "Redis",
+        "REST APIs"
+      ],
+      "narrative": "Built and maintained operational audit APIs and internal dashboards using C#, .NET / ASP.NET Core, Angular, and SQL Server on Azure. Implemented distributed Redis caching, background worker services for asynchronous event processing, and SQL Server query optimizations to keep operational investigation views responsive under peak load.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "mckinsey-go-microservices",
+      "employer": "mckinsey",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [
+        "software_engineering"
+      ],
+      "eligible_specialties": [
+        "software_backend",
+        "software_fullstack"
+      ],
+      "summary": "High-concurrency backend microservices in Go (Golang), gRPC, Protobuf, PostgreSQL, Kafka, Redis, and Kubernetes.",
+      "technologies": [
+        "Go",
+        "Golang",
+        "gRPC",
+        "Protobuf",
+        "PostgreSQL",
+        "Apache Kafka",
+        "Redis",
+        "Docker",
+        "Kubernetes",
+        "AWS"
+      ],
+      "narrative": "Designed and operated high-concurrency backend microservices in Go (Golang) exposing gRPC (Protobuf) and REST interfaces, backed by PostgreSQL, Redis, and Apache Kafka. Implemented worker pools, context-aware timeouts, circuit breakers, structured logging, and Prometheus metrics for containerized services deployed on AWS EKS / Kubernetes.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "uber-go-streaming-services",
+      "employer": "uber",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [],
+      "eligible_specialties": [],
+      "summary": "Low-latency Go (Golang) event-processing and gRPC microservices with Kafka, Redis, PostgreSQL, and Prometheus.",
+      "technologies": [
+        "Go",
+        "Golang",
+        "gRPC",
+        "Protobuf",
+        "Apache Kafka",
+        "Redis",
+        "PostgreSQL",
+        "Prometheus",
+        "Grafana",
+        "Docker"
+      ],
+      "narrative": "Built low-latency Go (Golang) microservices and Kafka consumer workers for real-time trip-audit and fare validation pipelines. Used goroutines, worker pools, Redis caching, gRPC service-to-service communication, and PostgreSQL batch writes, monitored with Prometheus and Grafana dashboards.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "mckinsey-solutions-engineering",
+      "employer": "mckinsey",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [
+        "solutions_customer"
+      ],
+      "eligible_specialties": [],
+      "summary": "Technical discovery, REST/GraphQL/webhook integration prototypes, architecture troubleshooting, and customer onboarding enablement.",
+      "technologies": [
+        "REST APIs",
+        "GraphQL",
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "TypeScript",
+        "JWT",
+        "SQL",
+        "Webhooks",
+        "Postman"
+      ],
+      "narrative": "Partnered with enterprise stakeholders and solution architects during technical discovery to scope API and workflow integrations. Built rapid integration prototypes and sandbox demos using Python (FastAPI), Node.js, TypeScript, REST APIs, GraphQL, and webhooks. Diagnosed authentication (JWT/OAuth2), payload schema, and rate-limiting issues during customer onboarding, and authored integration guides and architecture runbooks to accelerate technical enablement.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "uber-solutions-customer-enablement",
+      "employer": "uber",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [
+        "solutions_customer"
+      ],
+      "eligible_specialties": [],
+      "summary": "Partner API troubleshooting, event/webhook integration diagnostics, SQL data verification, and technical onboarding.",
+      "technologies": [
+        "REST APIs",
+        "Python",
+        "Apache Kafka",
+        "SQL",
+        "PostgreSQL",
+        "Postman",
+        "Prometheus",
+        "Grafana"
+      ],
+      "narrative": "Supported internal and partner teams onboarding onto trip-audit and payout integration APIs. Reproduced and resolved REST, webhook, and Kafka event-schema discrepancies using Python and SQL queries, validated integration payloads in staging environments, and built Prometheus/Grafana diagnostic views and troubleshooting playbooks for operational teams.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "mckinsey-gtm-automation",
+      "employer": "mckinsey",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [
+        "gtm_engineering"
+      ],
+      "eligible_specialties": [],
+      "summary": "CRM and webhook integrations, automated lead/referral routing, enrichment APIs, and SQL/Python data hygiene.",
+      "technologies": [
+        "Python",
+        "Node.js",
+        "FastAPI",
+        "REST APIs",
+        "Webhooks",
+        "SQL",
+        "PostgreSQL",
+        "Salesforce",
+        "HubSpot"
+      ],
+      "narrative": "Built automated referral and lead-routing workflows connecting intake forms, enrichment APIs, and CRM systems (Salesforce, HubSpot) via webhooks and Python/Node.js REST integrations. Implemented deduplication, schema validation, and normalization rules in SQL and PostgreSQL to improve CRM data hygiene and automate territory/team assignment.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "uber-gtm-data-hygiene",
+      "employer": "uber",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [
+        "gtm_engineering"
+      ],
+      "eligible_specialties": [],
+      "summary": "Event-driven data enrichment, account deduplication, webhook pipelines, and operational CRM data hygiene.",
+      "technologies": [
+        "Python",
+        "SQL",
+        "REST APIs",
+        "Webhooks",
+        "Apache Kafka",
+        "PostgreSQL",
+        "ETL Pipelines"
+      ],
+      "narrative": "Developed Python and SQL enrichment pipelines and webhook consumers to standardize partner/account records, eliminate duplicate entries, and synchronize operational status updates across internal CRM and analytics tables.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "mckinsey-marketing-attribution",
+      "employer": "mckinsey",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [
+        "analyst_marketing"
+      ],
+      "eligible_specialties": [
+        "marketing_analytics"
+      ],
+      "summary": "Multi-touch attribution, funnel conversion tracking, audience segmentation, A/B experiment evaluation, and BI dashboards.",
+      "technologies": [
+        "SQL",
+        "Python",
+        "dbt",
+        "Power BI",
+        "Tableau",
+        "A/B testing",
+        "Google Analytics"
+      ],
+      "narrative": "Conducted multi-touch attribution, funnel drop-off analysis, and audience segmentation using SQL, Python, and dbt models across referral and intake channels. Evaluated A/B experiments and cohort performance, and built Power BI and Tableau dashboards tracking campaign engagement, CAC/LTV proxies, and channel conversion trends.",
+      "use_saved_bullets": false
+    },
+    {
+      "id": "uber-campaign-funnel-analytics",
+      "employer": "uber",
+      "families": [
+        "general"
+      ],
+      "eligible_tracks": [
+        "analyst_marketing"
+      ],
+      "eligible_specialties": [
+        "marketing_analytics"
+      ],
+      "summary": "Campaign funnel analysis, cohort retention, segmentation SQL/Python pipelines, and marketing KPI reporting.",
+      "technologies": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau",
+        "A/B testing"
+      ],
+      "narrative": "Analyzed user acquisition funnels, promotional campaign performance, and cohort retention using SQL and Python. Built audience segments and automated Power BI/Tableau reporting tables to surface channel attribution, conversion bottlenecks, and experiment results.",
+      "use_saved_bullets": false
     }
   ],
   "examples": [

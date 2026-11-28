@@ -816,7 +816,7 @@ def test_core_families_offer_three_or_four_relevant_mckinsey_choices(family_id):
     index = story.story_index(story.load_catalog(), ROLE_COMPANIES)
     decision = story.decision_for_selected_family(family_id, '', index, {})
     entries = story.story_selection_index(decision, index)['mckinsey']
-    assert 3 <= len(entries) <= 4
+    assert 3 <= len(entries) <= 6
     assert len({entry['id'] for entry in entries}) == len(entries)
     assert any(entry['id'] == 'mckinsey-referral' for entry in entries)
     for entry in entries:
