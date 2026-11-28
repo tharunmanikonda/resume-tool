@@ -1,8 +1,9 @@
 {
-  "success": false,
-  "scanned_at": "2026-11-28T03:45:10+00:00",
+  "success": true,
+  "scanned_at": "2026-11-28T20:46:51+00:00",
   "monitor_count": 14,
   "successful_monitors": [
+    "cbre",
     "cdk",
     "cisco",
     "crunchyroll",
@@ -17,9 +18,7 @@
     "tiktok",
     "waymo"
   ],
-  "failed_monitors": [
-    "cbre"
-  ],
+  "failed_monitors": [],
   "candidate_count": 0,
   "needs_ai_review_count": 0,
   "candidates": [],
@@ -27,23 +26,19 @@
   "results": [
     {
       "monitor": "cbre",
-      "success": false,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
-      "fetched": 0,
+      "success": true,
+      "scanned_at": "2026-11-28T20:46:51+00:00",
+      "fetched": 694,
       "unseen": 0,
-      "state_updated": false,
+      "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
-      "errors": [
-        {
-          "error": "locator.evaluateAll: Execution context was destroyed, most likely because of a navigation\n    at cbreSearchListings (/home/runner/work/resume-tool/resume-tool/ops/company_jobs_fetch.mjs:813:68)\n    at async file:///home/runner/work/resume-tool/resume-tool/ops/company_jobs_fetch.mjs:846:14\n    at async worker (/home/runner/work/resume-tool/resume-tool/ops/company_jobs_fetch.mjs:217:24)\n    at async mapWithConcurrency (/home/runner/work/resume-tool/resume-tool/ops/company_jobs_fetch.mjs:220:3)\n    at async cbreListings (/home/runner/work/resume-tool/resume-tool/ops/company_jobs_fetch.mjs:851:15)\n    at async main (/home/runner/work/resume-tool/resume-tool/ops/company_jobs_fetch.mjs:973:13)"
-        }
-      ]
+      "errors": []
     },
     {
       "monitor": "cdk",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 44,
       "unseen": 0,
       "state_updated": true,
@@ -54,7 +49,7 @@
     {
       "monitor": "cisco",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 60,
       "unseen": 0,
       "state_updated": true,
@@ -65,7 +60,7 @@
     {
       "monitor": "crunchyroll",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 95,
       "unseen": 0,
       "state_updated": true,
@@ -76,7 +71,7 @@
     {
       "monitor": "ebay",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 155,
       "unseen": 0,
       "state_updated": true,
@@ -87,7 +82,7 @@
     {
       "monitor": "intepros",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 20,
       "unseen": 0,
       "state_updated": true,
@@ -98,7 +93,7 @@
     {
       "monitor": "iqvia",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 359,
       "unseen": 0,
       "state_updated": true,
@@ -109,7 +104,7 @@
     {
       "monitor": "nbcu",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 270,
       "unseen": 0,
       "state_updated": true,
@@ -120,7 +115,7 @@
     {
       "monitor": "nvidia",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 100,
       "unseen": 0,
       "state_updated": true,
@@ -131,7 +126,7 @@
     {
       "monitor": "occ",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 60,
       "unseen": 0,
       "state_updated": true,
@@ -142,7 +137,7 @@
     {
       "monitor": "ocient",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 20,
       "unseen": 0,
       "state_updated": true,
@@ -153,7 +148,7 @@
     {
       "monitor": "rivian",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 30,
       "unseen": 0,
       "state_updated": true,
@@ -164,7 +159,7 @@
     {
       "monitor": "tiktok",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 1770,
       "unseen": 0,
       "state_updated": true,
@@ -175,7 +170,7 @@
     {
       "monitor": "waymo",
       "success": true,
-      "scanned_at": "2026-11-28T03:45:10+00:00",
+      "scanned_at": "2026-11-28T20:46:51+00:00",
       "fetched": 143,
       "unseen": 0,
       "state_updated": true,
