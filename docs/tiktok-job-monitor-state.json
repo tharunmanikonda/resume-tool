@@ -2100,7 +2100,8 @@
     "7712192759532357893",
     "7712240468222200069",
     "7712360286937843973",
-    "7712456696455629109"
+    "7712456696455629109",
+    "7712514989730384181"
   ],
   "candidate_catalog": {
     "7680987768009754885": {
@@ -30598,8 +30599,23 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-27T21:50:28+00:00",
       "last_seen_at": "2026-11-27T21:50:28+00:00"
+    },
+    "7712514989730384181": {
+      "title": "Customer Success Project Intern (GBS) - 2027 Start",
+      "location": "Madrid, Spain",
+      "url": "https://lifeattiktok.com/search/7712514989730384181",
+      "posted_at": "",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-29T21:11:01+00:00",
+      "last_seen_at": "2026-11-29T21:11:01+00:00"
     }
   },
-  "last_successful_scan_at": "2026-11-29T02:51:59+00:00",
+  "last_successful_scan_at": "2026-11-29T21:11:01+00:00",
   "source_updated_at_by_id": {}
 }

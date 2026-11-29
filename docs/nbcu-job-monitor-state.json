@@ -947,7 +947,9 @@
     "744000163768839",
     "744000163768999",
     "744000163769039",
-    "744000163801169"
+    "744000163801169",
+    "744000164187249",
+    "744000164187289"
   ],
   "candidate_catalog": {
     "744000151898289": {
@@ -1131,7 +1133,7 @@
       "category": "technical_review"
     }
   },
-  "last_successful_scan_at": "2026-11-29T02:51:59+00:00",
+  "last_successful_scan_at": "2026-11-29T21:11:01+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "744000156079569": {
@@ -13159,6 +13161,34 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-26T22:09:34+00:00",
       "last_seen_at": "2026-11-26T22:09:34+00:00"
+    },
+    "744000164187289": {
+      "title": "Sr Cyber Event Analyst (Shift: Thursday to Monday | 8:45 AM EST to 5 PM EST)",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164187289-sr-cyber-event-analyst-shift-thursday-to-monday-8-45-am-est-to-5-pm-est",
+      "posted_at": "2026-11-29T20:33:40.767Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-29T21:11:01+00:00",
+      "last_seen_at": "2026-11-29T21:11:01+00:00"
+    },
+    "744000164187249": {
+      "title": "Sr Cyber Event Analyst (Shift: Thursday to Monday | 1:45 PM PDT to 10 PM PDT)",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164187249-sr-cyber-event-analyst-shift-thursday-to-monday-1-45-pm-pdt-to-10-pm-pdt",
+      "posted_at": "2026-11-29T20:32:31.645Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-29T21:11:01+00:00",
+      "last_seen_at": "2026-11-29T21:11:01+00:00"
     }
   },
   "source_updated_at_by_id": {}
