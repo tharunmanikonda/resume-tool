@@ -1,7 +1,7 @@
 # Daily job monitor report
 
 - Status: **Successful**
-- Scanned at: `2026-11-28T20:46:51+00:00`
+- Scanned at: `2026-11-29T02:51:59+00:00`
 - Monitors: 14
 - New candidates: 0
 - Needs review: 0
