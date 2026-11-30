@@ -2101,6 +2101,7 @@
     "7712240468222200069",
     "7712360286937843973",
     "7712456696455629109",
+    "7712473350987090229",
     "7712514989730384181"
   ],
   "candidate_catalog": {
@@ -30614,8 +30615,24 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-29T21:11:01+00:00",
       "last_seen_at": "2026-11-29T21:11:01+00:00"
+    },
+    "7712473350987090229": {
+      "title": "Safety Model Data Quality Assurance Analyst - Dutch Speaking (Third-Party Associate)",
+      "location": "Bucharest, Bucure\u015fti, Romania",
+      "url": "https://lifeattiktok.com/search/7712473350987090229",
+      "posted_at": "",
+      "stage": "prefilter",
+      "blockers": [
+        "not_target_employment_type",
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-30T03:10:57+00:00",
+      "last_seen_at": "2026-11-30T03:10:57+00:00"
     }
   },
-  "last_successful_scan_at": "2026-11-29T21:11:01+00:00",
+  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
   "source_updated_at_by_id": {}
 }

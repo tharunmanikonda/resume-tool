@@ -1069,6 +1069,7 @@
     "JR2027733",
     "JR2027748",
     "JR2027751",
+    "JR2027766",
     "JR2027771",
     "JR2027772",
     "JR2027778",
@@ -1208,6 +1209,7 @@
     "JR2029008",
     "JR2029009",
     "JR2029015",
+    "JR2029021",
     "JR2029041",
     "JR2029043",
     "JR2029056",
@@ -1319,9 +1321,11 @@
     "JR2030353",
     "JR2030429",
     "JR2030444",
+    "JR2030452",
     "JR2030465",
     "JR2030470",
     "JR2030471",
+    "JR2030501",
     "JR2030505",
     "JR2030512",
     "JR2030532",
@@ -1329,6 +1333,7 @@
     "JR2030543",
     "JR2030580",
     "JR2030610",
+    "JR2030615",
     "JR2030628",
     "JR2030632",
     "JR2030644",
@@ -1716,7 +1721,7 @@
       "category": "technical_review"
     }
   },
-  "last_successful_scan_at": "2026-11-29T21:11:01+00:00",
+  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "JR2014880": {
@@ -18495,6 +18500,76 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-26T22:09:34+00:00",
       "last_seen_at": "2026-11-26T22:09:34+00:00"
+    },
+    "JR2029021": {
+      "title": "System Test Engineer",
+      "location": "US, CA, Santa Clara",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/System-Test-Engineer_JR2029021",
+      "posted_at": "2026-11-29",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-30T03:10:57+00:00",
+      "last_seen_at": "2026-11-30T03:10:57+00:00"
+    },
+    "JR2030615": {
+      "title": "Senior Security Engineer",
+      "location": "US, CA, Remote; US, TX, Remote; US, NY, Remote; US, OR, Remote; US, WA, Remote",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Remote/Senior-Security-Engineer_JR2030615",
+      "posted_at": "2026-11-29",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "security",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-30T03:10:57+00:00",
+      "last_seen_at": "2026-11-30T03:10:57+00:00"
+    },
+    "JR2027766": {
+      "title": "Interconnect Product Engineer - Manufacturing",
+      "location": "US, CA, Santa Clara",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Interconnect-Product-Engineer---Manufacturing_JR2027766",
+      "posted_at": "2026-11-29",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-30T03:10:57+00:00",
+      "last_seen_at": "2026-11-30T03:10:57+00:00"
+    },
+    "JR2030452": {
+      "title": "System Test Engineer",
+      "location": "US, CA, Santa Clara",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/System-Test-Engineer_JR2030452",
+      "posted_at": "2026-11-29",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-30T03:10:57+00:00",
+      "last_seen_at": "2026-11-30T03:10:57+00:00"
+    },
+    "JR2030501": {
+      "title": "Senior System Software Engineer, Vulkan Driver",
+      "location": "US, CA, Santa Clara; US, WA, Seattle",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Senior-System-Software-Engineer--Vulkan-Driver_JR2030501",
+      "posted_at": "2026-11-29",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "software",
+      "filter_version": 3,
+      "first_seen_at": "2026-11-30T03:10:57+00:00",
+      "last_seen_at": "2026-11-30T03:10:57+00:00"
     }
   },
   "source_updated_at_by_id": {}
