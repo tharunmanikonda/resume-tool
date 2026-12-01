@@ -45,8 +45,7 @@ TWO_TIER_AUDIENCE_SPLIT_POLICY = """TWO-TIER AUDIENCE SPLIT (ATS RECRUITER VS. H
    - Skills section must comprehensively group and catalog all verified languages, frameworks, databases, messaging, and cloud primitives matching the JD.
 2. TIER 2: HIRING MANAGER & TECH LEAD LAYER (Experience Bullets):
    - Bullets are evaluated by technical engineering managers who look for implementation depth, not keyword dumps.
-   - Do NOT waste precious bullet words merely listing tools that are already cataloged in the Skills section (e.g. simply stating 'using Git, Docker, and Linux').
-   - Instead, demonstrate HOW the tools were used: explain architectural trade-offs, concurrency models, data flows, caching patterns, and failure modes.
+   - Name the JD's concrete languages, frameworks, databases, caches, and search tools directly inside the bullets, and demonstrate HOW they were used: explain architectural trade-offs, concurrency models, data flows, caching patterns, and failure modes.
 """
 
 # Adaptive JD Grounding Policy (Fallback-Safe)
@@ -94,8 +93,8 @@ Dynamically analyze the target job description and ground your output based stri
      * HARD LANGUAGE BARRIER: NEVER swap core programming languages (Java, Python, TypeScript cannot become C++, Rust, or Go).
      * HARD PROPRIETARY BARRIER: NEVER claim closed proprietary platforms (SAP ABAP, COBOL, Salesforce Apex) unless backed by explicit project evidence.
 
-7. NICHE SKILL MANDATORY ACTIVATION GATE & ARCHITECTURAL EVIDENCE CONTRACT:
-   - MANDATORY ACTIVATION GATE: Tier 3 niche skills (e.g. AWS Step Functions, Amazon EventBridge, DynamoDB single-table design, OpenTelemetry, dbt, Playwright) are permitted into experience bullets ONLY when the JD explicitly frames them as mandatory/required/core qualifications (e.g. 'Experience and knowledge of AWS Serverless...', 'Required: ...'). If only casually mentioned under nice-to-haves, include them in Skills only and do not distort the bullets.
+7. JD TECH STACK ACTIVATION & ARCHITECTURAL EVIDENCE CONTRACT:
+   - TECH STACK INTEGRATION: When the JD specifies standard frameworks, datastores, caches, or search engines (e.g. Django, Django REST Framework, React, PostgreSQL, Redis, Elasticsearch, DynamoDB, OpenTelemetry, Playwright) in its requirements or tech-stack sections, weave them directly into fitting experience bullets as concrete implementation mechanisms rather than leaving bullets generic. Only omit niche nice-to-haves if they do not fit any role's architectural problem.
    - ARCHITECTURAL MECHANISM PAIRING: When a niche skill enters a bullet, it must demonstrate real engineering depth—never a lazy keyword drop. Pair it with its genuine architectural pattern and problem solved:
      * DynamoDB: Pair with single-table schema design, composite partition keys, and low-latency queries.
      * EventBridge / Step Functions: Pair with asynchronous event-driven workflow coordination, state machine decoupling, and race condition elimination.
@@ -560,6 +559,8 @@ def core_schema(roles, skill_categories=None, *, supported_platform_skill_groups
             for category, items in supported_platform_skill_groups.items()
         ]
         properties['skills'].update(maxItems=len(groups), items=groups[0] if len(groups) == 1 else {'anyOf': groups})
+    else:
+        properties['skills']['maxItems'] = 6
     return obj({key: properties[key] for key in ('headline', 'summary', 'skills')})
 
 

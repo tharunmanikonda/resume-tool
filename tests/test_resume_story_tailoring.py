@@ -921,8 +921,8 @@ def test_reviewer_prompt_contains_adaptive_policy_and_rubric():
     inputs = {"generation_route": "d365_customer_service"}
     suffix = story.family_prompt_suffix("review", inputs)
     assert "Dynamics 365 Customer Service Solution Lead" in suffix
-    assert "PROFESSIONAL SUMMARY FORMATTING & DEPTH POLICY" in suffix
-    assert "RELEVANT SKILLS DISCIPLINE & ROLE-FAMILY PURITY" in suffix
+    assert "NON-TECH NOISE & SCALE GUARD" in suffix
+    assert "MICROSOFT GROUNDING RULES" in suffix
 
 
 def test_software_specialties_route_frontend_lens_and_progression_titles():
@@ -950,5 +950,63 @@ def test_software_specialties_route_frontend_lens_and_progression_titles():
     ai_ladder = app.resolve_career_progression_titles("software_engineering", "GenAI Specialist, Software Engineering", specialty="software_ai")
     assert ai_ladder["mckinsey"] == "Senior Software Engineer"
     assert ai_ladder["uber"] == "Backend Engineer"
+
+
+def test_software_engineering_stage_prompts_isolate_lens_and_allow_jd_stack():
+    inputs = {"generation_route": "software_engineering", "software_specialty": "software_fullstack"}
+    for stage in ("plan", "targeting", "core", "experience", "review"):
+        prompt = story.stage_prompt(stage, inputs)
+        assert "do not supply facts about past work" not in prompt
+        assert "Do NOT waste precious bullet words" not in prompt
+        assert "NICHE SKILL MANDATORY ACTIVATION GATE" not in prompt
+    plan_p = story.stage_prompt("plan", inputs)
+    assert plan_p.startswith("ROLE LENS PERSPECTIVE:\nSoftware Engineering Lens:")
+    assert "Frontend Engineering Lens:" not in plan_p
+    assert "DON'T: Treat standard JD languages" in plan_p
+    assert "Never add standard JD languages" in story.stage_prompt("targeting", inputs)
+    assert "FAMILY GROUNDING RULES:" in story.stage_prompt("experience", inputs)
+
+
+def test_power_platform_stage_prompt_preserves_strict_story_grounding():
+    inputs = {"generation_route": "power_platform"}
+    plan_p = story.stage_prompt("plan", inputs)
+    assert "do not supply facts about past work" in plan_p
+    assert "name only Microsoft products substantiated by the selected stories" in plan_p
+
+
+def test_all_twenty_families_have_isolated_per_family_prompts():
+    assert len(story.prompt_families.FAMILIES) == 20
+    for route, spec in story.prompt_families.FAMILIES.items():
+        assert spec.source_rules and spec.role_lens and spec.plan_guidance and spec.targeting_guidance and spec.grounding_rules, route
+        inputs = {"generation_route": route}
+        plan_p = story.stage_prompt("plan", inputs)
+        targeting_p = story.stage_prompt("targeting", inputs)
+        exp_p = story.stage_prompt("experience", inputs)
+        assert spec.role_lens in plan_p
+        assert len(exp_p) < 13000, f"{route} experience prompt too bloated: {len(exp_p)}"
+        if route in story.prompt_families.GENERAL_TRACKS:
+            for p in (plan_p, targeting_p, exp_p):
+                assert "do not supply facts about past work" not in p
+                assert "Do NOT waste precious bullet words" not in p
+                assert "NICHE SKILL MANDATORY ACTIVATION GATE" not in p
+            assert "jd_core_mandatory_niche_matches" not in exp_p
+            assert "additional_skill_evidence" not in exp_p
+            assert "DON'T: Treat standard JD" in plan_p
+            assert "Never add standard JD languages" in targeting_p
+        else:
+            assert "do not supply facts about past work" in plan_p
+            assert "name only Microsoft products substantiated by the selected stories" in plan_p
+            assert "Add unsupported Microsoft products" in targeting_p
+            assert "For general engineering" not in exp_p
+            assert "For general engineering" not in story.stage_prompt("core", inputs)
+
+
+def test_core_schema_caps_general_skills_to_six_categories():
+    roles = [{"key": "mckinsey", "bullet_min": 5}, {"key": "uber", "bullet_min": 5}]
+    schema = story.jd_draft.core_schema(roles, ["Frontend Engineering", "Backend Engineering"])
+    assert schema["properties"]["skills"]["maxItems"] == 6
+    assert "maximum 6 categories" in story.SKILL_ITEM_RULES
+
+
 
 

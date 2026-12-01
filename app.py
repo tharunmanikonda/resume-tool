@@ -3111,7 +3111,7 @@ def build_ai_resume_experience_prompt(prompt_family_key: str = "software_enginee
             "",
             "ORIGINALITY AND GROUNDING RULES:",
             "- Preserve originality",
-            "- Prefer simpler believable technical wording over named-tool substitution",
+            "- Prefer the JD's actual named languages, frameworks, and datastores over generic placeholders when they fit the role family",
             "- Do not introduce named infrastructure products unless they materially improve clarity and feel realistically grounded",
             "- Do not introduce named platforms, products, or vendors that are missing from the JD or selected skills just because they are common for the role family",
             "- If a bullet sounds like benchmark distributed-systems copy, simplify it into more natural resume language",
@@ -11343,7 +11343,7 @@ def run_extension_generation_task(task: dict) -> None:
         result = run_extension_ai_stage(lambda: generate_jd_only_resume(
             draft["job_description"], blueprints, resume_mode,
             skill_order_key=skill_category_order_key_for_analysis(analysis_payload),
-            candidate_skills=(draft.get("profile_snapshot") or {}).get("technical_skills"),
+            candidate_skills=None,
             saved_state=generation_metadata.get("jd_only_checkpoint"), checkpoint=generation_progress,
             role_title=draft.get("role_title") or analysis_payload.get("target_role")))
         analysis_payload = {**analysis_payload, "_generation_method": "jd_only",
@@ -13486,8 +13486,7 @@ def review_jd_only_resume(jd, analysis, resume, blueprints, *, repair=False):
     else:
         review_prompt = jd_experiment.REVIEW_PROMPT
         if story_context is not None:
-            review_prompt = (resume_story_tailoring.WRITING_PROMPTS["review"]
-                             + resume_story_tailoring.family_prompt_suffix("review", inputs))
+            review_prompt = resume_story_tailoring.stage_prompt("review", inputs)
         review = _jd_experiment_call("review", jd_experiment.review_schema(draft),
             review_prompt + "\n" + jd_experiment.REVIEW_COORDINATION,
             {**inputs, "assembled_draft": jd_experiment.review_text_view(draft), "review_targets": jd_experiment.review_targets(draft)})
@@ -13516,8 +13515,8 @@ def coordinate_jd_writing_review(review_base, draft, write, progress, state, not
     review_rules = jd_experiment.DRAFT_PROMPT
     review_prompt = jd_experiment.REVIEW_PROMPT
     if "selected_story_sources" in review_base:
-        review_rules = resume_story_tailoring.WRITING_PROMPTS["experience"]
-        review_prompt = resume_story_tailoring.WRITING_PROMPTS["review"]
+        review_rules = resume_story_tailoring.stage_prompt("experience", review_base)
+        review_prompt = resume_story_tailoring.stage_prompt("review", review_base)
     review_inputs = {**review_base, "review_contract": "typed_ids_v1", "snapshot_id": saved['snapshot_id'],
                     "review_items": saved['items'], "numerical_goal_notes": notes,
                     "writing_rules": review_rules,
@@ -13527,8 +13526,6 @@ def coordinate_jd_writing_review(review_base, draft, write, progress, state, not
     state['review_snapshot_id'] = saved['snapshot_id']
     progress("jd_review")
     review_prompt += "\n" + jd_experiment.REVIEW_APPLY_PROMPT
-    if "selected_story_sources" in review_base:
-        review_prompt += resume_story_tailoring.family_prompt_suffix("review", review_base)
     raw = _jd_experiment_call("review", jd_experiment.review_apply_schema(
         roles, draft, categories, source_measurements="selected_story_sources" in review_base),
         review_prompt, review_inputs)
@@ -13643,11 +13640,11 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
                       story_family=decision["family"], generation_route=active_route,
                       stack_years_jd_quote=decision["stack_quote"], ai_focus=decision.get("ai_focus", ""))
         inputs.update(resume_story_tailoring.story_handoff(story_context, mode))
-        plan_prompt = resume_story_tailoring.PLAN_PROMPT + resume_story_tailoring.family_prompt_suffix("plan", inputs)
-        targeting_prompt = resume_story_tailoring.TARGETING_PROMPT + resume_story_tailoring.family_prompt_suffix("targeting", inputs)
-        core_prompt = resume_story_tailoring.WRITING_PROMPTS["core"] + resume_story_tailoring.family_prompt_suffix("core", inputs)
-        experience_prompt = resume_story_tailoring.WRITING_PROMPTS["experience"] + resume_story_tailoring.family_prompt_suffix("experience", inputs)
-        repair_prompt_base = resume_story_tailoring.WRITING_PROMPTS["repair"] + resume_story_tailoring.family_prompt_suffix("repair", inputs)
+        plan_prompt = resume_story_tailoring.stage_prompt("plan", inputs)
+        targeting_prompt = resume_story_tailoring.stage_prompt("targeting", inputs)
+        core_prompt = resume_story_tailoring.stage_prompt("core", inputs)
+        experience_prompt = resume_story_tailoring.stage_prompt("experience", inputs)
+        repair_prompt_base = resume_story_tailoring.stage_prompt("repair", inputs)
 
     planning_inputs = inputs
     if story_context is not None and (qa_evidence := resume_story_tailoring.protected_qa_evidence(story_context)):
@@ -13947,7 +13944,7 @@ def generate_ai_jd_resume():
 
         result = generate_jd_only_resume(session["job_description"], blueprints, session["resume_mode"], revision,
                                         skill_order_key=skill_category_order_key_for_analysis(session.get("analysis")),
-                                        candidate_skills=(session.get("profile_snapshot") or {}).get("technical_skills"),
+                                        candidate_skills=None,
                                         saved_state=session.get("jd_only_checkpoint"), checkpoint=checkpoint)
         session["analysis"] = {**(session.get("analysis") or {}), "_generation_method": "jd_only",
                                "_resume_mode": session["resume_mode"], "_jd_only_plan": result["plan"],
