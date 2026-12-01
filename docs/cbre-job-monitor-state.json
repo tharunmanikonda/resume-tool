@@ -247,6 +247,7 @@
     "273998",
     "274022",
     "274077",
+    "274260",
     "274299",
     "274307",
     "274327",
@@ -2843,6 +2844,7 @@
     "302023",
     "302025",
     "302029",
+    "302032",
     "302038",
     "302039",
     "302041",
@@ -3282,6 +3284,7 @@
     "303780",
     "303781",
     "303782",
+    "303786",
     "303787",
     "303789",
     "303793",
@@ -3542,6 +3545,7 @@
     "304653",
     "304660",
     "304661",
+    "304664",
     "304666",
     "304674",
     "304677",
@@ -3556,6 +3560,7 @@
     "304705",
     "304706",
     "304707",
+    "304710",
     "304711",
     "304712",
     "304713",
@@ -3636,6 +3641,7 @@
     "305030",
     "305032",
     "305046",
+    "305047",
     "305050",
     "305056",
     "305058",
@@ -3667,6 +3673,7 @@
     "305149",
     "305157",
     "305167",
+    "305170",
     "305171",
     "305193",
     "305198",
@@ -3715,6 +3722,7 @@
     "305327",
     "305329",
     "305333",
+    "305351",
     "305362",
     "305364",
     "305379",
@@ -3744,6 +3752,7 @@
     "305435",
     "305436",
     "305437",
+    "305448",
     "305461",
     "305462",
     "305463",
@@ -3769,6 +3778,7 @@
     "305579",
     "305582",
     "305583",
+    "305590",
     "305592",
     "305598",
     "305602",
@@ -3799,6 +3809,7 @@
     "305662",
     "305664",
     "305666",
+    "305668",
     "305670",
     "305675",
     "305718",
@@ -3823,6 +3834,7 @@
     "305778",
     "305781",
     "305782",
+    "305794",
     "305799",
     "305802",
     "305803",
@@ -3890,9 +3902,12 @@
     "305910",
     "305912",
     "305914",
+    "305916",
     "305917",
     "305919",
     "305920",
+    "305921",
+    "305923",
     "305927",
     "305928",
     "305931",
@@ -3906,6 +3921,7 @@
     "305951",
     "305952",
     "305955",
+    "305956",
     "305959",
     "305969",
     "305971",
@@ -3943,6 +3959,7 @@
     "306138",
     "306147",
     "306150",
+    "306152",
     "306153",
     "306154",
     "306156",
@@ -3961,6 +3978,7 @@
     "306266",
     "306269",
     "306274",
+    "306278",
     "306282",
     "306285",
     "306287",
@@ -3976,6 +3994,7 @@
     "306313",
     "306314",
     "306328",
+    "306329",
     "306333",
     "306335",
     "306344",
@@ -3995,7 +4014,9 @@
     "306450",
     "306457",
     "306458",
+    "306461",
     "306462",
+    "306466",
     "306470",
     "306471",
     "306475",
@@ -4004,7 +4025,11 @@
     "306480",
     "306486",
     "306503",
+    "306505",
+    "306508",
+    "306509",
     "306512",
+    "306529",
     "306558",
     "306567",
     "306568",
@@ -4022,8 +4047,12 @@
     "306697",
     "306702",
     "306715",
+    "306719",
+    "306729",
     "306732",
     "306744",
+    "306745",
+    "306746",
     "306767",
     "306768",
     "306784",
@@ -4034,30 +4063,66 @@
     "306848",
     "306860",
     "306865",
+    "306879",
     "306880",
     "306881",
     "306884",
     "306888",
+    "306892",
+    "306899",
     "306906",
+    "306908",
     "306911",
+    "306915",
+    "306920",
+    "306921",
+    "306924",
+    "306926",
     "306931",
     "306932",
     "306936",
     "306937",
+    "306939",
+    "306941",
     "306965",
     "306985",
+    "307023",
     "307028",
     "307049",
+    "307089",
+    "307099",
+    "307102",
+    "307105",
+    "307115",
+    "307116",
+    "307118",
+    "307119",
+    "307120",
+    "307126",
     "307134",
+    "307138",
+    "307164",
+    "307169",
+    "307170",
+    "307171",
+    "307173",
     "307239",
+    "307281",
     "307310",
     "307389",
+    "307402",
+    "307414",
+    "307416",
+    "307417",
+    "307418",
+    "307470",
+    "307515",
     "38196",
     "76242",
     "8655"
   ],
   "candidate_catalog": {},
-  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
+  "last_successful_scan_at": "2026-12-01T03:36:49+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "301688": {
@@ -45039,6 +45104,955 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-30T03:10:57+00:00",
       "last_seen_at": "2026-11-30T03:10:57+00:00"
+    },
+    "305448": {
+      "title": "Infrastructure Cabling Engineer (ICE)",
+      "location": "Hampton - England - United Kingdom of Great Britain and Northern Ireland",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Infrastructure-Cabling-Engineer-ICE/305448",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306745": {
+      "title": "Foreman",
+      "location": "Forest City - North Carolina - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Foreman/306745",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306926": {
+      "title": "Maintenance Planner",
+      "location": "Wixom - Michigan - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Planner/306926",
+      "posted_at": "24-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306505": {
+      "title": "Data Analytics Manager",
+      "location": "Atlanta - Georgia - United States of America , Charlotte - North Carolina - United States of America , Dallas - Texas - United States of America , Indianapolis - Indiana - United States of America , Nashville - Tennessee - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Data-Analytics-Manager/306505",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306941": {
+      "title": "Project Management Consultant (HVAC)",
+      "location": "Remote - US - Remote - US - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Project-Management-Consultant-HVAC/306941",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306939": {
+      "title": "Project Management Consultant",
+      "location": "Remote - US - Remote - US - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Project-Management-Consultant/306939",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305794": {
+      "title": "Sr. Technical Consultant (SME FM Engineering Operations)",
+      "location": "Dallas - Texas - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Sr-Technical-Consultant-SME-FM-Engineering-Operations/305794",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305170": {
+      "title": "Fleet Manager",
+      "location": "London - England - United Kingdom of Great Britain and Northern Ireland",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Fleet-Manager/305170",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306908": {
+      "title": "Mobile Technician",
+      "location": "Tampa - Florida - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Mobile-Technician/306908",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306719": {
+      "title": "Maintenance Technician",
+      "location": "Middletown - Delaware - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/306719",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306461": {
+      "title": "Building Operator",
+      "location": "Markham - Ontario - Canada , Toronto - Ontario - Canada",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Operator/306461",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307470": {
+      "title": "Sr. Maintenance Manager",
+      "location": "Detroit - Michigan - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Sr-Maintenance-Manager/307470",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307105": {
+      "title": "Maintenance Manager",
+      "location": "Garner - North Carolina - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Manager/307105",
+      "posted_at": "25-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307281": {
+      "title": "Technician - Maintenance",
+      "location": "Quezon City - National Capital Region - Philippines",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Technician-Maintenance/307281",
+      "posted_at": "01-Dec-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307173": {
+      "title": "Building Technician (Yogyakarta)",
+      "location": "Yogyakarta - Yogyakarta - Indonesia",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Technician-Yogyakarta/307173",
+      "posted_at": "01-Dec-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307171": {
+      "title": "Building Technician (Semarang)",
+      "location": "Semarang - Jawa Tengah - Indonesia",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Technician-Semarang/307171",
+      "posted_at": "01-Dec-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307515": {
+      "title": "Maintenance Technician",
+      "location": "Hamilton - new Jersey - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/307515",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307402": {
+      "title": "Mechanical Technician",
+      "location": "Istanbul - Istanbul - Turkey",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Mechanical-Technician/307402",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307170": {
+      "title": "Building Technician (Jakarta)",
+      "location": "Jakarta - Jakarta Raya - Indonesia",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Technician-Jakarta/307170",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307169": {
+      "title": "Building Technician (Cikarang)",
+      "location": "Cikarang - Jawa Barat - Indonesia",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Technician-Cikarang/307169",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307099": {
+      "title": "Fabric Technician",
+      "location": "Kingston upon Hull - England - United Kingdom of Great Britain and Northern Ireland",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Fabric-Technician/307099",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306915": {
+      "title": "Maintenance Technician",
+      "location": "Durham - North Carolina - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/306915",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306509": {
+      "title": "Engineering Ops Manager",
+      "location": "Atlanta - Georgia - United States of America , Charlotte - North Carolina - United States of America , Dallas - Texas - United States of America , Indianapolis - Indiana - United States of America , Nashville - Tennessee - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Engineering-Ops-Manager/306509",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306466": {
+      "title": "Maintenance Technician",
+      "location": "Boston - Massachusetts - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/306466",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306329": {
+      "title": "Maintenance Technician",
+      "location": "Rockville - Maryland - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/306329",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306278": {
+      "title": "Operations Director, Mobile Engineering",
+      "location": "Arlington - Virginia - United States of America , Boston - Massachusetts - United States of America , Charlotte - North Carolina - United States of America , New York - New York - United States of America , Newark - New Jersey - United States of America , Philadelphia - Pennsylvania - United States of America , Pittsburgh - Pennsylvania - United States of America , Raleigh - North Carolina - United States of America , Richmond - Virginia - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Operations-Director-Mobile-Engineering/306278",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306152": {
+      "title": "Maintenance Coordinator",
+      "location": "Altoona - Pennsylvania - United States of America , Baldwin - Pennsylvania - United States of America , Johnstown - Pennsylvania - United States of America , New Stanton - Pennsylvania - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Coordinator/306152",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305916": {
+      "title": "Maintenance Planner/Scheduler",
+      "location": "Lebanon - Indiana - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Planner-Scheduler/305916",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305590": {
+      "title": "HVAC Technician",
+      "location": "Cambridge - Massachusetts - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/HVAC-Technician/305590",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "304664": {
+      "title": "Senior HSE Professional",
+      "location": "Dundalk - Louth - Ireland",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Senior-HSE-Professional/304664",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "303786": {
+      "title": "Contract Support Associate",
+      "location": "Portsmouth - England - United Kingdom of Great Britain and Northern Ireland",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Contract-Support-Associate/303786",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "302032": {
+      "title": "Maintenance Technician",
+      "location": "Bristol - England - United Kingdom of Great Britain and Northern Ireland",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/302032",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305668": {
+      "title": "HVAC Sr Tech",
+      "location": "San Diego - California - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/HVAC-Sr-Tech/305668",
+      "posted_at": "29-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307164": {
+      "title": "Sr Technician - Maintenance",
+      "location": "General Trias - Cavite - Philippines",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Sr-Technician-Maintenance/307164",
+      "posted_at": "27-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307023": {
+      "title": "Technician - Maintenance",
+      "location": "Quezon City - National Capital Region - Philippines",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Technician-Maintenance/307023",
+      "posted_at": "26-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307138": {
+      "title": "Sr. Maintenance Technician",
+      "location": "Oklahoma City - Oklahoma - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Sr-Maintenance-Technician/307138",
+      "posted_at": "25-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307126": {
+      "title": "Maintenance Technician",
+      "location": "Olathe - Kansas - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/307126",
+      "posted_at": "25-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306924": {
+      "title": "Maintenance Technician",
+      "location": "Ottawa - Ontario - Canada",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/306924",
+      "posted_at": "24-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306920": {
+      "title": "Maintenance Technician",
+      "location": "Ottawa - Ontario - Canada",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/306920",
+      "posted_at": "24-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306892": {
+      "title": "Maintenance Technician",
+      "location": "Baltimore - Maryland - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/306892",
+      "posted_at": "24-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306879": {
+      "title": "Sr. Maintenance Technician",
+      "location": "Lansing - Michigan - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Sr-Maintenance-Technician/306879",
+      "posted_at": "24-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306729": {
+      "title": "Maintenance Technician",
+      "location": "Tulsa - Oklahoma - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Maintenance-Technician/306729",
+      "posted_at": "23-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "support",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "304710": {
+      "title": "Technical Supervisor-Hard Services",
+      "location": "Durham - North Carolina - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Technical-Supervisor-Hard-Services/304710",
+      "posted_at": "20-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307089": {
+      "title": "Mechatronic Apprentice",
+      "location": "Fishkill - New York - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Mechatronic-Apprentice/307089",
+      "posted_at": "25-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305923": {
+      "title": "Technical Coordinator",
+      "location": "Lebanon - Indiana - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Technical-Coordinator/305923",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307418": {
+      "title": "Helpdesk Admin (Bandung)",
+      "location": "Bandung - Jawa Barat - Indonesia",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Helpdesk-Admin-Bandung/307418",
+      "posted_at": "01-Dec-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307417": {
+      "title": "Helpdesk Admin (Semarang)",
+      "location": "Semarang - Jawa Tengah - Indonesia",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Helpdesk-Admin-Semarang/307417",
+      "posted_at": "01-Dec-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307416": {
+      "title": "Helpdesk Admin (Jakarta & Bintaro)",
+      "location": "Jakarta - Jakarta Raya - Indonesia , South Tangerang - Banten - Indonesia",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Helpdesk-Admin-Jakarta-Bintaro/307416",
+      "posted_at": "01-Dec-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307414": {
+      "title": "Helpdesk Admin (Cikarang)",
+      "location": "Cikarang - Jawa Barat - Indonesia",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Helpdesk-Admin-Cikarang/307414",
+      "posted_at": "01-Dec-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307120": {
+      "title": "Lease Admin Sr Analyst",
+      "location": "Atlanta - Georgia - United States of America , Charlotte - North Carolina - United States of America , Dallas - Texas - United States of America , Indianapolis - Indiana - United States of America , Nashville - Tennessee - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Lease-Admin-Sr-Analyst/307120",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307119": {
+      "title": "Lease Admin Sr Analyst",
+      "location": "Atlanta - Georgia - United States of America , Charlotte - North Carolina - United States of America , Dallas - Texas - United States of America , Indianapolis - Indiana - United States of America , Nashville - Tennessee - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Lease-Admin-Sr-Analyst/307119",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307118": {
+      "title": "Lease Admin Sr Analyst",
+      "location": "Atlanta - Georgia - United States of America , Charlotte - North Carolina - United States of America , Dallas - Texas - United States of America , Indianapolis - Indiana - United States of America , Nashville - Tennessee - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Lease-Admin-Sr-Analyst/307118",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307116": {
+      "title": "Lease Admin Sr Analyst",
+      "location": "Atlanta - Georgia - United States of America , Charlotte - North Carolina - United States of America , Dallas - Texas - United States of America , Indianapolis - Indiana - United States of America , Nashville - Tennessee - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Lease-Admin-Sr-Analyst/307116",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307115": {
+      "title": "Lease Admin Sr Analyst",
+      "location": "Atlanta - Georgia - United States of America , Charlotte - North Carolina - United States of America , Dallas - Texas - United States of America , Indianapolis - Indiana - United States of America , Nashville - Tennessee - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Lease-Admin-Sr-Analyst/307115",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305956": {
+      "title": "Marketing Sr Analyst",
+      "location": "Los Angeles - California - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Marketing-Sr-Analyst/305956",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "274260": {
+      "title": "Manager, Talent Acquisition (Hong Kong & Taiwan)",
+      "location": "Hong Kong - Hong Kong",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Manager-Talent-Acquisition-Hong-Kong-Taiwan/274260",
+      "posted_at": "30-Nov-2026",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305351": {
+      "title": "Automation Engineer",
+      "location": "Alpharetta - Georgia - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Automation-Engineer/305351",
+      "posted_at": "13-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "automation",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306899": {
+      "title": "Sr. Automation Engineer",
+      "location": "Union City - Georgia - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Sr-Automation-Engineer/306899",
+      "posted_at": "30-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "automation",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "307102": {
+      "title": "Building Maintenance Engineer",
+      "location": "Rocky Mount - North Carolina - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Maintenance-Engineer/307102",
+      "posted_at": "30-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306921": {
+      "title": "Mobile Building Engineer",
+      "location": "Denver - Colorado - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Mobile-Building-Engineer/306921",
+      "posted_at": "30-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306746": {
+      "title": "Union Operating Engineer",
+      "location": "Chicago - Illinois - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Union-Operating-Engineer/306746",
+      "posted_at": "30-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306529": {
+      "title": "Building Engineer",
+      "location": "Colorado Springs - Colorado - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Engineer/306529",
+      "posted_at": "30-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305047": {
+      "title": "Building Engineer",
+      "location": "Riverside - California - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Engineer/305047",
+      "posted_at": "30-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "305921": {
+      "title": "Chief Bldg Engineer Supervisor",
+      "location": "Houston - Texas - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Chief-Bldg-Engineer-Supervisor/305921",
+      "posted_at": "29-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "306508": {
+      "title": "Business Systems Analyst",
+      "location": "Atlanta - Georgia - United States of America , Charlotte - North Carolina - United States of America , Dallas - Texas - United States of America , Indianapolis - Indiana - United States of America , Nashville - Tennessee - United States of America",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Business-Systems-Analyst/306508",
+      "posted_at": "30-Nov-2026",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "systems_analysis",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
     }
   },
   "source_updated_at_by_id": {}

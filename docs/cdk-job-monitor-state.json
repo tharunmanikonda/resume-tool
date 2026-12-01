@@ -79,11 +79,14 @@
     "JR9418",
     "JR9422",
     "JR9431",
+    "JR9432",
     "JR9433",
     "JR9434",
     "JR9439",
     "JR9441",
     "JR9446",
+    "JR9448",
+    "JR9449",
     "JR9457",
     "JR9459",
     "JR9460",
@@ -146,7 +149,7 @@
       "category": "software"
     }
   },
-  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
+  "last_successful_scan_at": "2026-12-01T03:36:49+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "JR9003": {
@@ -1220,6 +1223,49 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-20T20:57:11+00:00",
       "last_seen_at": "2026-11-20T20:57:11+00:00"
+    },
+    "JR9432": {
+      "title": "Customer Success Manager - Bilingual",
+      "location": "2 Locations",
+      "url": "https://cdk.wd1.myworkdayjobs.com/job/US---Georgia---Home-Office/Customer-Success-Manager---Bilingual_JR9432",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR9449": {
+      "title": "Assoc Customer Success Advocate",
+      "location": "Hyderabad, TG, IND",
+      "url": "https://cdk.wd1.myworkdayjobs.com/job/Hyderabad-TG-IND/Assoc-Customer-Success-Advocate_JR9449",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR9448": {
+      "title": "Assoc Customer Success Advocate",
+      "location": "Hyderabad, TG, IND",
+      "url": "https://cdk.wd1.myworkdayjobs.com/job/Hyderabad-TG-IND/Assoc-Customer-Success-Advocate_JR9448",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
     }
   },
   "source_updated_at_by_id": {}

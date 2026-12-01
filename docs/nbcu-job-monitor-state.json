@@ -949,7 +949,19 @@
     "744000163769039",
     "744000163801169",
     "744000164187249",
-    "744000164187289"
+    "744000164187289",
+    "744000164324914",
+    "744000164327089",
+    "744000164353739",
+    "744000164358399",
+    "744000164358639",
+    "744000164366455",
+    "744000164384410",
+    "744000164387539",
+    "744000164401778",
+    "744000164402369",
+    "744000164409029",
+    "744000164409529"
   ],
   "candidate_catalog": {
     "744000151898289": {
@@ -1133,7 +1145,7 @@
       "category": "technical_review"
     }
   },
-  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
+  "last_successful_scan_at": "2026-12-01T03:36:49+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "744000156079569": {
@@ -13189,6 +13201,177 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-29T21:11:01+00:00",
       "last_seen_at": "2026-11-29T21:11:01+00:00"
+    },
+    "744000164409529": {
+      "title": "Counsel, Employment Law",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164409529-counsel-employment-law",
+      "posted_at": "2026-11-30T22:30:14.429Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164409029": {
+      "title": "Executive Assistant",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164409029-executive-assistant",
+      "posted_at": "2026-11-30T22:22:48.970Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164402369": {
+      "title": "Social Media Video Producer, TODAY Digital",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164402369-social-media-video-producer-today-digital",
+      "posted_at": "2026-11-30T21:27:43.366Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164401778": {
+      "title": "Associate Producer, Licensing and Syndication (contract)",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164401778-associate-producer-licensing-and-syndication-contract",
+      "posted_at": "2026-11-30T21:21:32.313Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164387539": {
+      "title": "Executive Assistant, NBC Nightly News & News NOW",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164387539-executive-assistant-nbc-nightly-news-news-now",
+      "posted_at": "2026-11-30T19:47:20.176Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164384410": {
+      "title": "Manager Entertainment Production",
+      "location": "Universal City, CALIFORNIA, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164384410-manager-entertainment-production",
+      "posted_at": "2026-11-30T19:26:23.152Z",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164366455": {
+      "title": "Social Media Producer, NBC Nightly News (contract)",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164366455-social-media-producer-nbc-nightly-news-contract",
+      "posted_at": "2026-11-30T17:36:31.050Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164358639": {
+      "title": "Analyst, Data Operations",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164358639-analyst-data-operations",
+      "posted_at": "2026-11-30T16:54:29.615Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164358399": {
+      "title": "Lead Data Scientist",
+      "location": "New York, NEW YORK, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164358399-lead-data-scientist",
+      "posted_at": "2026-11-30T16:53:39.200Z",
+      "stage": "prefilter",
+      "blockers": [
+        "level_too_senior",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164353739": {
+      "title": "Product Specialist",
+      "location": "North Hollywood, CA, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164353739-product-specialist",
+      "posted_at": "2026-11-30T16:33:46.421Z",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164327089": {
+      "title": "Senior Manager, Philanthropy Operations & Grants Administration",
+      "location": "Philadelphia, PENNSYLVANIA, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164327089-senior-manager-philanthropy-operations-grants-administration",
+      "posted_at": "2026-11-30T15:03:41.336Z",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "744000164324914": {
+      "title": "Cyber Incident Response Engineer",
+      "location": "Orlando, Florida, United States",
+      "url": "https://jobs.smartrecruiters.com/NBCUniversal3/744000164324914-cyber-incident-response-engineer",
+      "posted_at": "2026-11-30T14:57:49.832Z",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
     }
   },
   "source_updated_at_by_id": {}

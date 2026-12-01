@@ -204,9 +204,14 @@
     "37122",
     "37125",
     "37179",
+    "37207",
     "37516",
+    "37522",
     "37542",
-    "38305"
+    "38164",
+    "38305",
+    "38396",
+    "38494"
   ],
   "candidate_catalog": {
     "30795": {
@@ -300,7 +305,7 @@
       "category": "software"
     }
   },
-  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
+  "last_successful_scan_at": "2026-12-01T03:36:49+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "34699": {
@@ -1340,6 +1345,79 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-25T22:10:55+00:00",
       "last_seen_at": "2026-11-25T22:10:55+00:00"
+    },
+    "38494": {
+      "title": "Sr. Manager, Autonomy Systems Validation",
+      "location": "Palo Alto, California",
+      "url": "https://careers.rivian.com/careers-home/jobs/38494",
+      "posted_at": "2026-11-30T19:48:00+0000",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "37522": {
+      "title": "Staff DevSecOps Engineer",
+      "location": "Palo Alto, California",
+      "url": "https://careers.rivian.com/careers-home/jobs/37522",
+      "posted_at": "2026-11-30T17:21:00+0000",
+      "stage": "prefilter",
+      "blockers": [
+        "level_too_senior"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "38396": {
+      "title": "Staff Technical Program Manager, Vehicle Validation",
+      "location": "Irvine, California; Plymouth, Michigan",
+      "url": "https://careers.rivian.com/careers-home/jobs/38396",
+      "posted_at": "2026-11-30T16:28:00+0000",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "level_too_senior",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "38164": {
+      "title": "Sr. Staff Cyber Security Engineer",
+      "location": "Palo Alto, California; Irvine, California; Atlanta, Georgia",
+      "url": "https://careers.rivian.com/careers-home/jobs/38164",
+      "posted_at": "2026-11-30T14:40:00+0000",
+      "stage": "prefilter",
+      "blockers": [
+        "level_too_senior"
+      ],
+      "category": "security",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "37207": {
+      "title": "Senior Platform Engineer",
+      "location": "Palo Alto, California",
+      "url": "https://careers.rivian.com/careers-home/jobs/37207",
+      "posted_at": "2026-11-30T19:12:00+0000",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "platform",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
     }
   },
   "source_updated_at_by_id": {}

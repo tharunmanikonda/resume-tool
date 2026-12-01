@@ -1,6 +1,6 @@
 {
   "success": true,
-  "scanned_at": "2026-11-30T03:10:57+00:00",
+  "scanned_at": "2026-12-01T03:36:49+00:00",
   "monitor_count": 14,
   "successful_monitors": [
     "cbre",
@@ -19,17 +19,34 @@
     "waymo"
   ],
   "failed_monitors": [],
-  "candidate_count": 0,
+  "candidate_count": 1,
   "needs_ai_review_count": 0,
-  "candidates": [],
+  "candidates": [
+    {
+      "monitor": "nvidia",
+      "job_id": "JR2020906",
+      "title": "Software Linux Engineer - Installation and Packaging",
+      "location": "US, CA, Santa Clara; US, MA, Westford; US, MO, St. Louis; US, CO, Boulder; US, NY, New York",
+      "posted_at": "2026-11-30",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Software-Linux-Engineer---Installation-and-Packaging_JR2020906",
+      "priority": "medium",
+      "matching_requirements": [
+        "target_title:technical_review",
+        "profile_signal:python:+2",
+        "profile_signal:cloud_containers:+2",
+        "profile_signal:qa_automation:+2"
+      ],
+      "material_gaps": []
+    }
+  ],
   "needs_ai_review": [],
   "results": [
     {
       "monitor": "cbre",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 716,
-      "unseen": 1,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 1097,
+      "unseen": 65,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -38,9 +55,9 @@
     {
       "monitor": "cdk",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 44,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 46,
+      "unseen": 3,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -49,9 +66,9 @@
     {
       "monitor": "cisco",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 60,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 80,
+      "unseen": 3,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -60,8 +77,8 @@
     {
       "monitor": "crunchyroll",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 95,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 92,
       "unseen": 0,
       "state_updated": true,
       "candidates": [],
@@ -71,9 +88,9 @@
     {
       "monitor": "ebay",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 147,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 175,
+      "unseen": 3,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -82,9 +99,9 @@
     {
       "monitor": "intepros",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 20,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 30,
+      "unseen": 2,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -93,9 +110,9 @@
     {
       "monitor": "iqvia",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 352,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 815,
+      "unseen": 33,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -104,9 +121,9 @@
     {
       "monitor": "nbcu",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 270,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 349,
+      "unseen": 12,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -115,20 +132,36 @@
     {
       "monitor": "nvidia",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 120,
-      "unseen": 5,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 140,
+      "unseen": 9,
       "state_updated": true,
-      "candidates": [],
+      "candidates": [
+        {
+          "job_id": "JR2020906",
+          "title": "Software Linux Engineer - Installation and Packaging",
+          "location": "US, CA, Santa Clara; US, MA, Westford; US, MO, St. Louis; US, CO, Boulder; US, NY, New York",
+          "posted_at": "2026-11-30",
+          "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Software-Linux-Engineer---Installation-and-Packaging_JR2020906",
+          "priority": "medium",
+          "matching_requirements": [
+            "target_title:technical_review",
+            "profile_signal:python:+2",
+            "profile_signal:cloud_containers:+2",
+            "profile_signal:qa_automation:+2"
+          ],
+          "material_gaps": []
+        }
+      ],
       "needs_ai_review": [],
       "errors": []
     },
     {
       "monitor": "occ",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 60,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 62,
+      "unseen": 1,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -137,7 +170,7 @@
     {
       "monitor": "ocient",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
+      "scanned_at": "2026-12-01T03:36:49+00:00",
       "fetched": 20,
       "unseen": 0,
       "state_updated": true,
@@ -148,9 +181,9 @@
     {
       "monitor": "rivian",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 30,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 40,
+      "unseen": 5,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -159,9 +192,9 @@
     {
       "monitor": "tiktok",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 1772,
-      "unseen": 1,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 1762,
+      "unseen": 4,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],
@@ -170,9 +203,9 @@
     {
       "monitor": "waymo",
       "success": true,
-      "scanned_at": "2026-11-30T03:10:57+00:00",
-      "fetched": 142,
-      "unseen": 0,
+      "scanned_at": "2026-12-01T03:36:49+00:00",
+      "fetched": 140,
+      "unseen": 3,
       "state_updated": true,
       "candidates": [],
       "needs_ai_review": [],

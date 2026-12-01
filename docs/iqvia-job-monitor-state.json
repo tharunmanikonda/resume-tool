@@ -440,6 +440,7 @@
     "R1541483",
     "R1541497",
     "R1541627",
+    "R1541656",
     "R1541744",
     "R1541783",
     "R1541814",
@@ -477,6 +478,7 @@
     "R1543779",
     "R1543943",
     "R1543982",
+    "R1544062",
     "R1544100",
     "R1544109",
     "R1544113",
@@ -695,6 +697,7 @@
     "R1554039",
     "R1554042",
     "R1554045",
+    "R1554052",
     "R1554057",
     "R1554072",
     "R1554088",
@@ -1267,6 +1270,7 @@
     "R1565336",
     "R1565339",
     "R1565353",
+    "R1565365",
     "R1565371",
     "R1565378",
     "R1565391",
@@ -1497,6 +1501,7 @@
     "R1567717",
     "R1567727",
     "R1567751",
+    "R1567754",
     "R1567765",
     "R1567784",
     "R1567790",
@@ -1968,6 +1973,7 @@
     "R1571842",
     "R1571844",
     "R1571848",
+    "R1571851",
     "R1571857",
     "R1571858",
     "R1571863",
@@ -2057,6 +2063,7 @@
     "R1572580",
     "R1572581",
     "R1572615",
+    "R1572620",
     "R1572642",
     "R1572645",
     "R1572647",
@@ -2303,6 +2310,7 @@
     "R1574476",
     "R1574477",
     "R1574478",
+    "R1574479",
     "R1574480",
     "R1574498",
     "R1574504",
@@ -2375,6 +2383,7 @@
     "R1574829",
     "R1574834",
     "R1574853",
+    "R1574894",
     "R1574896",
     "R1574900",
     "R1574902",
@@ -2450,6 +2459,7 @@
     "R1575371",
     "R1575373",
     "R1575374",
+    "R1575376",
     "R1575384",
     "R1575387",
     "R1575389",
@@ -2597,6 +2607,7 @@
     "R1576553",
     "R1576557",
     "R1576564",
+    "R1576571",
     "R1576604",
     "R1576605",
     "R1576615",
@@ -2632,6 +2643,7 @@
     "R1576821",
     "R1576826",
     "R1576828",
+    "R1576839",
     "R1576853",
     "R1576862",
     "R1576863",
@@ -2803,6 +2815,7 @@
     "R1578196",
     "R1578202",
     "R1578209",
+    "R1578240",
     "R1578241",
     "R1578252",
     "R1578260",
@@ -2881,6 +2894,7 @@
     "R1578773",
     "R1578777",
     "R1578778",
+    "R1578784",
     "R1578794",
     "R1578797",
     "R1578801",
@@ -2966,6 +2980,7 @@
     "R1579180",
     "R1579183",
     "R1579184",
+    "R1579187",
     "R1579192",
     "R1579197",
     "R1579202",
@@ -2979,6 +2994,7 @@
     "R1579246",
     "R1579252",
     "R1579253",
+    "R1579254",
     "R1579255",
     "R1579257",
     "R1579260",
@@ -3078,6 +3094,7 @@
     "R1579908",
     "R1579921",
     "R1579928",
+    "R1579930",
     "R1579938",
     "R1580002",
     "R1580003",
@@ -3098,6 +3115,7 @@
     "R1580107",
     "R1580108",
     "R1580109",
+    "R1580113",
     "R1580148",
     "R1580181",
     "R1580182",
@@ -3158,6 +3176,7 @@
     "R1580704",
     "R1580766",
     "R1580767",
+    "R1580771",
     "R1580778",
     "R1580804",
     "R1580828",
@@ -3174,10 +3193,12 @@
     "R1580897",
     "R1580901",
     "R1580920",
+    "R1580924",
     "R1580928",
     "R1580946",
     "R1580968",
     "R1580992",
+    "R1581012",
     "R1581030",
     "R1581031",
     "R1581104",
@@ -3213,6 +3234,7 @@
     "R1581934",
     "R1581937",
     "R1581953",
+    "R1581985",
     "R1582001",
     "R1582064",
     "R1582079",
@@ -3265,6 +3287,7 @@
     "R1582585",
     "R1582593",
     "R1582597",
+    "R1582599",
     "R1582603",
     "R1582605",
     "R1582607",
@@ -3277,7 +3300,17 @@
     "R1582640",
     "R1582644",
     "R1582645",
-    "R1582648"
+    "R1582648",
+    "R1582705",
+    "R1582724",
+    "R1582746",
+    "R1582753",
+    "R1582768",
+    "R1582875",
+    "R1582882",
+    "R1582889",
+    "R1582895",
+    "R1582906"
   ],
   "candidate_catalog": {
     "R1570411": {
@@ -3506,7 +3539,7 @@
       "category": "software"
     }
   },
-  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
+  "last_successful_scan_at": "2026-12-01T03:36:49+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "R1545472": {
@@ -48562,6 +48595,490 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-27T21:50:28+00:00",
       "last_seen_at": "2026-11-27T21:50:28+00:00"
+    },
+    "R1565365": {
+      "title": "Technical Business Operations Consultant",
+      "location": "Riyadh, Saudi Arabia",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Riyadh-Saudi-Arabia/Technical-Business-Operations-Consultant_R1565365",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1576571": {
+      "title": "Intelligent Automation and Operational Effectiveness Manager",
+      "location": "9 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/So-Paulo-Brazil/Intelligent-Automation-and-Operational-Effectiveness-Manager_R1576571",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1579187": {
+      "title": "Health Information Systems Support",
+      "location": "Chennai, India",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Chennai-India/Health-Information-Systems-Support_R1579187",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1572620": {
+      "title": "Sr. Software Developer",
+      "location": "Bangalore, India",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Bangalore-India/Sr-Software-Developer_R1572620",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location"
+      ],
+      "category": "software",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582889": {
+      "title": "Sr. Business Development Director",
+      "location": "3 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Durham-North-Carolina-United-States-of-America/Sr-Business-Development-Director_R1582889",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1567754": {
+      "title": "Salesforce Effectiveness Assoc Consultant",
+      "location": "2 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Bangalore-India/Salesforce-Effectiveness-Assoc-Consultant_R1567754",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1581012": {
+      "title": "Clinical Trial Coordinator",
+      "location": "Mississauga, Ontario, Canada",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Mississauga-Ontario-Canada/Clinical-Trial-Coordinator_R1581012",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1579254": {
+      "title": "Business Analyst Customer Service",
+      "location": "2 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Montreal-Quebec-Canada/Business-Analyst-Customer-Service_R1579254-2",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1580924": {
+      "title": "Clinical Trials Assistant 2",
+      "location": "Shanghai, China",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Shanghai-China/Clinical-Trials-Assistant-2_R1580924",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1580771": {
+      "title": "CTA2",
+      "location": "Chengdu, Sichuan, China",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Chengdu-Sichuan-China/CTA2_R1580771",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1544062": {
+      "title": "Project Management Analyst",
+      "location": "2 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Sofia-Bulgaria/Project-Management-Analyst_R1544062",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1581985": {
+      "title": "Senior / Clinical Trials Assistant",
+      "location": "Singapore",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Singapore/Senior-Clinical-Trials-Assistant_R1581985",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1580113": {
+      "title": "Principal, Quality Consulting Services",
+      "location": "Coral Gables, Florida, United States of America",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Coral-Gables-Florida-United-States-of-America/Principal--Quality-Consulting-Services_R1580113",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "level_too_senior",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582705": {
+      "title": "Nursing Educator, Patient Support Programs (Team Lead)",
+      "location": "Seoul, Republic of Korea",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Seoul-Republic-of-Korea/Nursing-Educator--Patient-Support-Programs--Team-Lead-_R1582705",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582746": {
+      "title": "Junior CRA",
+      "location": "2 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Beijing-China/Junior-CRA_R1582746",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582599": {
+      "title": "Clinical Trials Assistant, Sponsor Dedicated - Belgium",
+      "location": "Brussels, Brussels-Capital Region, Belgium",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Brussels-Brussels-Capital-Region-Belgium/Clinical-Trials-Assistant--Sponsor-Dedicated---Belgium_R1582599-1",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1575376": {
+      "title": "Sr Project Spprt Team Coord",
+      "location": "Kochi, India",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Kochi-India/Sr-Project-Spprt-Team-Coord_R1575376",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582768": {
+      "title": "Senior Recruiter",
+      "location": "2 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Shanghai-China/Senior-Recruiter_R1582768",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1578240": {
+      "title": "Lab Project Delivery Coord",
+      "location": "Koto-ku, Tokyo, Japan",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Koto-ku-Tokyo-Japan/Lab-Project-Delivery-Coord_R1578240-6",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1576839": {
+      "title": "Senior Statistical Programmer",
+      "location": "Hyderabad, Telangana, India",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Hyderabad-Telangana-India/Senior-Statistical-Programmer_R1576839-1",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1578784": {
+      "title": "FSP Assoc Director, Quality Management  (m/w/d))",
+      "location": "3 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Frankfurt-Hesse-Germany/FSP-Assoc-Director--Quality-Management---m-w-d--_R1578784-1",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1579930": {
+      "title": "CRC I",
+      "location": "South Ogden, UT, United States of America",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/South-Ogden-UT-United-States-of-America/CRC-I_R1579930",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1574894": {
+      "title": "Epidemiologist",
+      "location": "4 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Espoo-Finland/Epidemiologist_R1574894-1",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1571851": {
+      "title": "MI Operations Specialist",
+      "location": "Mexico City, Mexico",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Mexico-City-Mexico/MI-Operations-Specialist_R1571851",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582895": {
+      "title": "Virtual Sales Specialist",
+      "location": "12 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Parsippany-New-Jersey-United-States-of-America/Virtual-Sales-Specialist_R1582895",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582906": {
+      "title": "Virtual Sales Specialist",
+      "location": "4 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Raleigh-NC/Virtual-Sales-Specialist_R1582906",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582724": {
+      "title": "Account Manager, Global Market Insights",
+      "location": "Seoul, Republic of Korea",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Seoul-Republic-of-Korea/Account-Manager--Global-Market-Insights_R1582724",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582753": {
+      "title": "Senior Clinical Project Manager (Oncology) - Global Study Leadership",
+      "location": "7 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Milan-Italy/Senior-Clinical-Project-Manager--Oncology----Global-Study-Leadership_R1582753",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582875": {
+      "title": "Sr. Clinical Project Manager, IQVIA Biotech",
+      "location": "3 Locations",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Durham-North-Carolina-United-States-of-America/Sr-Clinical-Project-Manager--IQVIA-Biotech_R1582875",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1582882": {
+      "title": "Sr. Clinical Project Manager, IQVIA Biotech",
+      "location": "Kirkland, Quebec, Canada",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Kirkland-Quebec-Canada/Sr-Clinical-Project-Manager--IQVIA-Biotech_R1582882",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1541656": {
+      "title": "Commercial Finance Business Analyst (Fixed-Term Contract)",
+      "location": "Madrid, Spain",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Madrid-Spain/Commercial-Finance-Business-Analyst--Fixed-Term-Contract-_R1541656",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1554052": {
+      "title": "Salesforce Effectiveness Consultant",
+      "location": "Bangalore, India",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Bangalore-India/Consumer-Health-Data---Analytics-Consultant_R1554052",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R1574479": {
+      "title": "Consultant - Pharma Consulting",
+      "location": "Porto Salvo, Portugal",
+      "url": "https://iqvia.wd1.myworkdayjobs.com/job/Porto-Salvo-Portugal/Consultant---Pharma-Consulting_R1574479",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
     }
   },
   "source_updated_at_by_id": {}

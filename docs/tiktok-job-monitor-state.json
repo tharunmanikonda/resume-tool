@@ -224,6 +224,7 @@
     "7424419013541890330",
     "7429380056214079781",
     "7430868150873491763",
+    "7432177526686714123",
     "7444386120755988744",
     "7446227449312577810",
     "7449362058997319954",
@@ -615,6 +616,7 @@
     "7624284785283746053",
     "7624404316904098101",
     "7624405121686686005",
+    "7624714462831855877",
     "7625991420379760901",
     "7626137712793569589",
     "7626192517295556869",
@@ -2102,7 +2104,9 @@
     "7712360286937843973",
     "7712456696455629109",
     "7712473350987090229",
-    "7712514989730384181"
+    "7712514989730384181",
+    "7712754432133253429",
+    "7712789555220760885"
   ],
   "candidate_catalog": {
     "7680987768009754885": {
@@ -30631,8 +30635,66 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-30T03:10:57+00:00",
       "last_seen_at": "2026-11-30T03:10:57+00:00"
+    },
+    "7624714462831855877": {
+      "title": "Tech Lead - TikTok Shop (Supply Chain and Logistics)",
+      "location": "Seattle, Washington, United States of America",
+      "url": "https://lifeattiktok.com/search/7624714462831855877",
+      "posted_at": "",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "7432177526686714123": {
+      "title": "TikTok Shop - Data Scientist - Governance and Experience Data Science",
+      "location": "London, England, United Kingdom",
+      "url": "https://lifeattiktok.com/search/7432177526686714123",
+      "posted_at": "",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "7712754432133253429": {
+      "title": "AI Data Quality Enforcement Expert (Spanish Speaking) - Graduate (TikTok AI Data Service and Operations) - 2027 Start",
+      "location": "Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia",
+      "url": "https://lifeattiktok.com/search/7712754432133253429",
+      "posted_at": "",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "7712789555220760885": {
+      "title": "Live Streaming Safety Operations Project Intern (TikTok - Platform Responsibility - LIVE) - 2027 Start",
+      "location": "Singapore",
+      "url": "https://lifeattiktok.com/search/7712789555220760885",
+      "posted_at": "",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
     }
   },
-  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
+  "last_successful_scan_at": "2026-12-01T03:36:49+00:00",
   "source_updated_at_by_id": {}
 }

@@ -34,6 +34,7 @@
     "JR1997977",
     "JR1998042",
     "JR1998405",
+    "JR1998419",
     "JR1998721",
     "JR1998985",
     "JR1999298",
@@ -526,6 +527,7 @@
     "JR2020850",
     "JR2020883",
     "JR2020884",
+    "JR2020906",
     "JR2020918",
     "JR2020941",
     "JR2020949",
@@ -563,6 +565,7 @@
     "JR2021350",
     "JR2021367",
     "JR2021408",
+    "JR2021436",
     "JR2021443",
     "JR2021453",
     "JR2021465",
@@ -1070,6 +1073,7 @@
     "JR2027748",
     "JR2027751",
     "JR2027766",
+    "JR2027767",
     "JR2027771",
     "JR2027772",
     "JR2027778",
@@ -1293,6 +1297,7 @@
     "JR2029924",
     "JR2029932",
     "JR2029988",
+    "JR2030007",
     "JR2030014",
     "JR2030024",
     "JR2030034",
@@ -1319,6 +1324,7 @@
     "JR2030324",
     "JR2030350",
     "JR2030353",
+    "JR2030416",
     "JR2030429",
     "JR2030444",
     "JR2030452",
@@ -1339,7 +1345,10 @@
     "JR2030644",
     "JR2030675",
     "JR2030679",
-    "JR2030685"
+    "JR2030685",
+    "JR2030686",
+    "JR2030762",
+    "JR2030928"
   ],
   "candidate_catalog": {
     "JR2018245": {
@@ -1719,9 +1728,18 @@
       "first_seen_at": "2026-11-24T22:56:17+00:00",
       "priority": "low",
       "category": "technical_review"
+    },
+    "JR2020906": {
+      "title": "Software Linux Engineer - Installation and Packaging",
+      "location": "US, CA, Santa Clara; US, MA, Westford; US, MO, St. Louis; US, CO, Boulder; US, NY, New York",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Software-Linux-Engineer---Installation-and-Packaging_JR2020906",
+      "posted_at": "2026-11-30",
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "priority": "medium",
+      "category": "technical_review"
     }
   },
-  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
+  "last_successful_scan_at": "2026-12-01T03:36:49+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "JR2014880": {
@@ -18570,6 +18588,119 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-30T03:10:57+00:00",
       "last_seen_at": "2026-11-30T03:10:57+00:00"
+    },
+    "JR1998419": {
+      "title": "Senior Systems Engineer, L4 Behavior Planning - Autonomous Vehicles",
+      "location": "US, CA, Remote",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Remote/Senior-Systems-Engineer--L4-Behavior-Planning---Autonomous-Vehicles_JR1998419",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "specialized_low_level"
+      ],
+      "category": "systems_engineering",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR2030416": {
+      "title": "Senior Manager, Cloud Services Platform",
+      "location": "2 Locations",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Senior-Manager--Cloud-Services-Platform_JR2030416",
+      "posted_at": "Posted Today",
+      "stage": "prefilter",
+      "blockers": [
+        "management",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR2030928": {
+      "title": "Deep Learning Software Engineer, Inference and Model Optimization - New College Grad 2027",
+      "location": "US, CA, Santa Clara; US, Remote",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Deep-Learning-Software-Engineer--Inference-and-Model-Optimization---New-College-Grad-2027_JR2030928",
+      "posted_at": "2026-11-30",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "software",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR2021436": {
+      "title": "Senior Platform Engineer, Network Infrastructure - DGX Cloud",
+      "location": "US, CA, Santa Clara; US, IL, Remote; US, WA, Remote; US, Remote; US, CA, Remote; US, MA, Remote",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Senior-Platform-Engineer--Network-Infrastructure---DGX-Cloud_JR2021436",
+      "posted_at": "2026-11-30",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "platform",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR2030007": {
+      "title": "IT Advisory Engineer",
+      "location": "US, CA, Santa Clara",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/IT-Advisory-Engineer_JR2030007",
+      "posted_at": "2026-11-30",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR2030762": {
+      "title": "Senior Platform Engineer, AI Platform Security",
+      "location": "US, CA, Santa Clara; US, MA, Westford; US, TX, Austin; US, OR, Hillsboro; US, NC, Durham; US, CA, Remote",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Senior-Platform-Engineer--AI-Platform-Security_JR2030762",
+      "posted_at": "2026-11-30",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "platform",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR2030686": {
+      "title": "Senior ASIC Floorplan Design Engineer",
+      "location": "US, CA, Santa Clara",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Senior-ASIC-Floorplan-Design-Engineer_JR2030686",
+      "posted_at": "2026-11-30",
+      "stage": "detail",
+      "blockers": [
+        "minimum_experience_at_least_5_years"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "JR2027767": {
+      "title": "Senior Interconnect Product Engineer - Manufacturing",
+      "location": "US, CA, Santa Clara",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/job/US-CA-Santa-Clara/Senior-Interconnect-Product-Engineer---Manufacturing_JR2027767",
+      "posted_at": "2026-11-30",
+      "stage": "detail",
+      "blockers": [
+        "insufficient_profile_overlap"
+      ],
+      "category": "technical_review",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
     }
   },
   "source_updated_at_by_id": {}

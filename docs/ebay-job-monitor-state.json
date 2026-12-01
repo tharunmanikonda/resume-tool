@@ -433,6 +433,7 @@
     "R0077306",
     "R0077317",
     "R0077321",
+    "R0077323",
     "R0077324",
     "R0077328",
     "R0077329",
@@ -510,6 +511,7 @@
     "R0077566",
     "R0077577",
     "R0077580",
+    "R0077585",
     "R0077590",
     "R0077604",
     "R0077610",
@@ -518,7 +520,8 @@
     "R0077630",
     "R0077632",
     "R0077651",
-    "R0077679"
+    "R0077679",
+    "R0077739"
   ],
   "candidate_catalog": {
     "R0076812": {
@@ -612,7 +615,7 @@
       "category": "platform"
     }
   },
-  "last_successful_scan_at": "2026-11-30T03:10:57+00:00",
+  "last_successful_scan_at": "2026-12-01T03:36:49+00:00",
   "filter_version": 3,
   "rejected_catalog": {
     "R0077145": {
@@ -7481,6 +7484,51 @@
       "filter_version": 3,
       "first_seen_at": "2026-11-27T21:50:28+00:00",
       "last_seen_at": "2026-11-27T21:50:28+00:00"
+    },
+    "R0077739": {
+      "title": "Physical Security Technology Architect",
+      "location": "Toronto, Ontario, Canada",
+      "url": "https://jobs.ebayinc.com/us/en/job/R0077739/Physical-Security-Technology-Architect",
+      "posted_at": "2026-11-30T00:00:00.000+0000",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "level_too_senior",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R0077585": {
+      "title": "Senior Intelligence Analyst",
+      "location": "Austin, Texas, United States of America",
+      "url": "https://jobs.ebayinc.com/us/en/job/R0077585/Senior-Intelligence-Analyst",
+      "posted_at": "2026-11-30T00:00:00.000+0000",
+      "stage": "prefilter",
+      "blockers": [
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
+    },
+    "R0077323": {
+      "title": "Reconciliation Operations Analyst",
+      "location": "Bengaluru, Karn\u0101taka, India",
+      "url": "https://jobs.ebayinc.com/us/en/job/R0077323/Reconciliation-Operations-Analyst",
+      "posted_at": "2026-12-01T00:00:00.000+0000",
+      "stage": "prefilter",
+      "blockers": [
+        "non_us_location",
+        "title_not_targeted"
+      ],
+      "category": "other",
+      "filter_version": 3,
+      "first_seen_at": "2026-12-01T03:36:49+00:00",
+      "last_seen_at": "2026-12-01T03:36:49+00:00"
     }
   },
   "source_updated_at_by_id": {}
