@@ -64,7 +64,7 @@ def fetch_details(company: str, jobs: list[dict]) -> list[dict]:
 def _write_json_atomic(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(value, indent=2, ensure_ascii=True) + "\n")
+    temporary.write_text(json.dumps(value, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
@@ -94,7 +94,7 @@ def run_company_scan(
     if company not in COMPANIES:
         raise ValueError(f"Unsupported company: {company}")
     state_path = state_path or default_state_path(company)
-    state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     known_ids = {str(value) for value in state.get("known_job_ids", [])}
     rules_changed = int(state.get("filter_version") or 0) != FILTER_VERSION
     # Keep each source's normal newest-first stopping boundary during a rules

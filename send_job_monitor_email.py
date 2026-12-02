@@ -30,7 +30,7 @@ def main() -> None:
     recipient = _required("JOB_MONITOR_EMAIL_TO")
     sender = os.environ.get("JOB_MONITOR_EMAIL_FROM", username).strip()
 
-    report = args.report.read_text()
+    report = args.report.read_text(encoding="utf-8")
     message = EmailMessage()
     message["Subject"] = args.subject
     message["From"] = sender

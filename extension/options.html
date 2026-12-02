@@ -12,6 +12,13 @@
       <form id="server-form">
         <label for="server-url">Local server URL</label>
         <input id="server-url" type="url" required />
+        <label for="panel-side">Side drawer position</label>
+        <select id="panel-side">
+          <option value="right">Right (default)</option>
+          <option value="left">Left</option>
+        </select>
+        <label for="workday-password">Workday account password (stored locally in browser only)</label>
+        <input id="workday-password" type="password" autocomplete="off" placeholder="Optional common Workday password" />
         <button type="submit">Save</button>
         <span id="status" role="status"></span>
       </form>

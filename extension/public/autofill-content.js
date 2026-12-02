@@ -24,6 +24,15 @@
   let scanTimer = null;
   let lastAutoFillSignature = "";
   let lastStatusSignature = "";
+  const userEditedElements = new WeakSet();
+  const autoFilledElements = new WeakSet();
+
+  function markUserEdited(event) {
+    if (!event?.isTrusted || !event.target) return;
+    userEditedElements.add(event.target);
+    const parentWidget = event.target.closest?.("[role='combobox'], [data-automation-id]");
+    if (parentWidget) userEditedElements.add(parentWidget);
+  }
 
   function runtimeAvailable() {
     try {
@@ -154,13 +163,109 @@
   }
 
   function setNativeValue(element, value) {
-    const previous = element.value;
-    const prototype = element instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-    const descriptor = Object.getOwnPropertyDescriptor(prototype, "value");
-    element.focus();
-    if (descriptor?.set) descriptor.set.call(element, value);
-    else element.value = value;
-    dispatchEvents(element, previous);
+    const target = element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement
+      ? element
+      : element?.querySelector?.("input, textarea, select") || element;
+    if (!target) return;
+    const previous = target.value;
+    const prototype = target instanceof HTMLTextAreaElement
+      ? HTMLTextAreaElement.prototype
+      : target instanceof HTMLSelectElement
+        ? HTMLSelectElement.prototype
+        : target instanceof HTMLInputElement
+          ? HTMLInputElement.prototype
+          : null;
+    const descriptor = prototype ? Object.getOwnPropertyDescriptor(prototype, "value") : null;
+    target.focus?.();
+    if (descriptor?.set) descriptor.set.call(target, value);
+    else if ("value" in target) target.value = value;
+    else target.textContent = value;
+    dispatchEvents(target, previous);
+  }
+
+  async function clickPromptOption(option) {
+    if (!option) return false;
+    const clickable = option.querySelector?.("[data-automation-id='promptLeafNode'], [role='radio'], input, label, span") || option;
+    for (const target of new Set([clickable, option])) {
+      for (const evtName of ["pointerdown", "mousedown", "mouseup", "click"]) {
+        target.dispatchEvent(new MouseEvent(evtName, { bubbles: true, cancelable: true, view: window }));
+      }
+    }
+    return true;
+  }
+
+  async function waitForPromptOptions(target, timeoutMs = 2600) {
+    const started = Date.now();
+    while (Date.now() - started < timeoutMs) {
+      const options = matcher.queryDeep("[data-automation-id='promptOption'], [data-automation-id='menuItem'], [role='option'], [role='listbox'] li")
+        .filter((opt) => opt.getAttribute("aria-disabled") !== "true");
+      if (options.length) {
+        const match = options.find((option) => {
+          const optionText = normalized(option.textContent || "");
+          return optionText && (optionText === target || optionText.includes(target) || target.includes(optionText));
+        });
+        if (match) return match;
+      }
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    return null;
+  }
+
+  async function fillWorkdayPrompt(element, value, { fallbackOther = false, block = null } = {}) {
+    const input = element instanceof HTMLInputElement ? element : element?.querySelector?.("input");
+    if (!input || !value) return false;
+    setNativeValue(input, value);
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+    const match = await waitForPromptOptions(normalized(value), fallbackOther ? 2800 : 1800);
+    if (match) {
+      await clickPromptOption(match);
+      dispatchEvents(input);
+      return true;
+    }
+    if (fallbackOther) {
+      setNativeValue(input, "Other");
+      input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+      input.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+      const otherMatch = await waitForPromptOptions("other", 1000);
+      if (otherMatch) {
+        await clickPromptOption(otherMatch);
+        dispatchEvents(input);
+        await new Promise((r) => setTimeout(r, 350));
+        const scope = block || input.closest("section, fieldset, [role='group']") || document;
+        const otherInput = Array.from(scope.querySelectorAll("input[type='text'], input:not([type])"))
+          .find((el) => el !== input && !el.disabled && !el.readOnly && /other|school\s*name/i.test(matcher.labelFor(el)));
+        if (otherInput) setNativeValue(otherInput, value);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function findAddButtonNearHeading(section, headingRe, preferredPattern) {
+    const heading = Array.from(section.querySelectorAll("h1, h2, h3, h4, div, span"))
+      .find((el) => headingRe.test(String(el.textContent || "").trim()));
+    if (!heading) return null;
+    let scope = heading.parentElement;
+    for (let depth = 0; scope && depth < 4; depth += 1, scope = scope.parentElement) {
+      const btn = Array.from(scope.querySelectorAll("button"))
+        .find((b) => !b.disabled && preferredPattern.test(String(b.textContent || "").trim()));
+      if (btn) return btn;
+    }
+    return null;
+  }
+
+  function findAddButtonNearBlocks(section, blocks, preferredPattern, headingRe = null) {
+    if (!blocks.length && headingRe) return findAddButtonNearHeading(section, headingRe, preferredPattern);
+    const lastBlock = blocks[blocks.length - 1];
+    let scope = lastBlock?.parentElement;
+    for (let depth = 0; scope && depth < 4; depth += 1, scope = scope.parentElement) {
+      const btn = Array.from(scope.querySelectorAll("button"))
+        .find((b) => !b.disabled && preferredPattern.test(String(b.textContent || "").trim()));
+      if (btn) return btn;
+    }
+    return Array.from(section.querySelectorAll("button"))
+      .find((b) => !b.disabled && preferredPattern.test(String(b.textContent || "").trim()));
   }
 
   function normalized(value) {
@@ -189,9 +294,9 @@
     return false;
   }
 
-  async function fillField(field, value) {
+  async function fillField(field, value, overwriteExisting = false) {
     const element = field.element;
-    if (!element || !value || matcher.filled(field)) return false;
+    if (!element || !value || (!overwriteExisting && matcher.filled(field))) return false;
 
     if (field.type === "text") {
       if (element.isContentEditable) {
@@ -240,6 +345,7 @@
     automatic = false,
     approved = false,
     safeOnly = true,
+    overwriteExisting = false,
   } = {}) {
     if (!approved) {
       return {
@@ -255,7 +361,9 @@
     let skippedCount = 0;
     const errors = [];
     for (const field of allFields) {
-      if (field.type === "file" || matcher.filled(field)) continue;
+      if (field.type === "file") continue;
+      if (automatic && (userEditedElements.has(field.element) || autoFilledElements.has(field.element))) continue;
+      if (!overwriteExisting && matcher.filled(field)) continue;
       const match = matcher.matchField(field, userProfile);
       const value = match ? matcher.valueFor(field, userProfile, match.dataField) : "";
       if (!match || match.confidence < 0.6 || !value) {
@@ -267,8 +375,12 @@
         continue;
       }
       try {
-        if (await fillField(field, value)) filledCount += 1;
-        else skippedCount += 1;
+        if (await fillField(field, value, overwriteExisting)) {
+          autoFilledElements.add(field.element);
+          filledCount += 1;
+        } else {
+          skippedCount += 1;
+        }
       } catch (error) {
         errors.push(`${field.label}: ${error.message}`);
       }
@@ -278,6 +390,27 @@
     return { success: filledCount > 0, filledCount, skippedCount, errors, status };
   }
 
+  async function fillSingle({
+    identityId = "",
+    approved = false,
+    fieldName = "",
+    fieldLabel = "",
+    overwriteExisting = true,
+  } = {}) {
+    if (!approved) return { success: false, error: "Confirm this application before filling it." };
+    const { allFields, userProfile } = await scan({ identityId, announce: false });
+    if (!userProfile) return { success: false, error: "The local resume profile is unavailable." };
+    const target = allFields.find((field) => field.type !== "file" && ((fieldName && field.name === fieldName) || (fieldLabel && field.label === fieldLabel)));
+    if (!target) return { success: false, error: "Field not found on this page." };
+    if (!overwriteExisting && matcher.filled(target)) return { success: false, skipped: true };
+    const match = matcher.matchField(target, userProfile);
+    const value = match ? matcher.valueFor(target, userProfile, match.dataField) : "";
+    if (!match || !value) return { success: false, error: `No saved value matched "${target.label}".` };
+    const ok = await fillField(target, value);
+    const { status } = await scan({ identityId, announce: true });
+    return { success: ok, filledCount: ok ? 1 : 0, status };
+  }
+
   function decodeBase64(value) {
     const binary = atob(value);
     const bytes = new Uint8Array(binary.length);
@@ -285,18 +418,280 @@
     return bytes;
   }
 
+  function pickResumeUploadField(fileFields) {
+    const hay = (field) => `${field.label} ${field.fileContext || ""} ${field.name} ${field.accept}`.toLowerCase();
+    const autofillField = fileFields.find((field) => /autofill|parse|import.*resume|upload.*autofill/i.test(hay(field)));
+    if (autofillField) return { field: autofillField, kind: "autofill" };
+    const resumeField = fileFields.find((field) => /resume|cv|curriculum/i.test(hay(field)));
+    if (resumeField) return { field: resumeField, kind: "resume" };
+    const pdfField = fileFields.find((field) => /pdf|doc/i.test(field.accept || ""));
+    return pdfField ? { field: pdfField, kind: "resume" } : { field: fileFields[0] || null, kind: "resume" };
+  }
+
   async function attachResume(message) {
-    const candidates = matcher.fields().filter((field) => field.type === "file" && /resume|cv|curriculum/i.test(`${field.label} ${field.name} ${field.accept}`));
-    const field = candidates[0];
+    const fileFields = matcher.fields().filter((field) => field.type === "file");
+    const { field, kind } = pickResumeUploadField(fileFields);
     if (!field) return { success: false, error: "No resume file field was found in this frame." };
     const file = new File([decodeBase64(message.base64)], message.filename || "resume.pdf", { type: message.mimeType || "application/pdf" });
     const transfer = new DataTransfer();
     transfer.items.add(file);
-    field.element.files = transfer.files;
-    dispatchEvents(field.element);
-    field.element.dataset.resumeAutofill = "resume";
+    if (field.isDropZone || field.element.tagName !== "INPUT") {
+      const nestedInput = field.element.querySelector("input[type='file']") || document.querySelector("input[type='file'][data-automation-id*='file-upload' i], input[type='file']");
+      if (nestedInput) {
+        nestedInput.files = transfer.files;
+        dispatchEvents(nestedInput);
+      } else {
+        for (const eventName of ["dragenter", "dragover", "drop"]) {
+          const evt = new DragEvent(eventName, { bubbles: true, cancelable: true, dataTransfer: transfer });
+          field.element.dispatchEvent(evt);
+        }
+      }
+    } else {
+      field.element.files = transfer.files;
+      dispatchEvents(field.element);
+    }
+    field.element.dataset.resumeAutofill = kind;
     field.element.style.outline = "2px solid #0ca678";
-    return { success: true, filename: file.name };
+    return { success: true, filename: file.name, targetKind: kind };
+  }
+
+  function parseMonthYearRange(datesText) {
+    const months = {
+      jan: "01", january: "01", feb: "02", february: "02", mar: "03", march: "03",
+      apr: "04", april: "04", may: "05", jun: "06", june: "06", jul: "07", july: "07",
+      aug: "08", august: "08", sep: "09", sept: "09", september: "09",
+      oct: "10", october: "10", nov: "11", november: "11", dec: "12", december: "12",
+    };
+    const raw = String(datesText || "").trim();
+    const parts = raw.split(/\s*[–—-]\s*|\s+to\s+/i);
+    const parsePart = (part) => {
+      if (!part) return { month: "", year: "", current: false };
+      if (/present|current|now/i.test(part)) return { month: "", year: "", current: true };
+      const ym = part.match(/\b(20\d{2}|19\d{2})\b/);
+      const mm = part.match(/\b([a-zA-Z]+)\b/);
+      const mKey = mm ? mm[1].toLowerCase() : "";
+      return { month: months[mKey] || "", year: ym ? ym[1] : "", current: false };
+    };
+    const start = parsePart(parts[0] || "");
+    const end = parsePart(parts[1] || "");
+    return { startMonth: start.month, startYear: start.year, endMonth: end.month, endYear: end.year, current: end.current };
+  }
+
+  async function fillWorkdayExperience({ experience = [], overwriteExisting = false, onlyIndex = null } = {}) {
+    const section = document.querySelector("[data-automation-id='workExperience-section']") || document.body;
+    const findBlockForTitleInput = (inputEl) => {
+      let node = inputEl.parentElement;
+      for (let depth = 0; node && depth < 8; depth += 1, node = node.parentElement) {
+        const text = String(node.textContent || "");
+        const hasCompany = Boolean(node.querySelector("[data-automation-id='company']")) || /\bCompany\b/i.test(text);
+        const hasDesc = Boolean(node.querySelector("textarea, [data-automation-id='roleDescription']"));
+        if (hasCompany && hasDesc && node.querySelectorAll("textarea").length === 1) return node;
+      }
+      return inputEl.closest("section, fieldset, [role='group']") || inputEl.parentElement?.parentElement?.parentElement;
+    };
+    const getBlocks = () => {
+      const byAuto = Array.from(section.querySelectorAll("[data-automation-id^='workExperience-']"))
+        .filter((el) => el.querySelector("[data-automation-id='jobTitle'], [data-automation-id='company'], input"));
+      if (byAuto.length) return byAuto;
+      const titleFields = matcher.fields().filter((f) => f.type !== "file" && (/^job\s*title\b/i.test(f.label) || /jobTitle/i.test(f.name)));
+      const seenBlocks = [];
+      for (const tf of titleFields) {
+        const blk = findBlockForTitleInput(tf.element);
+        if (blk && !seenBlocks.includes(blk)) seenBlocks.push(blk);
+      }
+      return seenBlocks;
+    };
+    let blocks = getBlocks();
+    while (blocks.length < experience.length) {
+      const addBtn = findAddButtonNearBlocks(section, blocks, /^(add|add another|add experience)$/i, /^Work Experience$/i);
+      if (!addBtn) break;
+      addBtn.click();
+      await new Promise((r) => setTimeout(r, 450));
+      const nextBlocks = getBlocks();
+      if (nextBlocks.length <= blocks.length) break;
+      blocks = nextBlocks;
+    }
+    if (!blocks.length) return { success: false, filledCount: 0, error: "Workday My Experience blocks not found on this step." };
+    const findInputByLabel = (block, labelRe) => {
+      const controls = Array.from(block.querySelectorAll("input, textarea")).filter((el) => !el.disabled && !el.readOnly);
+      return controls.find((el) => labelRe.test(matcher.labelFor(el)));
+    };
+    let filledCount = 0;
+    for (let i = 0; i < Math.min(blocks.length, experience.length); i += 1) {
+      if (Number.isInteger(onlyIndex) && onlyIndex >= 0 && i !== onlyIndex) continue;
+      const block = blocks[i];
+      const item = experience[i];
+      const parsedDates = parseMonthYearRange(item.dates);
+      const setBox = (sel, labelRe, val) => {
+        const el = (sel ? block.querySelector(sel) : null) || findInputByLabel(block, labelRe);
+        if (!el || !val) return false;
+        if (!overwriteExisting && String(el.value || "").trim()) return false;
+        setNativeValue(el, val);
+        return true;
+      };
+      if (setBox("[data-automation-id='jobTitle']", /^job\s*title/i, item.title)) filledCount += 1;
+      if (setBox("[data-automation-id='company']", /^company/i, item.company)) filledCount += 1;
+      if (setBox("[data-automation-id='location']", /^location/i, item.location)) filledCount += 1;
+      const curBox = block.querySelector("[data-automation-id='currentlyWorkHere'] input[type='checkbox'], input[data-automation-id='currentlyWorkHere']")
+        || findInputByLabel(block, /currently\s+work\s+here/i);
+      if (curBox && Boolean(curBox.checked) !== parsedDates.current) {
+        curBox.click();
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      const monthInputs = Array.from(block.querySelectorAll(
+        "[data-automation-id='dateSectionMonth-input'], [data-automation-id='startDate-month'] input, [data-automation-id='endDate-month'] input, input[aria-label*='Month' i], input[placeholder='MM']"
+      ));
+      const yearInputs = Array.from(block.querySelectorAll(
+        "[data-automation-id='dateSectionYear-input'], [data-automation-id='startDate-year'] input, [data-automation-id='endDate-year'] input, input[aria-label*='Year' i], input[placeholder='YYYY']"
+      ));
+      if (monthInputs.length && yearInputs.length) {
+        if (parsedDates.startMonth) { setNativeValue(monthInputs[0], parsedDates.startMonth); filledCount += 1; }
+        if (parsedDates.startYear) { setNativeValue(yearInputs[0], parsedDates.startYear); filledCount += 1; }
+        if (!parsedDates.current && monthInputs[1] && yearInputs[1]) {
+          if (parsedDates.endMonth) { setNativeValue(monthInputs[1], parsedDates.endMonth); filledCount += 1; }
+          if (parsedDates.endYear) { setNativeValue(yearInputs[1], parsedDates.endYear); filledCount += 1; }
+        }
+      } else {
+        const startCombined = block.querySelector("[data-automation-id*='startDate' i] input")
+          || findInputByLabel(block, /^from\b/i);
+        if (startCombined && parsedDates.startMonth && parsedDates.startYear) {
+          setNativeValue(startCombined, `${parsedDates.startMonth}/${parsedDates.startYear}`);
+          filledCount += 1;
+        }
+        if (!parsedDates.current) {
+          const endCombined = block.querySelector("[data-automation-id*='endDate' i] input")
+            || findInputByLabel(block, /^to\b/i);
+          if (endCombined && parsedDates.endMonth && parsedDates.endYear) {
+            setNativeValue(endCombined, `${parsedDates.endMonth}/${parsedDates.endYear}`);
+            filledCount += 1;
+          }
+        }
+      }
+      const bulletsText = Array.isArray(item.bullets) ? item.bullets.map((b) => `• ${b}`).join("\n") : "";
+      if (setBox("[data-automation-id='roleDescription'], textarea", /^role\s*description/i, bulletsText)) filledCount += 1;
+    }
+    return { success: filledCount > 0, filledCount };
+  }
+
+  function parseDegreeParts(degreeText) {
+    const raw = String(degreeText || "").trim();
+    const parts = raw.split(/\s+in\s+/i);
+    const deg = parts[0] || raw;
+    const field = parts.slice(1).join(" in ").trim() || "";
+    let level = deg;
+    if (/master/i.test(deg)) level = "Master";
+    else if (/bachelor/i.test(deg)) level = "Bachelor";
+    else if (/ph\.?d|doctor/i.test(deg)) level = "Doctorate";
+    return { raw, level, field };
+  }
+
+  async function fillWorkdayEducation({ education = [], overwriteExisting = true } = {}) {
+    const section = document.querySelector("[data-automation-id='education-section']") || document.body;
+    const findBlockForSchoolInput = (inputEl) => {
+      let node = inputEl.parentElement;
+      for (let depth = 0; node && depth < 8; depth += 1, node = node.parentElement) {
+        const txt = String(node.textContent || "");
+        if ((node.querySelector("[data-automation-id='degree'], [data-automation-id='fieldOfStudy']") || /\bDegree\b/i.test(txt)) &&
+            node.querySelectorAll("[data-automation-id='school'], input[aria-label*='School' i]").length <= 1) {
+          return node;
+        }
+      }
+      return inputEl.closest("section, fieldset, [role='group']") || inputEl.parentElement?.parentElement?.parentElement;
+    };
+    const getBlocks = () => {
+      const byAuto = Array.from(section.querySelectorAll("[data-automation-id^='education-']"))
+        .filter((el) => el.querySelector("[data-automation-id='school'], [data-automation-id='degree'], input"));
+      if (byAuto.length) return byAuto;
+      const schoolFields = matcher.fields().filter((f) => f.type !== "file" && (/school|university|institution/i.test(f.label) || /school/i.test(f.name)));
+      const seen = [];
+      for (const sf of schoolFields) {
+        const blk = findBlockForSchoolInput(sf.element);
+        if (blk && !seen.includes(blk)) seen.push(blk);
+      }
+      return seen;
+    };
+    let blocks = getBlocks();
+    while (blocks.length < education.length) {
+      const addBtn = findAddButtonNearBlocks(section, blocks, /^(add|add another|add education)$/i, /^Education$/i);
+      if (!addBtn) break;
+      addBtn.click();
+      await new Promise((r) => setTimeout(r, 450));
+      const nextBlocks = getBlocks();
+      if (nextBlocks.length <= blocks.length) break;
+      blocks = nextBlocks;
+    }
+    if (!blocks.length) return { success: false, filledCount: 0, error: "Workday Education blocks not found on this step." };
+    let filledCount = 0;
+    for (let i = 0; i < Math.min(blocks.length, education.length); i += 1) {
+      const block = blocks[i];
+      const item = education[i];
+      const deg = parseDegreeParts(item.degree);
+      const parsedDates = parseMonthYearRange(item.dates);
+      const findControl = (sel, labelRe) => {
+        const el = sel ? block.querySelector(sel) : null;
+        if (el) return el;
+        return Array.from(block.querySelectorAll("input, textarea, select, [role='combobox'], button[aria-haspopup='listbox']"))
+          .find((c) => !c.disabled && labelRe.test(matcher.labelFor(c)));
+      };
+      const schoolEl = findControl("[data-automation-id='school'] input, [data-automation-id='school']", /school|university|institution/i);
+      if (schoolEl && item.institution && (overwriteExisting || !String(schoolEl.value || "").trim())) {
+        if (await fillWorkdayPrompt(schoolEl, item.institution, { fallbackOther: true, block })) filledCount += 1;
+      }
+      const degreeEl = findControl("[data-automation-id='degree'], button[aria-haspopup='listbox']", /^degree\b/i);
+      if (degreeEl && deg.level) {
+        if (degreeEl.tagName === "SELECT" || degreeEl.getAttribute("role") === "combobox" || degreeEl.getAttribute("aria-haspopup") === "listbox") {
+          if (await fillCombobox(degreeEl, deg.level)) filledCount += 1;
+        } else {
+          setNativeValue(degreeEl, deg.raw);
+          filledCount += 1;
+        }
+      }
+      const fieldEl = findControl("[data-automation-id='fieldOfStudy'] input, [data-automation-id='fieldOfStudy']", /field\s*of\s*study|major/i);
+      if (fieldEl && deg.field && (overwriteExisting || !String(fieldEl.value || "").trim())) {
+        if (await fillWorkdayPrompt(fieldEl, deg.field)) filledCount += 1;
+      }
+      const yearInputs = Array.from(block.querySelectorAll(
+        "input[data-automation-id='dateSectionYear-input'], input[aria-label*='Year' i], input[placeholder='YYYY']"
+      )).filter((el) => !el.disabled && !el.readOnly);
+      const monthInputs = Array.from(block.querySelectorAll(
+        "input[data-automation-id='dateSectionMonth-input'], input[aria-label*='Month' i], input[placeholder='MM']"
+      )).filter((el) => !el.disabled && !el.readOnly);
+      if (yearInputs[0] && parsedDates.startYear) { setNativeValue(yearInputs[0], parsedDates.startYear); filledCount += 1; }
+      if (yearInputs[1] && parsedDates.endYear) { setNativeValue(yearInputs[1], parsedDates.endYear); filledCount += 1; }
+      if (monthInputs[0] && parsedDates.startMonth) { setNativeValue(monthInputs[0], parsedDates.startMonth); filledCount += 1; }
+      if (monthInputs[1] && parsedDates.endMonth) { setNativeValue(monthInputs[1], parsedDates.endMonth); filledCount += 1; }
+    }
+    return { success: filledCount > 0, filledCount };
+  }
+
+  async function fillWorkdayAuth({ email = "", password = "" } = {}) {
+    let filledCount = 0;
+    const emailInputs = Array.from(document.querySelectorAll(
+      "input[type='email'], input[data-automation-id='email'], input[data-automation-id*='email' i], input[aria-label*='email' i], input[autocomplete='email'], input[autocomplete='username'], input[name*='email' i], input[id*='email' i]"
+    )).filter((el) => !el.disabled && !el.readOnly);
+    for (const el of emailInputs) {
+      if (email) {
+        setNativeValue(el, email);
+        filledCount += 1;
+      }
+    }
+    const passwordInputs = Array.from(document.querySelectorAll(
+      "input[type='password'], input[data-automation-id='password'], input[data-automation-id='verifyPassword']"
+    )).filter((el) => !el.disabled && !el.readOnly);
+    for (const el of passwordInputs) {
+      if (password) {
+        setNativeValue(el, password);
+        filledCount += 1;
+      }
+    }
+    const consentBox = document.querySelector(
+      "input[type='checkbox'][data-automation-id*='createAccount' i], input[type='checkbox'][data-automation-id*='agreement' i], input[type='checkbox'][data-automation-id*='consent' i]"
+    );
+    if (consentBox && !consentBox.checked) {
+      consentBox.click();
+    }
+    if (!filledCount) return { success: false, filledCount: 0, error: "No Workday email or password fields found on this page." };
+    return { success: true, filledCount };
   }
 
   async function maybeAutoFill() {
@@ -330,6 +725,16 @@
         automatic: Boolean(message.automatic),
         approved: Boolean(message.approved),
         safeOnly: message.safeOnly !== false,
+        overwriteExisting: Boolean(message.overwriteExisting),
+      });
+    }
+    if (message?.type === "AUTOFILL_FILL_FIELD") {
+      operation = fillSingle({
+        identityId: message.identityId,
+        approved: Boolean(message.approved),
+        fieldName: message.fieldName || "",
+        fieldLabel: message.fieldLabel || "",
+        overwriteExisting: message.overwriteExisting !== false,
       });
     }
     if (message?.type === "AUTOFILL_APPROVAL_CHANGED") {
@@ -339,6 +744,9 @@
       return false;
     }
     if (message?.type === "AUTOFILL_ATTACH_FRAME") operation = attachResume(message);
+    if (message?.type === "AUTOFILL_FILL_WORKDAY_EXPERIENCE") operation = fillWorkdayExperience(message);
+    if (message?.type === "AUTOFILL_FILL_WORKDAY_EDUCATION") operation = fillWorkdayEducation(message);
+    if (message?.type === "AUTOFILL_FILL_WORKDAY_AUTH") operation = fillWorkdayAuth(message);
     if (!operation) return false;
     operation.then(sendResponse).catch((error) => sendResponse({ success: false, error: error.message }));
     return true;
@@ -348,11 +756,15 @@
     stopped = true;
     clearTimeout(scanTimer);
     observer?.disconnect();
+    document.removeEventListener("input", markUserEdited, true);
+    document.removeEventListener("change", markUserEdited, true);
     try { chrome.runtime.onMessage.removeListener(handleMessage); } catch (_) {}
   }
 
   globalThis.__resumeAutofillLifecycle = { version, runtimeId, isActive: runtimeAvailable, shutdown };
   chrome.runtime.onMessage.addListener(handleMessage);
+  document.addEventListener("input", markUserEdited, true);
+  document.addEventListener("change", markUserEdited, true);
   observer = new MutationObserver(() => scheduleScan(500));
   observer.observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("popstate", () => { lastAutoFillSignature = ""; scheduleScan(250); });

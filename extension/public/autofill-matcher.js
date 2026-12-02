@@ -90,8 +90,27 @@
     return "text";
   }
 
+  function fileContextText(element) {
+    const parts = [
+      element.getAttribute("aria-label"),
+      element.getAttribute("data-automation-id"),
+      element.id,
+      element.name,
+    ];
+    let parent = element.parentElement;
+    for (let depth = 0; parent && depth < 5; depth += 1, parent = parent.parentElement) {
+      const heading = parent.querySelector?.("h1, h2, h3, h4, label, legend, button, [class*='title'], [class*='label'], [class*='autofill']");
+      if (text(heading?.textContent)) parts.push(text(heading.textContent));
+      if (/autofill|resume|cv/i.test(text(parent.className) + " " + text(parent.getAttribute("data-automation-id")))) {
+        parts.push(text(parent.textContent).slice(0, 140));
+      }
+    }
+    return text(parts.filter(Boolean).join(" "));
+  }
+
   function fields() {
-    const elements = queryDeep("input:not([type='hidden']), textarea, select, [role='combobox'], [contenteditable='true']").filter(visible);
+    const elements = queryDeep("input:not([type='hidden']), textarea, select, [role='combobox'], [contenteditable='true']")
+      .filter((element) => (element.type === "file" ? !element.disabled : visible(element)));
     const result = [];
     const radioNames = new Set();
     for (const element of elements) {
@@ -105,6 +124,7 @@
         element,
         type,
         label: labelFor(element),
+        fileContext: type === "file" ? fileContextText(element) : "",
         name: text(element.name || element.id || element.getAttribute("data-automation-id")),
         placeholder: text(element.placeholder || element.getAttribute("aria-placeholder")),
         options: optionsFor(element),
@@ -113,6 +133,25 @@
         multiline: element.tagName === "TEXTAREA" || element.isContentEditable,
         maxLength: Number(element.maxLength) > 0 ? Number(element.maxLength) : 0,
       });
+    }
+    if (!result.some((item) => item.type === "file")) {
+      for (const dropZone of queryDeep("[data-automation-id='file-upload-drop-zone'], [data-automation-id*='drop-zone' i]")) {
+        if (!visible(dropZone)) continue;
+        result.push({
+          element: dropZone,
+          type: "file",
+          label: text(dropZone.getAttribute("aria-label") || "Autofill with Resume"),
+          fileContext: fileContextText(dropZone),
+          name: text(dropZone.getAttribute("data-automation-id") || "file-upload-drop-zone"),
+          placeholder: "",
+          options: [],
+          required: false,
+          accept: ".pdf,.doc,.docx",
+          multiline: false,
+          maxLength: 0,
+          isDropZone: true,
+        });
+      }
     }
     return result;
   }

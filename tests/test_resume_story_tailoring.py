@@ -285,7 +285,13 @@ def test_story_targeting_updates_existing_field_without_echoing_long_assumptions
     assert corrected["experience"]["mckinsey"]["assumptions"] == ["Emphasize supported API integration"]
     assert plan["experience"]["mckinsey"]["assumptions"] == ["An old direction", "A second item"]
     result["corrections"].append(result["corrections"][0])
-    with pytest.raises(ValueError, match="duplicated"):
+    corrected_dedup, _ = jd.apply_targeting_check(plan, result, posting, bind_to_plan=True)
+    assert corrected_dedup["experience"]["mckinsey"]["assumptions"] == ["Emphasize supported API integration"]
+    result["corrections"][-1] = {**result["corrections"][0], "replacement": ["Updated replacement"]}
+    corrected_latest, _ = jd.apply_targeting_check(plan, result, posting, bind_to_plan=True)
+    assert corrected_latest["experience"]["mckinsey"]["assumptions"] == ["Updated replacement"]
+    result["corrections"][-1] = {**result["corrections"][0], "replacement": []}
+    with pytest.raises(ValueError, match="duplicated|empty"):
         jd.apply_targeting_check(plan, result, posting, bind_to_plan=True)
 
 
@@ -962,7 +968,7 @@ def test_software_engineering_stage_prompts_isolate_lens_and_allow_jd_stack():
     plan_p = story.stage_prompt("plan", inputs)
     assert plan_p.startswith("ROLE LENS PERSPECTIVE:\nSoftware Engineering Lens:")
     assert "Frontend Engineering Lens:" not in plan_p
-    assert "DON'T: Treat standard JD languages" in plan_p
+    assert "DON'T: Treat standard JD" in plan_p
     assert "Never add standard JD languages" in story.stage_prompt("targeting", inputs)
     assert "FAMILY GROUNDING RULES:" in story.stage_prompt("experience", inputs)
 

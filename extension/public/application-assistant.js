@@ -250,6 +250,58 @@
     }, 1400);
   }
 
+  async function triggerWorkdayAuth() {
+    busy = true;
+    resultMessage = "";
+    render();
+    try {
+      const result = await send({ type: "AUTOFILL_WORKDAY_AUTH" });
+      if (!result?.success) throw new Error(result?.error || "Could not fill Workday sign-in fields.");
+      resultMessage = `Filled ${result.filledCount} Workday sign-in/account field${result.filledCount === 1 ? "" : "s"}.`;
+    } catch (err) {
+      resultMessage = err.message;
+    } finally {
+      busy = false;
+      render();
+    }
+  }
+
+  async function triggerWorkdayExperience() {
+    if (!selectedResumeId) return;
+    busy = true;
+    resultMessage = "";
+    render();
+    try {
+      const result = await send({ type: "AUTOFILL_WORKDAY_EXPERIENCE", draftId: selectedResumeId, overwriteExisting: true });
+      if (!result?.success) throw new Error(result?.error || "Could not fill Workday experience.");
+      if (result.status) currentStatus = result.status;
+      resultMessage = `Filled ${result.filledCount} Workday experience fields from JSON.`;
+    } catch (err) {
+      resultMessage = err.message;
+    } finally {
+      busy = false;
+      render();
+    }
+  }
+
+  async function triggerWorkdayEducation() {
+    if (!selectedResumeId) return;
+    busy = true;
+    resultMessage = "";
+    render();
+    try {
+      const result = await send({ type: "AUTOFILL_WORKDAY_EDUCATION", draftId: selectedResumeId, overwriteExisting: true });
+      if (!result?.success) throw new Error(result?.error || "Could not fill Workday education.");
+      if (result.status) currentStatus = result.status;
+      resultMessage = `Filled ${result.filledCount} Workday education fields from JSON.`;
+    } catch (err) {
+      resultMessage = err.message;
+    } finally {
+      busy = false;
+      render();
+    }
+  }
+
   async function attachResume() {
     if (attachBusy || !selectedResumeId) return;
     attachBusy = true;
@@ -366,16 +418,20 @@
     style.textContent = `
       :host { all: initial; }
       * { box-sizing: border-box; }
-      .assistant { width: 320px; border: 1px solid #b7c4bf; border-radius: 8px; background: #fff; color: #17201d; box-shadow: 0 10px 28px rgba(0,0,0,.2); font: 13px/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
+      .assistant { width: 320px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #17201d; box-shadow: 0 12px 32px rgba(15, 23, 42, .18); font: 13px/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
       button { font: inherit; letter-spacing: 0; cursor: pointer; }
-      .chip { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 0; background: #087f5b; color: #fff; padding: 11px 12px; text-align: left; }
+      .chip { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 0; background: #087f5b; color: #fff; padding: 11px 14px; text-align: left; }
       .chip strong { display: block; font-size: 13px; }
       .chip span { font-size: 11px; opacity: .9; }
-      .panel { display: grid; gap: 10px; max-height: min(640px, calc(100vh - 32px)); overflow-y: auto; padding: 12px; }
-      .heading { display: flex; justify-content: space-between; gap: 10px; align-items: start; cursor: grab; }
+      .panel { display: grid; gap: 10px; max-height: min(640px, calc(100vh - 32px)); overflow-y: auto; padding: 12px 14px; }
+      .heading { display: flex; justify-content: space-between; gap: 10px; align-items: center; cursor: grab; padding-bottom: 6px; border-bottom: 1px solid #eef2f1; }
       .heading-actions { display: flex; align-items: center; gap: 4px; }
-      .heading strong { font-size: 14px; }
-      .dismiss, .minimize { border: 0; background: transparent; color: #58645f; padding: 0 4px; font-size: 16px; line-height: 1; }
+      .heading strong { font-size: 13.5px; color: #0f172a; }
+      .dismiss, .minimize, .refresh-btn { border: 0; background: transparent; color: #475569; padding: 2px 5px; font-size: 14px; line-height: 1; border-radius: 4px; }
+      .dismiss:hover, .minimize:hover, .refresh-btn:hover { background: #f1f5f9; }
+      .workday-actions { display: grid; gap: 6px; border-top: 1px solid #e1e5e3; padding-top: 8px; }
+      .workday-btn { min-height: 32px; border: 1px solid #087f5b; border-radius: 6px; background: #f0fdf9; color: #075f46; padding: 6px 9px; font-size: 12px; font-weight: 600; text-align: center; }
+      .workday-btn:disabled { cursor: default; opacity: .55; }
       .edge-tab { border: 1px solid #087f5b; border-right: 0; border-radius: 6px 0 0 6px; background: #087f5b; color: #fff; padding: 7px 9px; font-size: 11px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
       .counts { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #d9dfdc; border-radius: 6px; }
       .count { min-width: 0; padding: 8px; border-right: 1px solid #d9dfdc; }
@@ -463,6 +519,9 @@
     headingText.innerHTML = "<strong>Application Autofill</strong><div>Drag to move · Review before filling.</div>";
     const headingActions = document.createElement("div");
     headingActions.className = "heading-actions";
+    const refreshBtn = button("↻", "refresh-btn", () => detect(true));
+    refreshBtn.setAttribute("aria-label", "Refresh detected fields");
+    refreshBtn.title = "Rescan this page";
     const minimize = button("–", "minimize", () => {
       expanded = false;
       render();
@@ -474,7 +533,7 @@
       render();
     });
     dismiss.setAttribute("aria-label", "Hide application autofill to edge tab");
-    headingActions.append(minimize, dismiss);
+    headingActions.append(refreshBtn, minimize, dismiss);
     heading.append(headingText, headingActions);
     attachDrag(heading);
 
@@ -600,6 +659,18 @@
     applicationButton.disabled = busy || summary.ready === 0 || currentStatus.continueEnabled === false;
     actions.append(stepButton, applicationButton);
 
+    const workdayActions = document.createElement("div");
+    workdayActions.className = "workday-actions";
+    if (currentStatus.platform === "workday") {
+      const wdAuthBtn = button(busy ? "Working..." : "Fill Workday Sign-In / Account", "workday-btn", triggerWorkdayAuth);
+      wdAuthBtn.disabled = busy;
+      const wdExpBtn = button(busy ? "Working..." : "Fill Workday Experience (JSON)", "workday-btn", triggerWorkdayExperience);
+      wdExpBtn.disabled = busy || !selectedResumeId;
+      const wdEduBtn = button(busy ? "Working..." : "Fill Workday Education (JSON)", "workday-btn", triggerWorkdayEducation);
+      wdEduBtn.disabled = busy || !selectedResumeId;
+      workdayActions.append(wdAuthBtn, wdExpBtn, wdEduBtn);
+    }
+
     const attachment = document.createElement("div");
     attachment.className = "attachment";
     if (summary.files > 0) {
@@ -671,6 +742,7 @@
     if (questions.length) panel.append(questionList);
     if (summary.files > 0 || attachmentMessage) panel.append(attachment);
     panel.append(actions);
+    if (workdayActions.childElementCount > 0) panel.append(workdayActions);
     if (resultMessage) {
       const message = document.createElement("div");
       message.className = "message";

@@ -190,7 +190,7 @@ def headings_only(roles):
 def employer_project_contexts(roles, presets=None):
     """Selected employer anchors only; never hydrate source bullets, titles or metrics."""
     if presets is None:
-        presets = json.loads((Path(__file__).resolve().parent / 'config' / 'employer_project_contexts.json').read_text())
+        presets = json.loads((Path(__file__).resolve().parent / 'config' / 'employer_project_contexts.json').read_text(encoding='utf-8'))
     employers = presets.get('employers', {})
     normalize = lambda value: re.sub(r'[^a-z0-9]', '', str(value).casefold())
     selected = {}
@@ -512,7 +512,12 @@ def apply_targeting_check(plan, result, jd, *, bind_to_plan=False):
         # request. Validate unique field IDs against that plan instead of asking
         # the reviewer to echo long text and array values.
         stale = not bind_to_plan and container[key] != change.get('old_text', change.get('old_assumptions'))
-        if identity in seen or stale or not valid_replacement:
+        if stale or not valid_replacement:
+            raise ValueError('Targeting correction is duplicated, stale or empty.')
+        if identity in seen:
+            if bind_to_plan or container[key] == replacement:
+                container[key] = replacement
+                continue
             raise ValueError('Targeting correction is duplicated, stale or empty.')
         seen.add(identity)
         container[key] = change['replacement']

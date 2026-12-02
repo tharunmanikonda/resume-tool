@@ -756,12 +756,106 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           identityId: message.identityId || "",
           approved: true,
           safeOnly: true,
+          overwriteExisting: Boolean(message.overwriteExisting),
         });
         const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
         const skippedCount = responses.reduce((sum, item) => sum + Number(item.skippedCount || 0), 0);
         const errors = responses.flatMap((item) => item.errors || []);
         const status = await refreshAutofillStatusForTab(tab, { identityId: message.identityId || "" });
         return { success: filledCount > 0, filledCount, skippedCount, errors, status };
+      })
+      .then(sendResponse)
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+
+  if (message?.type === "AUTOFILL_FILL_SINGLE") {
+    activeWebTab()
+      .then(async (tab) => {
+        const responses = await sendToAutofillFrames(tab, {
+          type: "AUTOFILL_FILL_FIELD",
+          identityId: message.identityId || "",
+          approved: true,
+          fieldName: message.fieldName || "",
+          fieldLabel: message.fieldLabel || "",
+          overwriteExisting: message.overwriteExisting !== false,
+        });
+        const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
+        const status = await refreshAutofillStatusForTab(tab, { identityId: message.identityId || "" });
+        return { success: filledCount > 0, filledCount, status };
+      })
+      .then(sendResponse)
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+
+  if (message?.type === "AUTOFILL_WORKDAY_EXPERIENCE") {
+    const requestedDraftId = String(message.draftId || "").trim();
+    activeWebTab()
+      .then(async (tab) => {
+        const draftPayload = await apiRequest({ path: `/api/extension/drafts/${encodeURIComponent(requestedDraftId)}` });
+        const experience = draftPayload?.draft?.preview?.experience
+          || draftPayload?.draft?.resume_snapshot?.experience
+          || draftPayload?.draft?.resume_content?.experience
+          || [];
+        if (!experience.length) throw new Error("No structured experience JSON found in the selected resume draft.");
+        const responses = await sendToAutofillFrames(tab, {
+          type: "AUTOFILL_FILL_WORKDAY_EXPERIENCE",
+          experience,
+          overwriteExisting: Boolean(message.overwriteExisting),
+          onlyIndex: Number.isInteger(message.onlyIndex) ? message.onlyIndex : null,
+        });
+        const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
+        const status = await refreshAutofillStatusForTab(tab, { identityId: message.identityId || "" });
+        return { success: filledCount > 0, filledCount, status, error: responses.find((r) => r.error)?.error };
+      })
+      .then(sendResponse)
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+
+  if (message?.type === "AUTOFILL_WORKDAY_EDUCATION") {
+    const requestedDraftId = String(message.draftId || "").trim();
+    activeWebTab()
+      .then(async (tab) => {
+        const draftPayload = await apiRequest({ path: `/api/extension/drafts/${encodeURIComponent(requestedDraftId)}` });
+        const education = draftPayload?.draft?.preview?.education
+          || draftPayload?.draft?.resume_snapshot?.education
+          || [];
+        if (!education.length) throw new Error("No structured education JSON found in the selected resume draft.");
+        const responses = await sendToAutofillFrames(tab, {
+          type: "AUTOFILL_FILL_WORKDAY_EDUCATION",
+          education,
+          overwriteExisting: Boolean(message.overwriteExisting),
+        });
+        const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
+        const status = await refreshAutofillStatusForTab(tab, { identityId: message.identityId || "" });
+        return { success: filledCount > 0, filledCount, status, error: responses.find((r) => r.error)?.error };
+      })
+      .then(sendResponse)
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+
+  if (message?.type === "AUTOFILL_WORKDAY_AUTH") {
+    activeWebTab()
+      .then(async (tab) => {
+        const identityId = String(message.identityId || "");
+        const [profileData, stored] = await Promise.all([
+          getAutofillProfile(identityId),
+          chrome.storage.local.get("workdayAccountPassword"),
+        ]);
+        const email = profileData?.profile?.email || profileData?.email || "";
+        const password = message.password || stored?.workdayAccountPassword || "";
+        if (!email) throw new Error("No email found on the selected contact identity.");
+        if (!password) throw new Error("Set your Workday password in Autofill Profile or Extension Settings first.");
+        const responses = await sendToAutofillFrames(tab, {
+          type: "AUTOFILL_FILL_WORKDAY_AUTH",
+          email,
+          password,
+        });
+        const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
+        return { success: filledCount > 0, filledCount, error: responses.find((r) => r.error)?.error };
       })
       .then(sendResponse)
       .catch((error) => sendResponse({ success: false, error: error.message }));
@@ -869,6 +963,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         identityId,
         approved: true,
         safeOnly: true,
+        overwriteExisting: Boolean(message.overwriteExisting),
       });
       const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
       const skippedCount = responses.reduce((sum, item) => sum + Number(item.skippedCount || 0), 0);

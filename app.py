@@ -28,6 +28,13 @@ from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
 # Environment-backed database configuration must be loaded before database modules.
 load_dotenv()
 
@@ -5805,7 +5812,7 @@ def analyze_job_description(
         try:
             folder = Path(__file__).resolve().parent / "tmp" / "jd-analysis-traces"
             folder.mkdir(parents=True, exist_ok=True)
-            (folder / (trace_id + ".json")).write_text(json.dumps(trace, ensure_ascii=False, indent=2))
+            (folder / (trace_id + ".json")).write_text(json.dumps(trace, ensure_ascii=False, indent=2), encoding="utf-8")
         except OSError as exc:
             print(f"JD analysis trace could not be saved: {exc}", flush=True)
     try:
@@ -13366,7 +13373,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
         try:
             folder = Path(__file__).resolve().parent / "tmp" / "jd-generation-traces"
             folder.mkdir(parents=True, exist_ok=True)
-            (folder / (trace_id + ".json")).write_text(json.dumps(trace, ensure_ascii=False, indent=2))
+            (folder / (trace_id + ".json")).write_text(json.dumps(trace, ensure_ascii=False, indent=2), encoding="utf-8")
         except OSError as exc:
             print(f"JD trace could not be saved: {exc}", flush=True)
 
@@ -13390,7 +13397,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
             record.update(status="failed", elapsed_seconds=round(time.perf_counter() - started, 3), error=str(exc))
             save_trace()
             print(f"JD-only {stage}: failed attempt={attempt} output_limit={budget} elapsed={time.perf_counter()-started:.1f}s trace={trace_id} error={exc}", flush=True)
-            if attempt == 1 and _is_max_output_tokens_error(exc):
+            if attempt == 1 and (_is_max_output_tokens_error(exc) or "Failed to parse model output JSON" in str(exc)):
                 continue
             raise AIStageError("jd_" + stage, f"JD-only {stage} failed: {exc}") from exc
 

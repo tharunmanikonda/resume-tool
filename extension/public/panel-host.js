@@ -20,6 +20,40 @@
   const instanceId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
   let stopped = false;
   let contextWatchdog = null;
+  let panelSide = "right";
+
+  function normalizeSide(value) {
+    return value === "left" ? "left" : "right";
+  }
+
+  function applyHostSide(host) {
+    if (!host) return;
+    const isLeft = panelSide === "left";
+    Object.assign(host.style, {
+      top: "0",
+      bottom: "0",
+      left: isLeft ? "0" : "auto",
+      right: isLeft ? "auto" : "0",
+      boxShadow: isLeft ? "10px 0 32px rgba(0, 0, 0, 0.22)" : "-10px 0 32px rgba(0, 0, 0, 0.22)",
+    });
+  }
+
+  function applyTriggerSide(trigger) {
+    if (!trigger) return;
+    const isLeft = panelSide === "left";
+    Object.assign(trigger.style, {
+      left: isLeft ? "0" : "auto",
+      right: isLeft ? "auto" : "0",
+      borderLeft: isLeft ? "0" : "1px solid #087f5b",
+      borderRight: isLeft ? "1px solid #087f5b" : "0",
+      borderRadius: isLeft ? "0 6px 6px 0" : "6px 0 0 6px",
+    });
+  }
+
+  function syncPanelSide() {
+    applyHostSide(document.getElementById(panelHostId));
+    applyTriggerSide(document.getElementById(panelTriggerId));
+  }
 
   function runtimeAvailable() {
     try {
@@ -74,6 +108,7 @@
       background: "#fff",
       boxShadow: "-10px 0 32px rgba(0, 0, 0, 0.22)",
     });
+    applyHostSide(host);
 
     const close = document.createElement("button");
     close.type = "button";
@@ -130,6 +165,7 @@
       cursor: "pointer",
       boxShadow: "0 3px 12px rgba(0, 0, 0, 0.18)",
     });
+    applyTriggerSide(trigger);
     trigger.addEventListener("click", togglePanel);
     document.documentElement.appendChild(trigger);
   }
@@ -139,11 +175,25 @@
     sendResponse({ success: true, opened: togglePanel() });
   }
 
+  function handleStorageChange(changes, areaName) {
+    if (areaName !== "local" || !changes?.panelSide) return;
+    panelSide = normalizeSide(changes.panelSide.newValue);
+    syncPanelSide();
+  }
+
+  function handleWindowMessage(event) {
+    if (event?.data?.type !== "RESUME_PANEL_SIDE") return;
+    panelSide = normalizeSide(event.data.panelSide);
+    syncPanelSide();
+  }
+
   function shutdown() {
     stopped = true;
     clearInterval(contextWatchdog);
     try {
       chrome.runtime.onMessage.removeListener(handleMessage);
+      chrome.storage.onChanged.removeListener(handleStorageChange);
+      window.removeEventListener("message", handleWindowMessage);
     } catch (_) {}
     closePanel();
     document.getElementById(panelTriggerId)?.remove();
@@ -151,6 +201,12 @@
 
   globalThis.__resumeGeneratorPanelHostLifecycle = { version, runtimeId, instanceId, isActive: runtimeAvailable, shutdown };
   chrome.runtime.onMessage.addListener(handleMessage);
+  chrome.storage.onChanged.addListener(handleStorageChange);
+  window.addEventListener("message", handleWindowMessage);
+  chrome.storage.local.get("panelSide").then((stored) => {
+    panelSide = normalizeSide(stored?.panelSide);
+    syncPanelSide();
+  }).catch(() => {});
   ensureTrigger();
   contextWatchdog = setInterval(() => {
     if (!runtimeAvailable() || panelContextInvalid()) shutdown();

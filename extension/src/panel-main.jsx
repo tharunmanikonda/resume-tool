@@ -854,9 +854,11 @@ function parseCustomAnswers(value) {
 
 function AutofillWorkspace({
   status, profile, application, fullName, identities, identityId, drafts, selectedDraftId,
-  busy, message, saveState, answers, answerBusy, onIdentity, onRefresh, onFill, onAttach, onSelectDraft, onAskQuestion, onCopyAnswer,
+  busy, message, saveState, answers, answerBusy, overwritePrompt, onDismissOverwritePrompt, onFillSingle, onFillWorkdayExperience, onFillWorkdayEducation, onFillWorkdayAuth, workdayPassword, onWorkdayPassword,
+  onIdentity, onRefresh, onFill, onAttach, onSelectDraft, onAskQuestion, onCopyAnswer,
   onApplication, onFullName, onSave, onImport, onExport, onReset,
 }) {
+  const matchedFields = (status?.fields || []).filter((field) => field.matched && field.type !== "file");
   const percent = status?.totalFields ? Math.round((status.filledFields / status.totalFields) * 100) : 0;
   const platformLabel = status?.platform === "generic"
     ? "Company career site"
@@ -886,10 +888,49 @@ function AutofillWorkspace({
 
       <label>Contact identity<select value={identityId} onChange={(event) => onIdentity(event.target.value)}>{(identities || []).map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
       <div className="autofill-actions">
-        <button className="primary" disabled={!status?.supported || !status?.applicationPage || busy !== ""} onClick={onFill}>{busy === "fill" ? "Filling..." : "Fill this step"}</button>
+        <button className="primary" disabled={!status?.supported || !status?.applicationPage || busy !== ""} onClick={() => onFill(null)}>{busy === "fill" ? "Filling..." : "Fill all"}</button>
         <label>Resume generated in the last 24 hours<select aria-label="Resume to attach and answer with" value={selectedDraftId} onChange={(event) => onSelectDraft(event.target.value)}><option value="">{recentResumes.length ? "Select generated resume" : "No current PDF available"}</option>{recentResumes.map((item) => <option key={item.id} value={item.id}>{item.company_name} - {item.role_title} - {generatedAgo(item.pdf_generated_at)}</option>)}</select></label>
         <button disabled={!selectedDraftId || !status?.fileFields || busy !== ""} onClick={onAttach}>{busy === "attach" ? "Attaching..." : "Attach resume"}</button>
+        {status?.platform === "workday" ? (
+          <>
+            <button disabled={busy !== ""} onClick={onFillWorkdayAuth}>
+              {busy === "workday-auth" ? "Filling..." : "Fill Workday Sign-In / Create Account"}
+            </button>
+            <button disabled={!selectedDraftId || busy !== ""} onClick={() => onFillWorkdayExperience(true, null)}>
+              {busy === "workday-exp" ? "Filling..." : "Fill All Workday Experience (JSON)"}
+            </button>
+            <button disabled={!selectedDraftId || busy !== ""} onClick={onFillWorkdayEducation}>
+              {busy === "workday-edu" ? "Filling..." : "Fill Workday Education (JSON)"}
+            </button>
+            {selectedResume?.preview?.experience?.length ? (
+              <div className="button-row" style={{ flexWrap: "wrap" }}>
+                {selectedResume.preview.experience.map((item, idx) => (
+                  <button
+                    key={`${item.company || idx}-${idx}`}
+                    type="button"
+                    className="secondary"
+                    disabled={busy !== ""}
+                    onClick={() => onFillWorkdayExperience(true, idx)}
+                  >
+                    {busy === `workday-exp:${idx}` ? "..." : `Fill ${item.company || `Role ${idx + 1}`}`}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </>
+        ) : null}
       </div>
+      {overwritePrompt ? (
+        <div className="decision-band">
+          <strong>Existing field values detected</strong>
+          <p>Do you want to replace existing values or fill only empty fields?</p>
+          <div className="button-row">
+            <button className="primary" onClick={() => onFill(true)}>Replace all</button>
+            <button onClick={() => onFill(false)}>Fill empty only</button>
+            <button className="secondary" onClick={onDismissOverwritePrompt}>Cancel</button>
+          </div>
+        </div>
+      ) : null}
       {!recentResumes.length ? <small className="field-error">Generate a new PDF in the Resume tab before attaching it or asking AI.</small> : null}
       <small className="autofill-note">Existing answers are left unchanged. The extension never submits the application.</small>
 
@@ -900,6 +941,7 @@ function AutofillWorkspace({
         return <article className="application-question" data-question-id={question.questionId} key={question.questionId}><div className="application-question-top"><strong>{question.label}</strong>{question.required ? <span>Required</span> : null}</div>{question.maxLength ? <small>Limit: {question.maxLength} characters</small> : null}{question.aiEligible ? <button className="question-ai-button" disabled={!selectedDraftId || answerBusy !== ""} onClick={() => onAskQuestion(question)}>{answerBusy === question.questionId ? "Writing..." : saved ? "Regenerate" : "Ask AI"}</button> : <small className="question-manual-note">{question.aiBlockedReason || "Answer this question manually."}</small>}{saved ? <div className="application-answer"><div><span>{saved.answer.length}{question.maxLength ? `/${question.maxLength}` : ""} characters</span><button onClick={() => onCopyAnswer(saved.answer)}>Copy</button></div><p>{saved.answer}</p>{overLimit ? <small className="field-error">The generated answer is over this field's character limit. Regenerate or shorten it before using it.</small> : null}</div> : null}</article>;
       })}</section> : null}
 
+      {matchedFields.length ? <details className="field-review"><summary>{matchedFields.length} matched field{matchedFields.length === 1 ? "" : "s"} (fill individually)</summary>{matchedFields.map((field, index) => <div key={`${field.name}-${index}`}><strong>{field.label}</strong><span>{field.filled ? "Filled" : "Empty"}</span><button type="button" disabled={busy !== ""} onClick={() => onFillSingle(field)}>{busy === `field:${field.name || field.label}` ? "..." : field.filled ? "Replace" : "Fill"}</button></div>)}</details> : null}
       {review.length ? <details className="field-review"><summary>{review.length} saved sensitive answer{review.length === 1 ? "" : "s"} available</summary>{review.map((field, index) => <div key={`${field.name}-${index}`}><strong>{field.label}</strong><span>{field.dataField}</span></div>)}</details> : null}
       {unmatched.length ? <details className="field-review"><summary>{unmatched.length} unmatched field{unmatched.length === 1 ? "" : "s"}</summary>{unmatched.map((field, index) => <div key={`${field.name}-${index}`}><strong>{field.label}</strong><span>{field.required ? "Required" : field.type}</span></div>)}</details> : null}
 
@@ -911,6 +953,7 @@ function AutofillWorkspace({
         </div>
         <label className="autofill-toggle"><input type="checkbox" checked={application.autoFillEnabled !== false} onChange={(event) => onApplication("autoFillEnabled", event.target.checked)} />After approval, continue filling newly rendered steps in this application</label>
         <label>Custom answers<textarea value={customAnswersText(application.customAnswers)} onChange={(event) => onApplication("customAnswers", parseCustomAnswers(event.target.value))} placeholder="Question text => Saved answer" /></label>
+        <label>Workday account password (stored locally in Chrome only)<input type="password" value={workdayPassword || ""} onChange={(event) => onWorkdayPassword(event.target.value)} placeholder="Optional common Workday password" /></label>
         <div className="button-row"><button className="primary" onClick={() => onSave("permanent")}>Save permanently</button><button onClick={() => onSave("session")}>Use this session</button></div>
         <div className="profile-data-actions"><button onClick={onExport}>Export JSON</button><label className="file-button">Import JSON<input type="file" accept="application/json,.json" onChange={onImport} /></label><button className="danger-text" onClick={onReset}>Clear application fields</button></div>
         <small>Email, phone, and location come from the selected contact identity: {profile?.identityLabel || "default"}. Address fields come from this autofill profile.</small>
@@ -1075,6 +1118,29 @@ function App() {
   const [autofillSaveState, setAutofillSaveState] = useState("");
   const [autofillAnswers, setAutofillAnswers] = useState({});
   const [autofillAnswerBusy, setAutofillAnswerBusy] = useState("");
+  const [panelSide, setPanelSide] = useState("right");
+  const [workdayPassword, setWorkdayPassword] = useState("");
+
+  useEffect(() => {
+    chrome.storage.local.get(["panelSide", "workdayAccountPassword"]).then((stored) => {
+      if (stored?.panelSide === "left" || stored?.panelSide === "right") setPanelSide(stored.panelSide);
+      if (stored?.workdayAccountPassword) setWorkdayPassword(stored.workdayAccountPassword);
+    }).catch(() => {});
+  }, []);
+
+  function updateWorkdayPassword(value) {
+    setWorkdayPassword(value);
+    chrome.storage.local.set({ workdayAccountPassword: value }).catch(() => {});
+  }
+
+  function togglePanelSide() {
+    const next = panelSide === "left" ? "right" : "left";
+    setPanelSide(next);
+    chrome.storage.local.set({ panelSide: next }).catch(() => {});
+    try {
+      window.parent?.postMessage({ type: "RESUME_PANEL_SIDE", panelSide: next }, "*");
+    } catch (_) {}
+  }
 
   function setError(message, draftId = "") {
     setErrorMessage(String(message || ""));
@@ -1176,7 +1242,6 @@ function App() {
       if (selectWorkspace && result.supported && result.applicationPage) setWorkspace("autofill");
       return result;
     } catch (statusError) {
-      setAutofillStatus(null);
       setAutofillMessage({ type: "error", text: statusError.message });
       return null;
     }
@@ -1198,14 +1263,37 @@ function App() {
     }
   }
 
-  async function fillActiveApplication() {
+  const [autofillOverwritePrompt, setAutofillOverwritePrompt] = useState(false);
+
+  async function fillActiveApplication(overwriteExisting = null) {
+    const hasExisting = (autofillStatus?.fields || []).some((field) => field.matched && field.filled && field.type !== "file");
+    if (overwriteExisting === null && hasExisting) {
+      setAutofillOverwritePrompt(true);
+      return;
+    }
+    setAutofillOverwritePrompt(false);
     setAutofillBusy("fill");
     setAutofillMessage(null);
     try {
-      const result = await send({ type: "AUTOFILL_FILL_ACTIVE", identityId });
-      if (!result?.success && !result?.filledCount) throw new Error(result?.error || "No empty recognized fields could be filled.");
+      const result = await send({ type: "AUTOFILL_FILL_ACTIVE", identityId, overwriteExisting: Boolean(overwriteExisting) });
+      if (!result?.success && !result?.filledCount) throw new Error(result?.error || "No recognized fields could be filled.");
       setAutofillStatus(result.status || autofillStatus);
       setAutofillMessage({ type: "success", text: `Filled ${result.filledCount} field${result.filledCount === 1 ? "" : "s"}. Review the form before submitting.` });
+    } catch (fillError) {
+      setAutofillMessage({ type: "error", text: fillError.message });
+    } finally {
+      setAutofillBusy("");
+    }
+  }
+
+  async function fillSingleField(field) {
+    setAutofillBusy(`field:${field.name || field.label}`);
+    setAutofillMessage(null);
+    try {
+      const result = await send({ type: "AUTOFILL_FILL_SINGLE", identityId, fieldName: field.name || "", fieldLabel: field.label || "", overwriteExisting: true });
+      if (!result?.success) throw new Error(result?.error || `Could not fill "${field.label}".`);
+      setAutofillStatus(result.status || autofillStatus);
+      setAutofillMessage({ type: "success", text: `Filled "${field.label}".` });
     } catch (fillError) {
       setAutofillMessage({ type: "error", text: fillError.message });
     } finally {
@@ -1219,10 +1307,72 @@ function App() {
     try {
       const result = await send({ type: "AUTOFILL_ATTACH_RESUME", draftId: autofillDraftId });
       if (!result?.success) throw new Error(result?.error || "The resume could not be attached.");
-      setAutofillMessage({ type: "success", text: `${result.filename} was attached. Confirm the file name on the application.` });
+      setAutofillMessage({
+        type: "success",
+        text: result?.targetKind === "autofill"
+          ? `${result.filename} uploaded into the Autofill/Parse resume field.`
+          : `${result.filename} was attached. Confirm the file name on the application.`,
+      });
       await refreshAutofillStatus();
     } catch (attachError) {
       setAutofillMessage({ type: "error", text: attachError.message });
+    } finally {
+      setAutofillBusy("");
+    }
+  }
+
+  async function fillWorkdayExperienceFromJson(overwriteExisting = false, onlyIndex = null) {
+    if (!autofillDraftId) return;
+    setAutofillBusy(Number.isInteger(onlyIndex) ? `workday-exp:${onlyIndex}` : "workday-exp");
+    setAutofillMessage(null);
+    try {
+      const result = await send({
+        type: "AUTOFILL_WORKDAY_EXPERIENCE",
+        draftId: autofillDraftId,
+        identityId,
+        overwriteExisting,
+        onlyIndex,
+      });
+      if (!result?.success) throw new Error(result?.error || "Could not fill Workday experience on this step.");
+      setAutofillStatus(result.status || autofillStatus);
+      setAutofillMessage({ type: "success", text: `Filled ${result.filledCount} Workday experience fields from stored Resume JSON.` });
+    } catch (err) {
+      setAutofillMessage({ type: "error", text: err.message });
+    } finally {
+      setAutofillBusy("");
+    }
+  }
+
+  async function fillWorkdayEducationFromJson() {
+    if (!autofillDraftId) return;
+    setAutofillBusy("workday-edu");
+    setAutofillMessage(null);
+    try {
+      const result = await send({
+        type: "AUTOFILL_WORKDAY_EDUCATION",
+        draftId: autofillDraftId,
+        identityId,
+        overwriteExisting: true,
+      });
+      if (!result?.success) throw new Error(result?.error || "Could not fill Workday education on this step.");
+      setAutofillStatus(result.status || autofillStatus);
+      setAutofillMessage({ type: "success", text: `Filled ${result.filledCount} Workday education fields from stored Resume JSON.` });
+    } catch (err) {
+      setAutofillMessage({ type: "error", text: err.message });
+    } finally {
+      setAutofillBusy("");
+    }
+  }
+
+  async function fillWorkdayAuth() {
+    setAutofillBusy("workday-auth");
+    setAutofillMessage(null);
+    try {
+      const result = await send({ type: "AUTOFILL_WORKDAY_AUTH", identityId, password: workdayPassword });
+      if (!result?.success) throw new Error(result?.error || "Could not fill Workday sign-in / account fields.");
+      setAutofillMessage({ type: "success", text: `Filled ${result.filledCount} Workday sign-in / create-account fields.` });
+    } catch (err) {
+      setAutofillMessage({ type: "error", text: err.message });
     } finally {
       setAutofillBusy("");
     }
@@ -1421,7 +1571,15 @@ function App() {
           }
         }).catch(() => {});
       }
-      if (message?.type === "AUTOFILL_ACTIVE_STATUS_CHANGED" && message.status) setAutofillStatus(message.status);
+      if (message?.type === "AUTOFILL_ACTIVE_STATUS_CHANGED" && message.status) {
+        if (document.activeElement?.tagName === "SELECT") return;
+        setAutofillStatus((prev) => {
+          const prevKey = prev ? `${prev.platform}|${prev.filledFields}|${prev.totalFields}|${prev.matchedFields}|${prev.fileFields}` : "";
+          const next = message.status;
+          const nextKey = `${next.platform}|${next.filledFields}|${next.totalFields}|${next.matchedFields}|${next.fileFields}`;
+          return prevKey === nextKey && (prev?.fields?.length || 0) === (next.fields?.length || 0) ? prev : next;
+        });
+      }
     };
     const storageListener = (changes, areaName) => {
       if (areaName !== "local") return;
@@ -2033,9 +2191,20 @@ function App() {
 
   return (
     <main className="panel-shell">
-      <header className="panel-header">
+      <header className="panel-header" style={{ paddingRight: "80px" }}>
         <div className="brand-row"><span className="brand-mark" />Resume Generator</div>
-        <div className={`server-state ${server.queue_paused ? "paused" : ""}`}>{server.queue_paused ? "Queue paused" : "Local"}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          <button
+            type="button"
+            className="secondary"
+            title={`Switch drawer to ${panelSide === "left" ? "right" : "left"} side`}
+            onClick={togglePanelSide}
+            style={{ padding: "2px 7px", fontSize: "11px" }}
+          >
+            Dock: {panelSide === "left" ? "Left" : "Right"}
+          </button>
+          <div className={`server-state ${server.queue_paused ? "paused" : ""}`}>{server.queue_paused ? "Queue paused" : "Local"}</div>
+        </div>
       </header>
 
       <nav className="workspace-tabs" aria-label="Extension workspace">
@@ -2060,9 +2229,17 @@ function App() {
           saveState={autofillSaveState}
           answers={autofillAnswers}
           answerBusy={autofillAnswerBusy}
+          overwritePrompt={autofillOverwritePrompt}
+          onDismissOverwritePrompt={() => setAutofillOverwritePrompt(false)}
+          onFillSingle={fillSingleField}
+          onFillWorkdayExperience={fillWorkdayExperienceFromJson}
+          onFillWorkdayEducation={fillWorkdayEducationFromJson}
+          onFillWorkdayAuth={fillWorkdayAuth}
+          workdayPassword={workdayPassword}
+          onWorkdayPassword={updateWorkdayPassword}
           onIdentity={setIdentityId}
           onRefresh={() => refreshAutofillStatus(identityId, false, true)}
-          onFill={fillActiveApplication}
+          onFill={(overwrite) => fillActiveApplication(overwrite)}
           onAttach={attachResumeToApplication}
           onSelectDraft={setAutofillDraftId}
           onAskQuestion={answerApplicationQuestion}

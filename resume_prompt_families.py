@@ -47,8 +47,10 @@ def _general_role_lens(label: str, body: str) -> str:
 def _general_plan_guidance(stack_focus: str) -> str:
     return (
         f"DO: Map the JD's named {stack_focus} directly into each role's system, workflow, and scope "
-        "inside that employer's own domain (for example, internal enterprise apps at McKinsey and trip-audit systems at Uber). "
-        "DON'T: Treat standard JD tools as unverified or forbidden in scope or career_alignment.gap; "
+        "inside that employer's own domain (for example, internal enterprise apps at McKinsey and trip-audit systems at Uber), "
+        "and follow MEASUREMENT_RULES so 3–4 bullets per editable role use realistic, defensible scale or improvement metrics. "
+        "DON'T: Treat standard JD tools as unverified or forbidden in scope or career_alignment.gap, "
+        "and never write 'provides no verified numeric outcomes' or forbid numeric metrics in scope or assumptions; "
         "reserve career_alignment.gap strictly for missing years of experience, missing degrees, or closed proprietary/company-specific platforms."
     )
 
@@ -56,7 +58,8 @@ def _general_plan_guidance(stack_focus: str) -> str:
 def _general_targeting_guidance() -> str:
     return (
         "Verify that plan keeps each employer's own domain and aligns with the JD's primary clauses. "
-        "Never add standard JD languages, frameworks, databases, caches, or family-relevant tools to excluded_paths or forbid claiming them in bullets. "
+        "Never add standard JD languages, frameworks, databases, caches, or family-relevant tools to excluded_paths or forbid claiming them in bullets, "
+        "and never write 'provides no verified numeric outcomes' or block realistic single-bullet quantification in scope or assumptions. "
         "Reserve excluded_paths for hiring-company product claims, off-lens scope, fabricated metrics, or closed proprietary platforms."
     )
 
@@ -148,17 +151,8 @@ FAMILIES = {
             "EACH BULLET MUST TACKLE A DIFFERENT SOLVED PROBLEM THROUGH THIS LENS. "
             "Never repeat the same mechanism, activity, or contribution across multiple bullets."
         ),
-        plan_guidance=(
-            "DO: Map the JD's named languages, frameworks, databases, caches, and search tools directly into each role's system, workflow, and scope "
-            "inside that employer's own domain (for example, internal enterprise apps at McKinsey and trip-audit systems at Uber). "
-            "DON'T: Treat standard JD languages, frameworks, databases, caches, or search tools as unverified or forbidden in scope or career_alignment.gap; "
-            "reserve career_alignment.gap strictly for missing years of experience, missing degrees, or closed proprietary/company-specific platforms."
-        ),
-        targeting_guidance=(
-            "Verify that plan keeps each employer's own domain and aligns with the JD's primary clauses. "
-            "Never add standard JD languages, frameworks, databases, caches, or search tools to excluded_paths or forbid claiming them in bullets. "
-            "Reserve excluded_paths for hiring-company product claims, unrequested AI/mobile/off-lens scope, fabricated metrics, or closed proprietary platforms."
-        ),
+        plan_guidance=_general_plan_guidance("languages, frameworks, databases, caches, and search tools"),
+        targeting_guidance=_general_targeting_guidance(),
         grounding_rules=_general_grounding_rules("languages, frameworks, databases, caches, search engines, and cloud/CI tools", include_ai=True),
     ),
     "software_qa": PromptFamily(

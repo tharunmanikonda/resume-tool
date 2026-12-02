@@ -35,6 +35,9 @@
       salaryExpectation: [/^salary/i, /^expected\s+salary/i, /^compensation/i, /^desired\s+salary/i, /^pay\s*expect/i],
       noticePeriod: [/^notice\s+period/i, /^availability$/i, /^when\s+can\s+you\s+start/i, /^start\s+date$/i],
       relocationWilling: [/^willing.*relocate/i, /^relocation/i, /^willing.*move/i, /^open\s+to\s+relocation/i],
+      howDidYouHear: [/^how\s+did\s+you\s+hear/i, /^source$/i, /^referral\s*source/i],
+      previousWorker: [/previously\s+worked/i, /worked\s+(for|at).*before/i, /former\s+employee/i],
+      phoneDeviceType: [/phone\s+device\s+type/i, /^device\s+type$/i],
     },
     platformHosts: {
       greenhouse: ["greenhouse.io"],
