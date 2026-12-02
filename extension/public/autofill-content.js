@@ -102,7 +102,9 @@
 
   function fieldSummary(field, userProfile) {
     const match = matcher.matchField(field, userProfile || {});
-    const value = match ? matcher.valueFor(field, userProfile || {}, match.dataField) : "";
+    let value = match ? matcher.valueFor(field, userProfile || {}, match.dataField) : "";
+    const qb = !value && matcher.resolveQuestionBankMatch ? matcher.resolveQuestionBankMatch(field, userProfile || {}) : null;
+    if (!value && qb && field.required) value = qb.value;
     const question = applicationQuestion(field, match);
     return {
       label: field.label,
@@ -110,9 +112,9 @@
       type: field.type,
       required: field.required,
       filled: matcher.filled(field),
-      matched: Boolean(match && value),
-      dataField: match?.dataField || "",
-      confidence: match?.confidence || 0,
+      matched: Boolean((match || qb) && value),
+      dataField: match?.dataField || (qb ? `qb:${qb.key}` : ""),
+      confidence: match?.confidence || (qb ? 0.92 : 0),
       reviewRequired: Boolean(match && config.sensitiveFields.has(match.dataField)),
       fileKind: field.type === "file" ? (/resume|cv/i.test(field.label) ? "resume" : "document") : "",
       multiline: Boolean(field.multiline),
@@ -294,7 +296,83 @@
     return false;
   }
 
-  async function fillField(field, value, overwriteExisting = false) {
+  function triggerPointerClick(target) {
+    if (!target) return;
+    ["pointerdown", "mousedown", "mouseup", "click"].forEach((type) => {
+      target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
+    });
+  }
+
+  async function waitForComboboxOptions(timeoutMs = 320) {
+    const selector = "[role='option'], [role='listbox'] li, [data-automation-id='promptOption'], .select__option, [role='listbox'] [data-value], [role='menu'] [data-value]";
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      const items = matcher.queryDeep(selector).filter((item) => {
+        const style = getComputedStyle(item);
+        return style.display !== "none" && style.visibility !== "hidden" && item.getClientRects().length > 0;
+      });
+      if (items.length > 0) return items;
+      await new Promise((resolve) => setTimeout(resolve, 40));
+    }
+    return [];
+  }
+
+  async function fillComboboxSmart(element, value, synonyms = []) {
+    const rawCandidates = [
+      value,
+      ...(Array.isArray(synonyms) ? synonyms : []),
+      ...(config.dropdownMappings?.[normalized(value)] || []),
+    ].filter(Boolean);
+    const candidates = Array.from(new Set(rawCandidates.map((c) => normalized(c)).filter(Boolean)));
+    if (!candidates.length) return false;
+
+    const toggle = element.tagName === "INPUT"
+      ? (element.closest(".select__control, [data-automation-id*='select' i]") || element.closest("[class*='select']:not([class*='value-container'])"))?.querySelector("button[aria-label*='Toggle' i], button[aria-label*='Open' i], button[aria-haspopup]")
+      : null;
+
+    element.focus();
+    triggerPointerClick(toggle || element);
+    let options = await waitForComboboxOptions(280);
+
+    if (!options.length && element.tagName === "INPUT") {
+      const searchTerms = Array.from(new Set([value, ...(Array.isArray(synonyms) ? synonyms : [])].map((s) => String(s || "").trim()).filter(Boolean)));
+      for (const term of searchTerms.slice(0, 3)) {
+        setNativeValue(element, term);
+        element.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
+        element.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+        options = await waitForComboboxOptions(320);
+        if (options.length) break;
+      }
+    }
+
+    let bestOption = null;
+    let bestScore = 0;
+    for (const item of options) {
+      const optionText = normalized(item.textContent || item.getAttribute("data-value") || "");
+      if (!optionText) continue;
+      for (const cand of candidates) {
+        let score = 0;
+        if (optionText === cand) score = 100;
+        else if (optionText.startsWith(cand) || cand.startsWith(optionText)) score = 85;
+        else if (optionText.includes(cand) || cand.includes(optionText)) score = 70;
+        if (score > bestScore) {
+          bestScore = score;
+          bestOption = item;
+        }
+      }
+    }
+
+    if (!bestOption || bestScore < 70) {
+      element.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      return false;
+    }
+
+    triggerPointerClick(bestOption);
+    bestOption.click();
+    return true;
+  }
+
+  async function fillField(field, value, overwriteExisting = false, synonyms = []) {
     const element = field.element;
     if (!element || !value || (!overwriteExisting && matcher.filled(field))) return false;
 
@@ -307,28 +385,44 @@
         setNativeValue(element, value);
       }
     } else if (field.type === "select") {
-      const target = normalized(value);
-      const option = Array.from(element.options).find((item) => {
-        const candidate = normalized(`${item.value} ${item.textContent}`);
-        return candidate === target || candidate.includes(target) || target.includes(candidate);
-      });
+      const matchedVal = matcher.optionValue ? matcher.optionValue(field, value, synonyms) : "";
+      let option = matchedVal
+        ? Array.from(element.options).find((item) => item.value === matchedVal)
+        : null;
+      if (!option) {
+        const candidates = Array.from(new Set([value, ...(synonyms || [])].map((c) => normalized(c)).filter(Boolean)));
+        option = Array.from(element.options).find((item) => {
+          if (/^(choose|choose an option|select|select one|select a value|select an option|please select|make a selection|not specified|pick|-+\s*select.*-+|-+\s*make a selection\s*-+|--.*--|none selected)$/i.test(String(item.textContent || "").trim())) return false;
+          const candidate = normalized(`${item.value} ${item.textContent}`);
+          return candidates.some((target) => candidate === target || candidate.includes(target) || target.includes(candidate));
+        });
+      }
       if (!option) return false;
       const descriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
       descriptor?.set ? descriptor.set.call(element, option.value) : (element.value = option.value);
       dispatchEvents(element);
     } else if (field.type === "combobox") {
-      return fillCombobox(element, value);
+      const ok = await fillComboboxSmart(element, value, synonyms);
+      if (!ok) return false;
     } else if (field.type === "radio") {
-      const target = normalized(value);
-      const option = matcher.queryDeep("input[type='radio']").find((item) => item.name === element.name && (() => {
-        const candidate = normalized(`${item.value} ${matcher.labelFor(item)}`);
-        return candidate === target || candidate.includes(target) || target.includes(candidate);
-      })());
+      const candidates = Array.from(new Set([value, ...(synonyms || [])].map((c) => normalized(c)).filter(Boolean)));
+      const group = element.closest("[role='radiogroup'], fieldset");
+      const radioPool = element.type === "radio" && element.name
+        ? matcher.queryDeep("input[type='radio']").filter((item) => item.name === element.name)
+        : (group ? Array.from(group.querySelectorAll("[role='radio'], input[type='radio']")) : [element]);
+      const option = radioPool.find((item) => {
+        const candidate = normalized(`${item.getAttribute("data-value") || item.value || ""} ${matcher.labelFor(item)} ${item.textContent || ""}`);
+        return candidates.some((target) => candidate === target || candidate.includes(target) || target.includes(candidate));
+      });
       if (!option) return false;
-      if (!option.checked) option.click();
-      dispatchEvents(option);
+      if (option.getAttribute("role") === "radio") {
+        triggerPointerClick(option);
+      } else {
+        if (!option.checked) option.click();
+        dispatchEvents(option);
+      }
     } else if (field.type === "checkbox") {
-      const desired = ["true", "yes", "1", "checked"].includes(normalized(value));
+      const desired = ["true", "yes", "1", "checked", "i agree", "accept"].includes(normalized(value));
       if (element.checked !== desired) element.click();
       dispatchEvents(element);
     } else {
@@ -340,12 +434,37 @@
     return true;
   }
 
+  const QUESTION_DATA_FIELDS = new Set([
+    "workAuthorization",
+    "sponsorshipRequired",
+    "workAuthExpiration",
+    "j1Visa",
+    "previousWorker",
+    "phoneDeviceType",
+    "relocationWilling",
+    "noticePeriod",
+    "yearsOfExperience",
+    "highestDegree",
+    "veteranStatus",
+    "disabilityStatus",
+    "reasonForLeaving",
+    "currentDate",
+    "howDidYouHear",
+    "salaryExpectation",
+    "startDate",
+    "availability",
+    "gender",
+    "race",
+    "hispanicLatino",
+  ]);
+
   async function fill({
     identityId = "",
     automatic = false,
     approved = false,
     safeOnly = true,
     overwriteExisting = false,
+    mandatoryQuestionsOnly = true,
   } = {}) {
     if (!approved) {
       return {
@@ -365,17 +484,36 @@
       if (automatic && (userEditedElements.has(field.element) || autoFilledElements.has(field.element))) continue;
       if (!overwriteExisting && matcher.filled(field)) continue;
       const match = matcher.matchField(field, userProfile);
-      const value = match ? matcher.valueFor(field, userProfile, match.dataField) : "";
-      if (!match || match.confidence < 0.6 || !value) {
+      let value = match && match.confidence >= 0.6 ? matcher.valueFor(field, userProfile, match.dataField) : "";
+      const qb = matcher.resolveQuestionBankMatch ? matcher.resolveQuestionBankMatch(field, userProfile) : null;
+      const synonyms = qb?.synonyms || [];
+      const isQuestion = Boolean(
+        (!match && qb)
+        || (match && (QUESTION_DATA_FIELDS.has(match.dataField) || match.dataField.startsWith("custom:")))
+      );
+      if (mandatoryQuestionsOnly && isQuestion && !field.required) {
         skippedCount += 1;
         continue;
       }
-      if (safeOnly && config.sensitiveFields.has(match.dataField)) {
+      let qbSensitive = false;
+      if (!value && qb) {
+        value = qb.value;
+        qbSensitive = ["eeo_gender", "eeo_hispanic_latino", "eeo_race_ethnicity", "eeo_veteran", "eeo_disability"].includes(qb.key);
+      }
+      if (!value) {
+        skippedCount += 1;
+        continue;
+      }
+      if (match && safeOnly && config.sensitiveFields.has(match.dataField)) {
+        skippedCount += 1;
+        continue;
+      }
+      if (safeOnly && qbSensitive) {
         skippedCount += 1;
         continue;
       }
       try {
-        if (await fillField(field, value, overwriteExisting)) {
+        if (await fillField(field, value, overwriteExisting, synonyms)) {
           autoFilledElements.add(field.element);
           filledCount += 1;
         } else {
@@ -666,9 +804,28 @@
 
   async function fillWorkdayAuth({ email = "", password = "" } = {}) {
     let filledCount = 0;
-    const emailInputs = Array.from(document.querySelectorAll(
-      "input[type='email'], input[data-automation-id='email'], input[data-automation-id*='email' i], input[aria-label*='email' i], input[autocomplete='email'], input[autocomplete='username'], input[name*='email' i], input[id*='email' i]"
-    )).filter((el) => !el.disabled && !el.readOnly);
+    const isHoneypot = (el) => /robots|human|honeypot/i.test(
+      `${matcher.labelFor(el)} ${el.getAttribute("aria-label") || ""} ${el.name || ""} ${el.id || ""}`
+    );
+    const emailSelectors = [
+      "input#primary-email-0",
+      "input[name='primary-email']",
+      "input#email[name='css_loginName']",
+      "input[data-automation-id='email']",
+      "input[data-automation-id*='email' i]",
+      "input[type='email']",
+      "input[aria-label*='email' i]",
+      "input[placeholder*='email' i]",
+      "input[autocomplete='email']",
+      "input[autocomplete='username']",
+      "input[name*='email' i]",
+      "input[id*='email' i]",
+      "input[id*='Login']",
+      "input[name*='Login']",
+      "input[id*='userName']",
+    ].join(", ");
+    const emailInputs = Array.from(document.querySelectorAll(emailSelectors))
+      .filter((el) => !el.disabled && !el.readOnly && !isHoneypot(el));
     for (const el of emailInputs) {
       if (email) {
         setNativeValue(el, email);
@@ -676,21 +833,35 @@
       }
     }
     const passwordInputs = Array.from(document.querySelectorAll(
-      "input[type='password'], input[data-automation-id='password'], input[data-automation-id='verifyPassword']"
-    )).filter((el) => !el.disabled && !el.readOnly);
+      "input[type='password'], input[data-automation-id='password'], input[data-automation-id='verifyPassword'], input[id*='Password'], input[name*='Password']"
+    )).filter((el) => !el.disabled && !el.readOnly && !isHoneypot(el));
+    if (passwordInputs.length && !password) {
+      return { success: filledCount > 0, filledCount, needsPassword: true };
+    }
     for (const el of passwordInputs) {
       if (password) {
         setNativeValue(el, password);
         filledCount += 1;
       }
     }
-    const consentBox = document.querySelector(
-      "input[type='checkbox'][data-automation-id*='createAccount' i], input[type='checkbox'][data-automation-id*='agreement' i], input[type='checkbox'][data-automation-id*='consent' i]"
-    );
-    if (consentBox && !consentBox.checked) {
-      consentBox.click();
+    const consentSelectors = [
+      "input#accept_gdpr[type='checkbox']",
+      "input#legal-disclaimer-checkbox[type='checkbox']",
+      "input[type='checkbox'][data-automation-id*='createAccount' i]",
+      "input[type='checkbox'][data-automation-id*='agreement' i]",
+      "input[type='checkbox'][data-automation-id*='consent' i]",
+    ].join(", ");
+    for (const consentBox of document.querySelectorAll(consentSelectors)) {
+      if (!consentBox.disabled && !consentBox.checked) {
+        consentBox.click();
+        if (!consentBox.checked) {
+          const lbl = consentBox.id ? document.querySelector(`label[for="${CSS.escape(consentBox.id)}"]`) : null;
+          lbl?.click();
+        }
+        filledCount += 1;
+      }
     }
-    if (!filledCount) return { success: false, filledCount: 0, error: "No Workday email or password fields found on this page." };
+    if (!filledCount) return { success: false, filledCount: 0, error: "No sign-in or email gate fields found on this page." };
     return { success: true, filledCount };
   }
 
@@ -714,6 +885,90 @@
   function scheduleScan(delay = 450) {
     clearTimeout(scanTimer);
     scanTimer = setTimeout(() => maybeAutoFill().catch(() => {}), delay);
+  }
+
+  function detectPageStep(allFields) {
+    const bodyText = String(document.body?.innerText || "").slice(0, 6000).toLowerCase();
+    const hasPw = document.querySelectorAll("input[type='password']").length;
+    if (hasPw >= 2 || /create\s+account/i.test(bodyText) && hasPw >= 1) return "create_account";
+    if (hasPw === 1) return "sign_in";
+    if (/\/apply\/email\b/i.test(location.href) || (allFields.length <= 3 && allFields.some((f) => f.type === "text" && /email/i.test(f.label)))) return "email_gate";
+    if (/verification\s+code|security\s+code|one[- ]time\s+passcode/i.test(bodyText)) return "otp";
+    if (document.querySelector("[data-automation-id='workExperience-section'], [data-automation-id='education-section']") || /\bwork experience\b.*\beducation\b/is.test(bodyText)) return "my_experience";
+    if (/autofill with resume/i.test(bodyText) && allFields.some((f) => f.type === "file")) return "resume_autofill";
+    if (/\bmy information\b/i.test(bodyText)) return "my_information";
+    if (/\bvoluntary disclosures\b|\bself[- ]identify\b/i.test(bodyText)) return "voluntary_disclosures";
+    if (/\breview\b/i.test(document.querySelector("h1, h2")?.textContent || "")) return "review";
+    if (/\bapplication questions\b/i.test(bodyText)) return "application_questions";
+    return "application";
+  }
+
+  function detectCaptchaPresent() {
+    return Boolean(document.querySelector(
+      "div#h-captcha, div.h-captcha, div.grecaptcha-badge, iframe[src*='recaptcha' i], iframe[src*='hcaptcha' i], [class*='cf-turnstile' i]"
+    ));
+  }
+
+  async function getPageState({ identityId = "", mandatoryOnly = true } = {}) {
+    const { allFields, userProfile } = await scan({ identityId, announce: false });
+    const isHoneypot = (f) => /robots|human|honeypot/i.test(`${f.label} ${f.name}`);
+    const screeningQuestions = [];
+    const fileFields = [];
+    for (let i = 0; i < allFields.length; i += 1) {
+      const f = allFields[i];
+      if (isHoneypot(f)) continue;
+      if (f.type === "file") {
+        fileFields.push({
+          id: f.name || `file_${i}`,
+          label: f.label,
+          isAutofillUpload: /autofill|parse|import.*resume/i.test(`${f.label} ${f.fileContext || ""} ${f.name}`),
+        });
+        continue;
+      }
+      const filled = matcher.filled(f);
+      if (!filled && (!mandatoryOnly || f.required)) {
+        screeningQuestions.push({
+          id: f.name || stableQuestionId(`${f.label}|${i}`),
+          label: f.label,
+          type: f.type,
+          required: Boolean(f.required),
+          options: (f.options || []).map((o) => o.label).filter(Boolean).slice(0, 40),
+        });
+      }
+    }
+    return {
+      success: true,
+      platform: matcher.detectPlatform(),
+      url: location.href,
+      title: document.title,
+      step: detectPageStep(allFields),
+      captchaPresent: detectCaptchaPresent(),
+      hasProfile: Boolean(userProfile),
+      fileFields,
+      screeningQuestions,
+    };
+  }
+
+  async function fillAnswers({ answers = [], overwriteExisting = false } = {}) {
+    const allFields = matcher.fields();
+    let filledCount = 0;
+    const errors = [];
+    for (const ans of answers) {
+      const val = String(ans?.value ?? "").trim();
+      if (!val) continue;
+      const target = allFields.find((f, i) => {
+        const fid = f.name || stableQuestionId(`${f.label}|${i}`);
+        return (ans.id && fid === ans.id) || (ans.label && normalized(f.label) === normalized(ans.label));
+      });
+      if (!target) continue;
+      try {
+        if (await fillField(target, val, overwriteExisting, ans.synonyms || [])) filledCount += 1;
+      } catch (err) {
+        errors.push(`${target.label}: ${err.message}`);
+      }
+    }
+    await scan({ announce: true });
+    return { success: filledCount > 0, filledCount, errors };
   }
 
   function handleMessage(message, _sender, sendResponse) {
@@ -747,6 +1002,8 @@
     if (message?.type === "AUTOFILL_FILL_WORKDAY_EXPERIENCE") operation = fillWorkdayExperience(message);
     if (message?.type === "AUTOFILL_FILL_WORKDAY_EDUCATION") operation = fillWorkdayEducation(message);
     if (message?.type === "AUTOFILL_FILL_WORKDAY_AUTH") operation = fillWorkdayAuth(message);
+    if (message?.type === "AUTOFILL_GET_PAGE_STATE") operation = getPageState({ identityId: message.identityId });
+    if (message?.type === "AUTOFILL_FILL_ANSWERS") operation = fillAnswers({ answers: message.answers, overwriteExisting: Boolean(message.overwriteExisting) });
     if (!operation) return false;
     operation.then(sendResponse).catch((error) => sendResponse({ success: false, error: error.message }));
     return true;

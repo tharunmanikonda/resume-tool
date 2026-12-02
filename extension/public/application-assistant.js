@@ -661,14 +661,17 @@
 
     const workdayActions = document.createElement("div");
     workdayActions.className = "workday-actions";
-    if (currentStatus.platform === "workday") {
-      const wdAuthBtn = button(busy ? "Working..." : "Fill Workday Sign-In / Account", "workday-btn", triggerWorkdayAuth);
+    if (["workday", "icims", "oracle", "successfactors", "avature"].includes(currentStatus.platform)) {
+      const wdAuthBtn = button(busy ? "Working..." : "Fill Sign-In / Email Gate", "workday-btn", triggerWorkdayAuth);
       wdAuthBtn.disabled = busy;
+      workdayActions.append(wdAuthBtn);
+    }
+    if (currentStatus.platform === "workday") {
       const wdExpBtn = button(busy ? "Working..." : "Fill Workday Experience (JSON)", "workday-btn", triggerWorkdayExperience);
       wdExpBtn.disabled = busy || !selectedResumeId;
       const wdEduBtn = button(busy ? "Working..." : "Fill Workday Education (JSON)", "workday-btn", triggerWorkdayEducation);
       wdEduBtn.disabled = busy || !selectedResumeId;
-      workdayActions.append(wdAuthBtn, wdExpBtn, wdEduBtn);
+      workdayActions.append(wdExpBtn, wdEduBtn);
     }
 
     const attachment = document.createElement("div");

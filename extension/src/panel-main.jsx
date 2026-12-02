@@ -891,11 +891,13 @@ function AutofillWorkspace({
         <button className="primary" disabled={!status?.supported || !status?.applicationPage || busy !== ""} onClick={() => onFill(null)}>{busy === "fill" ? "Filling..." : "Fill all"}</button>
         <label>Resume generated in the last 24 hours<select aria-label="Resume to attach and answer with" value={selectedDraftId} onChange={(event) => onSelectDraft(event.target.value)}><option value="">{recentResumes.length ? "Select generated resume" : "No current PDF available"}</option>{recentResumes.map((item) => <option key={item.id} value={item.id}>{item.company_name} - {item.role_title} - {generatedAgo(item.pdf_generated_at)}</option>)}</select></label>
         <button disabled={!selectedDraftId || !status?.fileFields || busy !== ""} onClick={onAttach}>{busy === "attach" ? "Attaching..." : "Attach resume"}</button>
+        {["workday", "icims", "oracle", "successfactors", "avature"].includes(status?.platform) ? (
+          <button disabled={busy !== ""} onClick={onFillWorkdayAuth}>
+            {busy === "workday-auth" ? "Filling..." : "Fill Sign-In / Email Gate"}
+          </button>
+        ) : null}
         {status?.platform === "workday" ? (
           <>
-            <button disabled={busy !== ""} onClick={onFillWorkdayAuth}>
-              {busy === "workday-auth" ? "Filling..." : "Fill Workday Sign-In / Create Account"}
-            </button>
             <button disabled={!selectedDraftId || busy !== ""} onClick={() => onFillWorkdayExperience(true, null)}>
               {busy === "workday-exp" ? "Filling..." : "Fill All Workday Experience (JSON)"}
             </button>

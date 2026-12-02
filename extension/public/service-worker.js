@@ -755,7 +755,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           type: "AUTOFILL_FILL_FRAME",
           identityId: message.identityId || "",
           approved: true,
-          safeOnly: true,
+          safeOnly: Boolean(message.safeOnly),
           overwriteExisting: Boolean(message.overwriteExisting),
         });
         const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
@@ -837,6 +837,38 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message?.type === "AUTOFILL_GET_PAGE_STATE") {
+    activeWebTab()
+      .then(async (tab) => {
+        const responses = await sendToAutofillFrames(tab, {
+          type: "AUTOFILL_GET_PAGE_STATE",
+          identityId: message.identityId || "",
+        });
+        const primary = responses.find((r) => r?.success && (r.screeningQuestions?.length || r.fileFields?.length || r.step !== "application")) || responses.find((r) => r?.success);
+        return primary || { success: false, error: "Could not inspect page state." };
+      })
+      .then(sendResponse)
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+
+  if (message?.type === "AUTOFILL_FILL_ANSWERS") {
+    activeWebTab()
+      .then(async (tab) => {
+        const responses = await sendToAutofillFrames(tab, {
+          type: "AUTOFILL_FILL_ANSWERS",
+          answers: message.answers || [],
+          overwriteExisting: Boolean(message.overwriteExisting),
+        });
+        const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
+        const status = await refreshAutofillStatusForTab(tab, { identityId: message.identityId || "" });
+        return { success: filledCount > 0, filledCount, status };
+      })
+      .then(sendResponse)
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
+
   if (message?.type === "AUTOFILL_WORKDAY_AUTH") {
     activeWebTab()
       .then(async (tab) => {
@@ -848,13 +880,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         const email = profileData?.profile?.email || profileData?.email || "";
         const password = message.password || stored?.workdayAccountPassword || "";
         if (!email) throw new Error("No email found on the selected contact identity.");
-        if (!password) throw new Error("Set your Workday password in Autofill Profile or Extension Settings first.");
         const responses = await sendToAutofillFrames(tab, {
           type: "AUTOFILL_FILL_WORKDAY_AUTH",
           email,
           password,
         });
         const filledCount = responses.reduce((sum, item) => sum + Number(item.filledCount || 0), 0);
+        const needPassword = responses.some((r) => r.needsPassword);
+        if (!filledCount && needPassword && !password) {
+          throw new Error("Set your Workday/ATS password in Autofill Profile or Extension Settings first.");
+        }
         return { success: filledCount > 0, filledCount, error: responses.find((r) => r.error)?.error };
       })
       .then(sendResponse)

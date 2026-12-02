@@ -12128,6 +12128,30 @@ def extension_status():
     })
 
 
+@app.route("/api/extension/question-bank", methods=["GET"])
+def extension_question_bank():
+    """Return the canonical ATS screening question bank merged with profile preferences."""
+    bank_path = Path(__file__).resolve().parent / "config" / "ats_question_bank.json"
+    bank = json.loads(bank_path.read_text(encoding="utf-8")) if bank_path.exists() else {"questions": []}
+    identity_id = str(request.args.get("identity_id", "")).strip()
+    profile_data = autofill_profile_data(identity_id)
+    questions = []
+    for item in bank.get("questions", []):
+        entry = dict(item)
+        pf = entry.get("profile_field")
+        if pf and str(profile_data.get(pf, "")).strip():
+            entry["resolved_answer"] = str(profile_data[pf]).strip()
+        else:
+            entry["resolved_answer"] = entry.get("default_answer", "")
+        questions.append(entry)
+    return jsonify({
+        "success": True,
+        "version": bank.get("version", 1),
+        "questions": questions,
+        "custom_answers": profile_data.get("customAnswers") or {},
+    })
+
+
 @app.route("/api/extension/autofill-profile", methods=["GET", "POST"])
 def extension_autofill_profile():
     """Return or update the application profile used by ATS content scripts."""
@@ -13537,14 +13561,75 @@ def coordinate_jd_writing_review(review_base, draft, write, progress, state, not
         roles, draft, categories, source_measurements="selected_story_sources" in review_base),
         review_prompt, review_inputs)
     patch, review = jd_experiment.decode_review_response(raw, saved, draft)
+    application_status = "locally_validated"
     if patch['changes']:
         revised, errors, notes = write({"previous_draft": draft, "review_patch": patch})
         if errors:
-            raise ValueError("Reviewer replacements failed local validation: " + " | ".join(errors[:4]))
-        draft = revised
+            bullet_changes = [c for c in patch['changes'] if c.get('target') == 'bullet']
+            failed_changes = [
+                c for c in bullet_changes
+                if any(f"{c.get('role_key')} {c.get('bullet_number')}" in err for err in errors)
+            ] or bullet_changes
+            if failed_changes:
+                failed_bundle = []
+                for c in failed_changes:
+                    rk, bn = c.get('role_key', ''), int(c.get('bullet_number', 0) or 0)
+                    orig_bullets = draft.get('experience', {}).get(rk, {}).get('bullets', [])
+                    orig_arch = orig_bullets[bn - 1].get('archetype', 'mechanism_led') if 1 <= bn <= len(orig_bullets) else 'mechanism_led'
+                    matching_errs = [e for e in errors if f"{rk} {bn}" in e] or errors[:2]
+                    failed_bundle.append({
+                        "role_key": rk,
+                        "bullet_number": bn,
+                        "archetype": orig_arch,
+                        "failed_text": c.get('replacement', {}).get('text', ''),
+                        "error": " | ".join(matching_errs),
+                    })
+                repair_schema = {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "properties": {
+                        "bullets": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": False,
+                                "properties": {
+                                    "role_key": {"type": "string"},
+                                    "bullet_number": {"type": "integer"},
+                                    "text": {"type": "string"},
+                                },
+                                "required": ["role_key", "bullet_number", "text"],
+                            },
+                        },
+                    },
+                    "required": ["bullets"],
+                }
+                repair_prompt = (
+                    "Fix ONLY the failed_bullets below. Keep each bullet's exact role_key, bullet_number, and archetype "
+                    "(outcome_led = lead with metric/impact; mechanism_led = lead with architecture/design; "
+                    "resilience_led = lead with eliminating failure/validation gap). "
+                    "Write one finished declarative sentence of 25-30 words with zero questions (?) or [placeholder] brackets, preserving original verified numbers."
+                )
+                repaired = _jd_experiment_call("review", repair_schema, repair_prompt, {"failed_bullets": failed_bundle})
+                repaired_map = {
+                    (str(item.get("role_key", "")), int(item.get("bullet_number", 0) or 0)): str(item.get("text", "")).strip()
+                    for item in (repaired or {}).get("bullets", [])
+                    if str(item.get("text", "")).strip()
+                }
+                if repaired_map:
+                    for c in patch['changes']:
+                        key = (str(c.get('role_key', '')), int(c.get('bullet_number', 0) or 0))
+                        if c.get('target') == 'bullet' and key in repaired_map:
+                            c['replacement']['text'] = repaired_map[key]
+                    revised, errors, notes = write({"previous_draft": draft, "review_patch": patch})
+        if errors:
+            application_status = "skipped_invalid_patch"
+            patch = {**patch, "skipped_errors": errors[:4]}
+        elif patch['changes']:
+            draft = revised
     state["review_rounds"] = [{"findings": review['findings'], 'applied_findings': review['applied_findings'],
                               'contract': 'typed_ids_v1', 'snapshot_id': saved['snapshot_id'],
-                              "patch": copy.deepcopy(patch), "application": "locally_validated"}]
+                              "patch": copy.deepcopy(patch), "application": application_status}]
     state["draft"] = copy.deepcopy(draft)
     progress("jd_review")
     return draft, review, notes

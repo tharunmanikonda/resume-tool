@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "description": "Canonical default answers for common ATS screening questions across Workday, Greenhouse, Lever, Ashby, iCIMS, Oracle, Taleo, and SuccessFactors.",
+  "questions": [
+    {
+      "key": "work_authorized_us",
+      "category": "work_authorization",
+      "patterns": ["legally authorized to work", "authorized to work in the united states", "right to work", "eligible to work"],
+      "default_answer": "Yes",
+      "profile_field": "workAuthorization",
+      "synonyms": ["Yes", "I am authorized", "True"]
+    },
+    {
+      "key": "require_sponsorship",
+      "category": "work_authorization",
+      "patterns": ["require sponsorship", "visa sponsorship", "future sponsorship", "require immigration sponsorship", "h-1b"],
+      "default_answer": "No",
+      "profile_field": "sponsorshipRequired",
+      "synonyms": ["No", "I do not require sponsorship"]
+    },
+    {
+      "key": "age_18_plus",
+      "category": "legal",
+      "patterns": ["at least 18 years", "18 years of age", "over 18", "legally of working age"],
+      "default_answer": "Yes",
+      "synonyms": ["Yes"]
+    },
+    {
+      "key": "previously_worked_here",
+      "category": "company_relationship",
+      "patterns": ["previously worked for", "worked for this company before", "former employee", "previously employed", "ever worked for"],
+      "default_answer": "No",
+      "synonyms": ["No", "I have not"]
+    },
+    {
+      "key": "referred_by_employee",
+      "category": "company_relationship",
+      "patterns": ["referred by a current employee", "employee referral", "know anyone working"],
+      "default_answer": "No",
+      "synonyms": ["No"]
+    },
+    {
+      "key": "relatives_at_company",
+      "category": "company_relationship",
+      "patterns": ["relative", "family member", "related to anyone"],
+      "default_answer": "No",
+      "synonyms": ["No"]
+    },
+    {
+      "key": "non_compete_restriction",
+      "category": "compliance",
+      "patterns": ["non-compete", "noncompete", "non-solicitation", "employment restriction", "bound by any agreement"],
+      "default_answer": "No",
+      "synonyms": ["No"]
+    },
+    {
+      "key": "background_check_consent",
+      "category": "compliance",
+      "patterns": ["background check", "drug screen", "drug test", "pre-employment screening"],
+      "default_answer": "Yes",
+      "synonyms": ["Yes", "I agree"]
+    },
+    {
+      "key": "security_clearance",
+      "category": "compliance",
+      "patterns": ["security clearance", "active clearance", "secret clearance", "ts/sci"],
+      "default_answer": "No",
+      "synonyms": ["No", "None"]
+    },
+    {
+      "key": "government_conflict",
+      "category": "compliance",
+      "patterns": ["government official", "former government employee", "conflict of interest", "public sector official"],
+      "default_answer": "No",
+      "synonyms": ["No"]
+    },
+    {
+      "key": "how_did_you_hear",
+      "category": "source",
+      "patterns": ["how did you hear", "where did you find", "referral source", "source"],
+      "default_answer": "LinkedIn",
+      "synonyms": ["LinkedIn", "Job Board", "Company Website", "Online Job Board", "Career Site", "Social Media"]
+    },
+    {
+      "key": "phone_device_type",
+      "category": "contact",
+      "patterns": ["phone device type", "device type"],
+      "default_answer": "Mobile",
+      "profile_field": "phoneDeviceType",
+      "synonyms": ["Mobile", "Cell", "Cellular", "Smartphone"]
+    },
+    {
+      "key": "country_phone_code",
+      "category": "contact",
+      "patterns": ["country phone code", "country code", "dialing code"],
+      "default_answer": "United States of America (+1)",
+      "synonyms": ["United States of America (+1)", "United States (+1)", "US (+1)", "+1"]
+    },
+    {
+      "key": "eeo_pronouns",
+      "category": "voluntary_disclosures",
+      "patterns": ["pronouns", "preferred pronouns"],
+      "default_answer": "Decline to self-identify",
+      "synonyms": ["Decline to self-identify", "Prefer not to say", "Decline", "Do not wish to provide"]
+    },
+    {
+      "key": "willing_to_relocate",
+      "category": "logistics",
+      "patterns": ["willing to relocate", "open to relocation", "relocation"],
+      "default_answer": "Yes",
+      "profile_field": "relocationWilling",
+      "synonyms": ["Yes"]
+    },
+    {
+      "key": "onsite_hybrid_commute",
+      "category": "logistics",
+      "patterns": ["comfortable working from", "onsite", "on-site", "hybrid", "commute to"],
+      "default_answer": "Yes",
+      "synonyms": ["Yes"]
+    },
+    {
+      "key": "notice_period",
+      "category": "logistics",
+      "patterns": ["notice period", "when can you start", "earliest start date", "availability to start"],
+      "default_answer": "2 weeks",
+      "profile_field": "noticePeriod",
+      "synonyms": ["2 weeks", "Two weeks", "Immediate", "Immediately"]
+    },
+    {
+      "key": "years_experience",
+      "category": "experience",
+      "patterns": ["how many years of experience", "years of total", "years of relevant experience", "years of software"],
+      "default_answer": "4+",
+      "profile_field": "yearsOfExperience",
+      "synonyms": ["3-5 years", "4+ years", "3+ years", "4"]
+    },
+    {
+      "key": "highest_education",
+      "category": "education",
+      "patterns": ["highest level of education", "highest degree", "academic qualification"],
+      "default_answer": "Master's Degree",
+      "profile_field": "highestDegree",
+      "synonyms": ["Master", "Masters", "Master's Degree", "MS", "Graduate"]
+    },
+    {
+      "key": "eeo_gender",
+      "category": "voluntary_disclosures",
+      "patterns": ["gender", "sex"],
+      "default_answer": "Decline to self-identify",
+      "synonyms": ["Decline", "Prefer not to say", "I do not wish to answer", "Decline to self identify"]
+    },
+    {
+      "key": "eeo_hispanic_latino",
+      "category": "voluntary_disclosures",
+      "patterns": ["hispanic", "latino"],
+      "default_answer": "Decline to self-identify",
+      "synonyms": ["Decline", "Prefer not to say", "I do not wish to answer", "No"]
+    },
+    {
+      "key": "eeo_race_ethnicity",
+      "category": "voluntary_disclosures",
+      "patterns": ["race", "ethnicity"],
+      "default_answer": "Decline to self-identify",
+      "synonyms": ["Decline", "Prefer not to say", "I do not wish to answer"]
+    },
+    {
+      "key": "eeo_veteran",
+      "category": "voluntary_disclosures",
+      "patterns": ["veteran", "protected veteran", "vevraa"],
+      "default_answer": "I am not a protected veteran",
+      "profile_field": "veteranStatus",
+      "synonyms": [
+        "I am not a protected veteran",
+        "No, I am not a protected veteran",
+        "Not a Veteran",
+        "Not a protected veteran",
+        "No",
+        "Decline",
+        "I do not wish to self-identify",
+        "I choose not to self-identify",
+        "I don't wish to answer"
+      ]
+    },
+    {
+      "key": "eeo_disability",
+      "category": "voluntary_disclosures",
+      "patterns": ["disability", "voluntary self-identification of disability"],
+      "default_answer": "I do not want to answer",
+      "profile_field": "disabilityStatus",
+      "synonyms": [
+        "I do not want to answer",
+        "I do not wish to answer",
+        "No, I do not have a disability",
+        "No, I don't have a disability",
+        "No, I do not have a disability and have not had one in the past",
+        "No",
+        "Decline",
+        "Decline to self-identify"
+      ]
+    },
+    {
+      "key": "reason_for_leaving",
+      "category": "experience",
+      "patterns": ["reason for leaving", "why are you leaving", "why did you leave", "reason for separation"],
+      "default_answer": "Seeking career growth and new technical challenges",
+      "profile_field": "reasonForLeaving",
+      "synonyms": ["Seeking career growth", "Career advancement", "New opportunity", "End of contract"]
+    },
+    {
+      "key": "signature_full_name",
+      "category": "attestation",
+      "patterns": ["type your full name", "electronic signature", "applicant signature", "signed by", "signature", "your full name"],
+      "default_answer": "{{fullName}}",
+      "profile_field": "fullName",
+      "synonyms": []
+    },
+    {
+      "key": "current_date",
+      "category": "attestation",
+      "patterns": ["today's date", "todays date", "current date", "date signed", "signature date", "application date"],
+      "default_answer": "{{today}}",
+      "profile_field": "currentDate",
+      "synonyms": []
+    },
+    {
+      "key": "profile_submit_consent",
+      "category": "attestation",
+      "patterns": ["i certify", "i attest", "i acknowledge", "i agree", "terms and conditions", "privacy policy", "submit profile", "declare that the information", "confirm that all information"],
+      "default_answer": "Yes",
+      "synonyms": ["Yes", "True", "Checked", "I agree", "Accept"]
+    }
+  ]
+}

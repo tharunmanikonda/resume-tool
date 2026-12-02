@@ -50,7 +50,7 @@
       smartrecruiters: ["smartrecruiters.com"],
       jobvite: ["jobvite.com"],
       avature: ["avature.net"],
-      successfactors: ["successfactors.com"],
+      successfactors: ["successfactors.com", "successfactors.eu", "sapsf.com", "sapsf.eu"],
       phenom: ["phenompeople.com", "phenom.com"],
       google: ["careers.google.com"],
     },
