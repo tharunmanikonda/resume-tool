@@ -1038,7 +1038,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sendResponse({ success: false, error: "This draft does not have a valid LinkedIn job URL." });
       return false;
     }
-    chrome.tabs.create({ url: jobUrl, active: false })
+    chrome.tabs.create({ url: jobUrl, active: Boolean(message.active) })
       .then(() => sendResponse({ success: true }))
       .catch((error) => sendResponse({ success: false, error: error.message }));
     return true;
@@ -1055,7 +1055,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sendResponse({ success: false, error: "This draft does not have a valid supported job URL." });
       return false;
     }
-    chrome.tabs.create({ url: jobUrl, active: false })
+    chrome.tabs.create({ url: jobUrl, active: Boolean(message.active) })
       .then(() => sendResponse({ success: true }))
       .catch((error) => sendResponse({ success: false, error: error.message }));
     return true;

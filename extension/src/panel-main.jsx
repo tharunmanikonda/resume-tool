@@ -2357,7 +2357,7 @@ function App() {
                   </button>
                   <div className="draft-tray-actions">
                     {item.source_metadata?.apply_url ? (
-                      <button className="draft-job-link" title={`Open ${ats || "ATS"} application`} onClick={() => send({ type: "OPEN_EXTERNAL_JOB", url: item.source_metadata.apply_url, source: "career_page" })}>{ats || "ATS"}</button>
+                      <button className="draft-job-link" title={`Open ${ats || "ATS"} application`} onClick={() => send({ type: "OPEN_SOURCE_JOB", url: item.source_metadata.apply_url, source: "career_page", active: true })}>{ats || "ATS"}</button>
                     ) : item.canonical_url ? (
                       <button className="draft-job-link" title={`Open ${item.role_title || "job"} on ${sourceLabel(item)} in a new tab`} onClick={() => openSourceJob(item)}>{sourceLabel(item)}</button>
                     ) : <span />}
