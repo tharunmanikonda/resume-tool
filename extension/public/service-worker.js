@@ -1099,6 +1099,290 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  function detectAtsFromUrl(rawUrl) {
+    const url = String(rawUrl || "").toLowerCase();
+    if (!url) return "";
+    if (/myworkdayjobs\.com|myworkdaysite\.com|workday\.com|\bworkday\b/.test(url)) return "workday";
+    if (/greenhouse\.io|\bgreenhouse\b|\bgrnhse\b/.test(url)) return "greenhouse";
+    if (/lever\.co|\blever\b/.test(url)) return "lever";
+    if (/ashbyhq\.com|ashby\.com|\bashby\b/.test(url)) return "ashby";
+    if (/icims\.com|\bicims\b/.test(url)) return "icims";
+    if (/oraclecloud\.com|\boracle\b/.test(url)) return "oracle";
+    if (/taleo\.net|\btaleo\b/.test(url)) return "taleo";
+    if (/successfactors\.(com|eu)|sapsf\.(com|eu)|\bsuccessfactors\b/.test(url)) return "successfactors";
+    if (/smartrecruiters\.com|\bsmartrecruiters\b/.test(url)) return "smartrecruiters";
+    if (/jobvite\.com|\bjobvite\b/.test(url)) return "jobvite";
+    if (/avature\.net|\bavature\b/.test(url)) return "avature";
+    if (/phenompeople\.com|phenom\.com|\bphenom\b/.test(url)) return "phenom";
+    if (/higherme\.com|\bhigherme\b/.test(url)) return "higherme";
+    return /^https?:/.test(url) ? "career_site" : "";
+  }
+
+  async function resolveHiringCafeAts(tabId) {
+    const logs = [];
+    let capturedUrl = "";
+    let spawnedTabId = null;
+    const isExternal = (u) => {
+      if (!u || !/^https?:/i.test(u)) return false;
+      try {
+        const host = new URL(u).hostname.toLowerCase();
+        return !["hiring.cafe", "www.hiring.cafe", "hiringcafe.com", "www.hiringcafe.com"].includes(host);
+      } catch (_) {
+        return false;
+      }
+    };
+    const onCreated = (tab) => {
+      if (tab.openerTabId !== tabId) return;
+      spawnedTabId = tab.id;
+      const candidate = tab.pendingUrl || tab.url || "";
+      logs.push(`tab.onCreated:${candidate}`);
+      if (isExternal(candidate)) capturedUrl = candidate;
+      chrome.tabs.remove(tab.id).catch(() => {});
+    };
+    const onUpdated = (updatedTabId, info, tab) => {
+      if (updatedTabId !== spawnedTabId && tab?.openerTabId !== tabId) return;
+      const candidate = info.url || tab?.pendingUrl || tab?.url || "";
+      if (candidate) logs.push(`tab.onUpdated:${candidate}`);
+      if (isExternal(candidate)) {
+        capturedUrl = candidate;
+        chrome.tabs.remove(updatedTabId).catch(() => {});
+      }
+    };
+    const onBeforeNav = (details) => {
+      if (details.tabId === spawnedTabId && details.frameId === 0) {
+        logs.push(`webNav:${details.url}`);
+        if (isExternal(details.url)) {
+          capturedUrl = details.url;
+          chrome.tabs.remove(details.tabId).catch(() => {});
+        }
+      }
+    };
+    chrome.tabs.onCreated.addListener(onCreated);
+    chrome.tabs.onUpdated.addListener(onUpdated);
+    chrome.webNavigation.onBeforeNavigate.addListener(onBeforeNav);
+    try {
+      const results = await chrome.scripting.executeScript({
+        target: { tabId },
+        world: "MAIN",
+        func: async () => {
+          const stepLogs = [];
+          let foundUrl = "";
+          let foundPrefix = "";
+          const isExternalUrl = (u) => {
+            if (!u || !/^https?:/i.test(String(u))) return false;
+            try {
+              const host = new URL(String(u), location.href).hostname.toLowerCase();
+              return !["hiring.cafe", "www.hiring.cafe", "hiringcafe.com", "www.hiringcafe.com"].includes(host);
+            } catch (_) {
+              return false;
+            }
+          };
+
+          const dialogs = [...document.querySelectorAll("[role='dialog']")].filter((el) => {
+            const r = el.getBoundingClientRect();
+            const st = getComputedStyle(el);
+            return r.width > 100 && r.height > 100 && st.display !== "none" && st.visibility !== "hidden" && Number(st.opacity || "1") > 0;
+          }).sort((a, b) => {
+            const ra = a.getBoundingClientRect();
+            const rb = b.getBoundingClientRect();
+            return (rb.width * rb.height) - (ra.width * ra.height);
+          });
+          const dialog = dialogs[0] || null;
+          const scope = dialog || document;
+          stepLogs.push(`dialogs:${dialogs.length}|scope:${dialog ? "dialog" : "document"}`);
+
+          const modalTextSlug = String(scope.querySelector("h1, h2, [class*='company']")?.parentElement?.textContent || scope.textContent || "")
+            .slice(0, 400).toLowerCase().replace(/[^a-z0-9]+/g, "");
+          try {
+            const entries = performance.getEntriesByType("resource") || [];
+            const apiUrls = entries.map((e) => String(e?.name || "")).filter((n) => n.includes("/api/job-description"));
+            stepLogs.push(`recentJobApis:${apiUrls.slice(-2).join(",")}`);
+            for (let i = entries.length - 1; i >= 0; i -= 1) {
+              const name = String(entries[i]?.name || "");
+              const m = name.match(/\/api\/[^?#]+\?[^#]*\bid=([a-z0-9-]+?)___([^&#]+)/i);
+              if (m?.[1] && m?.[2]) {
+                const candidatePrefix = m[1].toLowerCase();
+                const segments = m[2].split("___").map((s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "")).filter((s) => s.length >= 3 && !["com", "org", "net", "jobs", "careers"].includes(s));
+                const matchedSeg = segments.find((seg) => modalTextSlug.includes(seg));
+                if (matchedSeg) {
+                  foundPrefix = candidatePrefix;
+                  stepLogs.push(`prefix:${foundPrefix}(matched:${matchedSeg})`);
+                } else {
+                  stepLogs.push(`stalePrefixIgnored:${candidatePrefix}_${segments.join(",")}`);
+                }
+                break;
+              }
+            }
+          } catch (err) {
+            stepLogs.push(`perfErr:${err?.message || err}`);
+          }
+
+          const externalAnchor = [...scope.querySelectorAll("a[href]")].find((a) => isExternalUrl(a.href) && /\bapply\b/i.test(`${a.textContent || ""} ${a.getAttribute("aria-label") || ""} ${a.href}`));
+          if (externalAnchor) {
+            stepLogs.push(`externalAnchor:${externalAnchor.href}`);
+            return { foundUrl: externalAnchor.href, applyClickUrl: "", foundPrefix, stepLogs };
+          }
+          if (foundPrefix && ["workday", "greenhouse", "grnhse", "lever", "ashby", "icims", "oracle", "taleo", "successfactors", "smartrecruiters", "jobvite", "avature", "phenom", "higherme"].includes(foundPrefix)) {
+            return { foundUrl: "", applyClickUrl: "", foundPrefix, stepLogs };
+          }
+
+          let applyClickUrl = "";
+          const isApplyClick = (u) => /\/applyclick\//i.test(String(u || ""));
+          const origOpen = window.open;
+          const origAnchorClick = HTMLAnchorElement.prototype.click;
+          const origDispatch = EventTarget.prototype.dispatchEvent;
+          const origFetch = window.fetch;
+          window.open = function (url) {
+            stepLogs.push(`window.open:${String(url || "")}`);
+            if (isExternalUrl(url)) {
+              foundUrl = new URL(String(url), location.href).href;
+              return null;
+            }
+            if (isApplyClick(url)) {
+              applyClickUrl = new URL(String(url), location.href).href;
+              return null;
+            }
+            const locObj = {
+              replace(v) {
+                stepLogs.push(`win.loc.replace:${v}`);
+                if (isExternalUrl(v)) foundUrl = new URL(String(v), location.href).href;
+                else if (isApplyClick(v)) applyClickUrl = new URL(String(v), location.href).href;
+              },
+              assign(v) {
+                stepLogs.push(`win.loc.assign:${v}`);
+                if (isExternalUrl(v)) foundUrl = new URL(String(v), location.href).href;
+                else if (isApplyClick(v)) applyClickUrl = new URL(String(v), location.href).href;
+              },
+            };
+            Object.defineProperty(locObj, "href", {
+              get: () => foundUrl || applyClickUrl,
+              set: (v) => {
+                stepLogs.push(`win.loc.href:${v}`);
+                if (isExternalUrl(v)) foundUrl = new URL(String(v), location.href).href;
+                else if (isApplyClick(v)) applyClickUrl = new URL(String(v), location.href).href;
+              },
+            });
+            return new Proxy({ closed: false, close() {}, focus() {}, location: locObj }, {
+              set(target, prop, value) {
+                if (prop === "location") {
+                  stepLogs.push(`win.loc=${value}`);
+                  if (isExternalUrl(value)) { foundUrl = new URL(String(value), location.href).href; return true; }
+                  if (isApplyClick(value)) { applyClickUrl = new URL(String(value), location.href).href; return true; }
+                }
+                target[prop] = value;
+                return true;
+              },
+            });
+          };
+          HTMLAnchorElement.prototype.click = function () {
+            stepLogs.push(`a.click:${this.href || ""}`);
+            if (isExternalUrl(this.href)) { foundUrl = new URL(this.href, location.href).href; return; }
+            return origAnchorClick.apply(this, arguments);
+          };
+          EventTarget.prototype.dispatchEvent = function (evt) {
+            if (this instanceof HTMLAnchorElement && evt?.type === "click") {
+              stepLogs.push(`a.dispatch:${this.href || ""}`);
+              if (isExternalUrl(this.href)) { foundUrl = new URL(this.href, location.href).href; return true; }
+            }
+            return origDispatch.apply(this, arguments);
+          };
+          window.fetch = async function () {
+            const resp = await origFetch.apply(this, arguments);
+            try {
+              const reqUrl = typeof arguments[0] === "string" ? arguments[0] : (arguments[0]?.url || "");
+              if (reqUrl.includes("apply")) stepLogs.push(`fetch:${reqUrl}`);
+              const clone = resp.clone();
+              const ct = clone.headers.get("content-type") || "";
+              if (ct.includes("application/json")) {
+                const text = await clone.text();
+                const match = text.match(/https:\/\/[^"'\s\\]+/);
+                if (match && isExternalUrl(match[0])) {
+                  stepLogs.push(`fetchJsonUrl:${match[0]}`);
+                  foundUrl = match[0];
+                }
+              }
+            } catch (_) {}
+            return resp;
+          };
+          try {
+            const findApplyControls = (root) => [...root.querySelectorAll("button, a, [role='button']")].filter((el) => {
+              const r = el.getBoundingClientRect();
+              if (r.width <= 0 || r.height <= 0) return false;
+              const t = `${el.textContent || ""} ${el.getAttribute("aria-label") || ""}`.replace(/\s+/g, " ").trim();
+              return /\bapply\b/i.test(t) && !/\b(applied|apply process|encouraged to apply|mark job as applied)\b/i.test(t) && t.length <= 60;
+            });
+            let applyBtns = findApplyControls(scope);
+            if (!applyBtns.length && scope !== document) {
+              applyBtns = findApplyControls(document);
+            }
+            stepLogs.push(`applyBtns:${applyBtns.map((b) => `${b.tagName}:${(b.textContent || b.getAttribute("aria-label") || "").trim()}`).join("|")}`);
+            const btn = applyBtns[0] || document.querySelector("button[data-testid='job-page-apply']");
+            if (btn) {
+              if (btn.tagName === "A" && isExternalUrl(btn.href)) {
+                foundUrl = new URL(btn.href, location.href).href;
+                stepLogs.push(`anchorHref:${foundUrl}`);
+              } else {
+                stepLogs.push(`clicking:${btn.tagName}:${(btn.textContent || "").trim()}`);
+                btn.click();
+              }
+            } else {
+              const allVisibleBtns = [...scope.querySelectorAll("button, a, [role='button']")].filter((el) => el.getBoundingClientRect().width > 0).slice(0, 12).map((el) => `${el.tagName}:${(el.textContent || "").trim().slice(0, 25)}`);
+              stepLogs.push(`noApplyBtn|sample:${allVisibleBtns.join(",")}`);
+            }
+            const deadline = Date.now() + 2400;
+            while (!foundUrl && !applyClickUrl && Date.now() < deadline) {
+              await new Promise((r) => setTimeout(r, 60));
+            }
+          } finally {
+            window.open = origOpen;
+            HTMLAnchorElement.prototype.click = origAnchorClick;
+            EventTarget.prototype.dispatchEvent = origDispatch;
+            window.fetch = origFetch;
+          }
+          return { foundUrl, applyClickUrl, foundPrefix, stepLogs };
+        },
+      });
+      const res = results?.[0]?.result || {};
+      const allLogs = [...(res.stepLogs || []), ...logs];
+      let applyUrl = capturedUrl || res.foundUrl || "";
+      if (!applyUrl && res.applyClickUrl) {
+        try {
+          const resp = await fetch(res.applyClickUrl, { method: "GET", redirect: "follow" });
+          if (resp?.url && isExternal(resp.url)) {
+            applyUrl = resp.url;
+            allLogs.push(`applyClickResolved:${applyUrl}`);
+          }
+        } catch (err) {
+          allLogs.push(`applyClickErr:${err?.message || err}`);
+        }
+      }
+      const atsPlatform = applyUrl ? detectAtsFromUrl(applyUrl) : (res.foundPrefix ? detectAtsFromUrl(res.foundPrefix) : "");
+      console.log("[HiringCafe ATS]", { tabId, applyUrl, atsPlatform, logs: allLogs });
+      return {
+        success: Boolean(atsPlatform || applyUrl),
+        applyUrl,
+        atsPlatform,
+        debug: allLogs.join(" | ").slice(0, 600),
+      };
+    } catch (error) {
+      console.warn("[HiringCafe ATS] failed:", error);
+      return { success: false, applyUrl: "", atsPlatform: "", debug: `err:${error.message}` };
+    } finally {
+      chrome.tabs.onCreated.removeListener(onCreated);
+      chrome.tabs.onUpdated.removeListener(onUpdated);
+      chrome.webNavigation.onBeforeNavigate.removeListener(onBeforeNav);
+    }
+  }
+
+  if (message?.type === "RESOLVE_HIRINGCAFE_ATS") {
+    const targetPromise = sender?.tab?.id ? Promise.resolve(sender.tab) : activeWebTab();
+    targetPromise
+      .then((tab) => resolveHiringCafeAts(tab.id))
+      .then(sendResponse)
+      .catch((error) => sendResponse({ success: false, applyUrl: "", atsPlatform: "", debug: `tabErr:${error.message}` }));
+    return true;
+  }
+
   if (message?.type === "OPEN_DISCOVERY_SEARCH") {
     const searchUrl = String(message.url || "");
     let parsed = null;

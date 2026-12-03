@@ -104,15 +104,54 @@
     schedulePillPoll();
   }
 
+  async function resolveHiringCafeAtsQuietly() {
+    if (!runtimeAvailable() || latestContext?.source !== "hiringcafe") return null;
+    try {
+      return await new Promise((resolve) => {
+        chrome.runtime.sendMessage({ type: "RESOLVE_HIRINGCAFE_ATS" }, (resp) => {
+          if (chrome.runtime.lastError) return resolve({ error: chrome.runtime.lastError.message });
+          resolve(resp || null);
+        });
+      });
+    } catch (err) {
+      return { error: err?.message || "resolve_failed" };
+    }
+  }
+
+  let pillAtsFilter = "all";
+  let pillHoursFilter = 0;
+
+  function draftTimestampMs(d) {
+    const raw = String(d?.pdf_generated_at || d?.created_at || d?.source_metadata?.extracted_at || "").trim();
+    if (!raw) return 0;
+    const norm = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw) ? raw : `${raw.replace(" ", "T")}Z`;
+    const ms = Date.parse(norm);
+    return Number.isFinite(ms) ? ms : 0;
+  }
+
   async function generateFromPill() {
     if (!latestContext || pillBusy) return;
     pillBusy = true;
     pillError = "";
     renderPill();
     try {
+      let contextToSend = latestContext;
+      if (latestContext.source === "hiringcafe" && !latestContext.source_metadata?.ats_platform) {
+        const atsInfo = await resolveHiringCafeAtsQuietly();
+        console.log("[HiringCafe ATS resume-pill]", atsInfo);
+        contextToSend = {
+          ...latestContext,
+          source_metadata: {
+            ...(latestContext.source_metadata || {}),
+            apply_url: atsInfo?.applyUrl || latestContext.source_metadata?.apply_url || "",
+            ats_platform: atsInfo?.atsPlatform || latestContext.source_metadata?.ats_platform || "",
+            ats_debug: atsInfo?.debug || atsInfo?.error || (atsInfo ? "empty_response" : "no_sw_response"),
+          },
+        };
+      }
       await apiRequest("/api/extension/drafts", {
         method: "POST",
-        body: { context: latestContext },
+        body: { context: contextToSend },
       });
       await refreshPillDrafts();
     } catch (err) {
@@ -297,6 +336,18 @@
         }
         .skip-btn:hover { background: #f3f5f4; }
         .err { color: #c92a2a; font-size: 10px; }
+        .ats-bar { display: flex; flex-wrap: wrap; gap: 4px; }
+        .ats-chip {
+          border: 1px solid #cbd5d1; border-radius: 999px; background: #fff; color: #2b3a35;
+          padding: 2px 7px; font-size: 10px; font-weight: 700; cursor: pointer; text-transform: capitalize;
+        }
+        .ats-chip.active { background: #087f5b; border-color: #087f5b; color: #fff; }
+        .ats-list { display: grid; gap: 4px; max-height: 150px; overflow-y: auto; border-top: 1px solid #e6ece9; padding-top: 5px; }
+        .ats-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 5px; border-radius: 5px; background: #f8faf9; }
+        .ats-meta { display: grid; min-width: 0; }
+        .ats-meta strong { font-size: 10px; color: #17201d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ats-meta span { font-size: 9px; color: #5c6964; }
+        .ats-go { border: 1px solid #087f5b; border-radius: 5px; background: #fff; color: #087f5b; padding: 2px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
       </style>
       <div class="pill">
         <div class="top">

@@ -36,6 +36,7 @@
   let pillError = "";
   let pillPollTimer = null;
   let pillDragPos = null;
+  let pillAtsFilter = "all";
 
   const ACTIVE_STATUSES = new Set([
     "queued", "analyzing", "generating_core", "generating_experience", "reviewing", "pdf_generating",
@@ -283,15 +284,40 @@
     schedulePillPoll();
   }
 
+  async function resolveAtsQuietly() {
+    if (!runtimeAvailable()) return null;
+    try {
+      return await new Promise((resolve) => {
+        chrome.runtime.sendMessage({ type: "RESOLVE_HIRINGCAFE_ATS" }, (resp) => {
+          if (chrome.runtime.lastError) return resolve(null);
+          resolve(resp || null);
+        });
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function generateFromPill() {
     if (!latestContext || pillBusy) return;
     pillBusy = true;
     pillError = "";
     renderPill();
     try {
+      const atsInfo = await resolveAtsQuietly();
+      console.log("[HiringCafe ATS pill]", atsInfo);
+      const contextToSend = {
+        ...latestContext,
+        source_metadata: {
+          ...(latestContext.source_metadata || {}),
+          apply_url: atsInfo?.applyUrl || latestContext.source_metadata?.apply_url || "",
+          ats_platform: atsInfo?.atsPlatform || latestContext.source_metadata?.ats_platform || "",
+          ats_debug: atsInfo?.debug || atsInfo?.error || (atsInfo ? "empty_response" : "no_sw_response"),
+        },
+      };
       await apiRequest("/api/extension/drafts", {
         method: "POST",
-        body: { context: latestContext },
+        body: { context: contextToSend },
       });
       await refreshPillDrafts();
     } catch (err) {
@@ -332,13 +358,42 @@
     let ready = 0;
     let failed = 0;
     const visibleDrafts = pillDrafts.filter((d) => !hiddenDraftIds.has(d.id));
+    const atsLabel = (ats) => (ats === "career_site" ? "Career Site" : ats === "untagged" ? "Other" : ats);
+    const atsCounts = {};
     for (const d of visibleDrafts) {
+      const ats = String(d.source_metadata?.ats_platform || "untagged").trim().toLowerCase() || "untagged";
+      atsCounts[ats] = (atsCounts[ats] || 0) + 1;
+    }
+    if (pillAtsFilter !== "all" && !atsCounts[pillAtsFilter]) pillAtsFilter = "all";
+    const filteredDrafts = pillAtsFilter === "all"
+      ? visibleDrafts
+      : visibleDrafts.filter((d) => (String(d.source_metadata?.ats_platform || "untagged").trim().toLowerCase() || "untagged") === pillAtsFilter);
+    for (const d of filteredDrafts) {
       if (d.status === "duplicate_review") decisions += 1;
       else if (d.status === "queued") queued += 1;
       else if (ACTIVE_STATUSES.has(d.status)) generating += 1;
       else if (READY_STATUSES.has(d.status)) ready += 1;
       else if (d.status === "failed") failed += 1;
     }
+    const atsKeys = Object.keys(atsCounts);
+    const atsBarHtml = visibleDrafts.length
+      ? `<div class="ats-bar">
+          <button type="button" class="ats-chip ${pillAtsFilter === "all" ? "active" : ""}" data-ats="all">All (${visibleDrafts.length})</button>
+          ${atsKeys.map((ats) => `<button type="button" class="ats-chip ${pillAtsFilter === ats ? "active" : ""}" data-ats="${ats}">${atsLabel(ats)} (${atsCounts[ats]})</button>`).join("")}
+        </div>`
+      : "";
+    const atsListHtml = pillAtsFilter !== "all" && filteredDrafts.length
+      ? `<div class="ats-list">
+          ${filteredDrafts.slice(0, 6).map((d) => {
+            const url = d.source_metadata?.apply_url || d.canonical_url || "";
+            const st = READY_STATUSES.has(d.status) ? "Ready" : (d.status || "");
+            return `<div class="ats-item">
+              <div class="ats-meta"><strong>${d.company_name || ""}</strong><span>${st}</span></div>
+              ${url ? `<button type="button" class="ats-go" data-url="${url}">Apply</button>` : ""}
+            </div>`;
+          }).join("")}
+        </div>`
+      : "";
 
     const activeDraft = matchingDraftForContext(latestContext);
     const activeStatus = activeDraft?.status || "";
@@ -467,6 +522,18 @@
         }
         .skip-btn:hover { background: #f3f5f4; }
         .err { color: #c92a2a; font-size: 10px; }
+        .ats-bar { display: flex; flex-wrap: wrap; gap: 4px; }
+        .ats-chip {
+          border: 1px solid #cbd5d1; border-radius: 999px; background: #fff; color: #2b3a35;
+          padding: 2px 7px; font-size: 10px; font-weight: 700; cursor: pointer; text-transform: capitalize;
+        }
+        .ats-chip.active { background: #087f5b; border-color: #087f5b; color: #fff; }
+        .ats-list { display: grid; gap: 4px; max-height: 150px; overflow-y: auto; border-top: 1px solid #e6ece9; padding-top: 5px; }
+        .ats-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 5px; border-radius: 5px; background: #f8faf9; }
+        .ats-meta { display: grid; min-width: 0; }
+        .ats-meta strong { font-size: 10px; color: #17201d; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ats-meta span { font-size: 9px; color: #5c6964; }
+        .ats-go { border: 1px solid #087f5b; border-radius: 5px; background: #fff; color: #087f5b; padding: 2px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
       </style>
       <div class="pill">
         <div class="top">

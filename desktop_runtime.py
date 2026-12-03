@@ -1,4 +1,5 @@
 import json
+import os
 import platform
 import subprocess
 from pathlib import Path
@@ -43,5 +44,7 @@ def open_path(path: Path) -> None:
     system = platform.system()
     if system == "Darwin":
         subprocess.Popen(["open", target])
+    elif system == "Windows":
+        os.startfile(target)
     else:
         subprocess.Popen(["xdg-open", target])

@@ -4766,6 +4766,7 @@ def call_openai_structured_output(
     background: bool = False,
     background_timeout_seconds: int | None = None,
     background_poll_interval_seconds: float = OPENAI_BACKGROUND_POLL_INTERVAL_SECONDS,
+    prompt_cache_key: str | None = None,
 ) -> dict:
     payload = {
         "model": model,
@@ -4789,6 +4790,9 @@ def call_openai_structured_output(
 
     if reasoning_effort and model.startswith(("gpt-5", "gpt-6")):
         payload["reasoning"] = {"effort": reasoning_effort}
+    effective_cache_key = prompt_cache_key or (f"{schema_name}_{model}" if schema_name else "")
+    if effective_cache_key and model.startswith(("gpt-4o", "gpt-5", "gpt-6", "o")):
+        payload["prompt_cache_key"] = str(effective_cache_key)[:64]
     if background:
         payload["background"] = True
 
@@ -13372,8 +13376,8 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
     retry_limit = min(36000, limit * 2)
     started = time.perf_counter()
     request_inputs = copy.deepcopy(inputs)
-    model = (STORY_DECISION_MODEL if stage in {"story_decision", "story_routing", "story_requirements"}
-             else SYNTHESIS_MODEL if stage in {"review", "targeting"} else RESUME_MODEL)
+    model = (STORY_DECISION_MODEL if stage in {"story_decision", "story_routing", "story_requirements", "targeting"}
+             else SYNTHESIS_MODEL if stage == "review" else RESUME_MODEL)
     if "employment_headings_only" in request_inputs and "selected_story_sources" not in request_inputs:
         request_inputs["employment_headings_only"] = jd_experiment.headings_only(request_inputs["employment_headings_only"])
         contexts = jd_experiment.employer_project_contexts(request_inputs["employment_headings_only"])
@@ -13388,10 +13392,21 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
     if stage == 'review' and request_inputs.get('review_contract') == 'typed_ids_v1':
         request_inputs.pop('assembled_draft', None)
         request_inputs.pop('review_targets', None)
+        request_inputs.pop('plan', None)
+    developer_prompt = prompt
+    if isinstance(request_inputs.get("writing_rules"), str) and request_inputs["writing_rules"].strip():
+        developer_prompt = developer_prompt + "\n\nWRITING RULES:\n" + request_inputs.pop("writing_rules")
+    # Put static/reusable keys first and dynamic per-job/per-draft keys last for OpenAI prefix caching.
+    dynamic_keys = ("snapshot_id", "job_description", "job_description_clauses", "job_description_clause_priorities", "review_items", "failed_bullets")
+    ordered_inputs = {k: v for k, v in request_inputs.items() if k not in dynamic_keys}
+    for dk in dynamic_keys:
+        if dk in request_inputs:
+            ordered_inputs[dk] = request_inputs[dk]
+    request_inputs = ordered_inputs
     trace_id = uuid.uuid4().hex
     trace = {"id": trace_id, "stage": stage, "started_at": datetime.now(timezone.utc).isoformat(),
              "model": model,
-             "developer_prompt": prompt, "schema": schema, "inputs": request_inputs, "attempts": []}
+             "developer_prompt": developer_prompt, "schema": schema, "inputs": request_inputs, "attempts": []}
 
     def save_trace():
         try:
@@ -13408,10 +13423,11 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
         try:
             result = call_openai_structured_output(
                 api_key=key, model=model, temperature=0 if stage in {"story_decision", "story_routing", "story_requirements"} else RESUME_TEMPERATURE,
-                developer_prompt=prompt, user_prompt=json.dumps(request_inputs, ensure_ascii=False),
+                developer_prompt=developer_prompt, user_prompt=json.dumps(request_inputs, ensure_ascii=False, separators=(",", ":")),
                 schema_name="jd_experiment_" + stage, schema=schema,
                 max_output_tokens=budget,
                 request_timeout_seconds=OPENAI_RESUME_TIMEOUT_SECONDS, reasoning_effort="low",
+                prompt_cache_key=f"jd_{stage}_{model}",
             )
             record.update(status="completed", elapsed_seconds=round(time.perf_counter() - started, 3), output=result)
             save_trace()

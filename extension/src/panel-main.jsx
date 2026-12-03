@@ -1685,7 +1685,55 @@ function App() {
   }, [draft?.id, assistantDraftId]);
 
   const hasActiveWork = useMemo(() => drafts.some((item) => ACTIVE_STATUSES.has(item.status)) || ACTIVE_STATUSES.has(draft?.status), [drafts, draft]);
+  const [atsFilter, setAtsFilter] = useState("all");
+  const [timeFilterHours, setTimeFilterHours] = useState(0);
   const visibleDrafts = useMemo(() => drafts.filter((item) => !hiddenDraftIds.includes(item.id)), [drafts, hiddenDraftIds]);
+  const draftTimestampMs = (item) => {
+    const raw = String(item?.pdf_generated_at || item?.created_at || item?.source_metadata?.extracted_at || "").trim();
+    if (!raw) return 0;
+    const normalized = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw) ? raw : `${raw.replace(" ", "T")}Z`;
+    const ms = Date.parse(normalized);
+    return Number.isFinite(ms) ? ms : 0;
+  };
+  const draftAgeLabel = (item) => {
+    const ms = draftTimestampMs(item);
+    if (!ms) return "";
+    const mins = Math.max(0, Math.round((Date.now() - ms) / 60000));
+    if (mins < 60) return `${mins}m`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h`;
+    return `${Math.floor(hrs / 24)}d`;
+  };
+  const timeFilteredDrafts = useMemo(() => {
+    if (!timeFilterHours) return visibleDrafts;
+    const cutoff = Date.now() - timeFilterHours * 3600000;
+    return visibleDrafts.filter((item) => draftTimestampMs(item) >= cutoff);
+  }, [visibleDrafts, timeFilterHours]);
+  const timeCounts = useMemo(() => {
+    const now = Date.now();
+    const counts = {};
+    for (const h of [2, 3, 6, 12, 24]) {
+      const cutoff = now - h * 3600000;
+      counts[h] = visibleDrafts.filter((item) => draftTimestampMs(item) >= cutoff).length;
+    }
+    return counts;
+  }, [visibleDrafts]);
+  const atsLabel = (ats) => (ats === "career_site" ? "Career Site" : ats === "untagged" ? "Other" : ats);
+  const atsCounts = useMemo(() => {
+    const counts = {};
+    for (const item of timeFilteredDrafts) {
+      const ats = String(item.source_metadata?.ats_platform || "untagged").trim().toLowerCase() || "untagged";
+      counts[ats] = (counts[ats] || 0) + 1;
+    }
+    return counts;
+  }, [timeFilteredDrafts]);
+  const filteredDrafts = useMemo(
+    () => (atsFilter === "all" ? timeFilteredDrafts : timeFilteredDrafts.filter((item) => (String(item.source_metadata?.ats_platform || "untagged").trim().toLowerCase() || "untagged") === atsFilter)),
+    [timeFilteredDrafts, atsFilter],
+  );
+  useEffect(() => {
+    if (atsFilter !== "all" && !atsCounts[atsFilter]) setAtsFilter("all");
+  }, [atsFilter, atsCounts]);
   useEffect(() => {
     if (!hasActiveWork) return undefined;
     const timer = setInterval(async () => {
@@ -1804,7 +1852,21 @@ function App() {
     setBusy("generate");
     setError("");
     try {
-      const data = await api("/api/extension/drafts", { method: "POST", body: { context: contextForm, identity_id: identityId, resume_mode: resumeMode, enabled_experience_keys: enabledKeys } });
+      let contextToSend = contextForm;
+      if (contextForm.source === "hiringcafe" && !contextForm.source_metadata?.ats_platform) {
+        const atsInfo = await send({ type: "RESOLVE_HIRINGCAFE_ATS" }).catch((e) => ({ error: e?.message || "send_failed" }));
+        console.log("[HiringCafe ATS panel]", atsInfo);
+        contextToSend = {
+          ...contextForm,
+          source_metadata: {
+            ...(contextForm.source_metadata || {}),
+            apply_url: atsInfo?.applyUrl || contextForm.source_metadata?.apply_url || "",
+            ats_platform: atsInfo?.atsPlatform || contextForm.source_metadata?.ats_platform || "",
+            ats_debug: atsInfo?.debug || atsInfo?.error || (atsInfo ? "empty_response" : "no_sw_response"),
+          },
+        };
+      }
+      const data = await api("/api/extension/drafts", { method: "POST", body: { context: contextToSend, identity_id: identityId, resume_mode: resumeMode, enabled_experience_keys: enabledKeys } });
       if (viewingCurrentRef.current && sourceIdentity(currentContextRef.current || contextForm) === generationIdentity) {
         draftLoadRef.current += 1;
         commitDraft(data.draft);
@@ -2265,19 +2327,47 @@ function App() {
         <>
 
       {visibleDrafts.length ? (
-        <nav className="draft-tray" aria-label="Recent resume drafts">
-          {visibleDrafts.map((item) => (
-            <div className={`draft-tray-item ${draft?.id === item.id && !viewingCurrent ? "active" : ""}`} key={item.id}>
-              <button className="draft-select" onClick={() => selectDraft(item)}>
-                <span>{item.company_name}</span><small>{STATUS_LABELS[item.status] || item.status}</small>
+        <>
+          <div className="draft-ats-filters" role="group" aria-label="Filter drafts by time generated">
+            <button type="button" className={timeFilterHours === 0 ? "active" : ""} onClick={() => setTimeFilterHours(0)}>All time ({visibleDrafts.length})</button>
+            {[2, 3, 6, 12, 24].map((h) => (
+              <button type="button" key={h} className={timeFilterHours === h ? "active" : ""} onClick={() => setTimeFilterHours(h)}>
+                {h}h ({timeCounts[h] || 0})
               </button>
-              <div className="draft-tray-actions">
-                {item.canonical_url ? <button className="draft-job-link" title={`Open ${item.role_title || "job"} on ${sourceLabel(item)} in a new tab`} onClick={() => openSourceJob(item)}>{sourceLabel(item)}</button> : <span />}
-                <button className="draft-hide" title={`Remove ${item.company_name} from recent drafts`} aria-label={`Remove ${item.company_name} from recent drafts`} onClick={() => hideRecentDraft(item.id)}>X</button>
-              </div>
-            </div>
-          ))}
-        </nav>
+            ))}
+          </div>
+          <div className="draft-ats-filters" role="group" aria-label="Filter drafts by ATS platform">
+            <button type="button" className={atsFilter === "all" ? "active" : ""} onClick={() => setAtsFilter("all")}>All ({timeFilteredDrafts.length})</button>
+            {Object.entries(atsCounts).map(([ats, count]) => (
+              <button type="button" key={ats} className={atsFilter === ats ? "active" : ""} onClick={() => setAtsFilter(ats)}>
+                {atsLabel(ats)} ({count})
+              </button>
+            ))}
+          </div>
+          <nav className="draft-tray" aria-label="Recent resume drafts">
+            {filteredDrafts.map((item) => {
+              const rawAts = String(item.source_metadata?.ats_platform || "").trim().toLowerCase();
+              const ats = rawAts ? atsLabel(rawAts) : "";
+              const age = draftAgeLabel(item);
+              return (
+                <div className={`draft-tray-item ${draft?.id === item.id && !viewingCurrent ? "active" : ""}`} key={item.id}>
+                  <button className="draft-select" onClick={() => selectDraft(item)}>
+                    <span>{item.company_name}</span>
+                    <small>{ats ? `${ats} · ` : ""}{STATUS_LABELS[item.status] || item.status}{age ? ` · ${age}` : ""}</small>
+                  </button>
+                  <div className="draft-tray-actions">
+                    {item.source_metadata?.apply_url ? (
+                      <button className="draft-job-link" title={`Open ${ats || "ATS"} application`} onClick={() => send({ type: "OPEN_EXTERNAL_JOB", url: item.source_metadata.apply_url, source: "career_page" })}>{ats || "ATS"}</button>
+                    ) : item.canonical_url ? (
+                      <button className="draft-job-link" title={`Open ${item.role_title || "job"} on ${sourceLabel(item)} in a new tab`} onClick={() => openSourceJob(item)}>{sourceLabel(item)}</button>
+                    ) : <span />}
+                    <button className="draft-hide" title={`Remove ${item.company_name} from recent drafts`} aria-label={`Remove ${item.company_name} from recent drafts`} onClick={() => hideRecentDraft(item.id)}>X</button>
+                  </div>
+                </div>
+              );
+            })}
+          </nav>
+        </>
       ) : null}
 
       {!viewingCurrent && context ? <button className="current-job-link" onClick={() => resolveContext(context)}>Back to current {sourceLabel(context)} job</button> : null}
