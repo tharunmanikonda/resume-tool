@@ -2356,9 +2356,7 @@ function App() {
                     <small>{ats ? `${ats} · ` : ""}{STATUS_LABELS[item.status] || item.status}{age ? ` · ${age}` : ""}</small>
                   </button>
                   <div className="draft-tray-actions">
-                    {item.source_metadata?.apply_url ? (
-                      <button className="draft-job-link" title={`Open ${ats || "ATS"} application`} onClick={() => send({ type: "OPEN_SOURCE_JOB", url: item.source_metadata.apply_url, source: "career_page", active: true })}>{ats || "ATS"}</button>
-                    ) : item.canonical_url ? (
+                    {item.canonical_url ? (
                       <button className="draft-job-link" title={`Open ${item.role_title || "job"} on ${sourceLabel(item)} in a new tab`} onClick={() => openSourceJob(item)}>{sourceLabel(item)}</button>
                     ) : <span />}
                     <button className="draft-hide" title={`Remove ${item.company_name} from recent drafts`} aria-label={`Remove ${item.company_name} from recent drafts`} onClick={() => hideRecentDraft(item.id)}>X</button>
