@@ -482,13 +482,58 @@
           apiJson("/api/extension/autofill-profile?identity_id=" + ident),
           apiJson("/api/extension/question-bank?identity_id=" + ident),
         ]);
-        const qs = (bank.questions || []).filter((q) => q.resolved_answer);
+        const qs = bank.questions || [];
+        const custom = bank.custom_answers || {};
+        const customKeys = Object.keys(custom);
+        const rows = qs.map((q) => `<tr>
+          <td><code>${esc(q.key || "")}</code></td>
+          <td>${esc(q.category || "")}</td>
+          <td><strong>${esc(q.resolved_answer ?? q.default_answer ?? "")}</strong></td>
+          <td class="muted">${esc((q.patterns || []).join(", "))}</td>
+          <td class="muted">${esc((q.synonyms || []).join(", "))}</td>
+        </tr>`).join("");
+        const customRows = customKeys.map((k) => `<tr>
+          <td><code>${esc(k)}</code></td>
+          <td>custom</td>
+          <td><strong>${esc(custom[k])}</strong></td>
+          <td class="muted">&mdash;</td>
+          <td class="muted">&mdash;</td>
+        </tr>`).join("");
+        const fullBundle = {
+          profile: prof.profile || {},
+          question_bank_version: bank.version || 1,
+          questions: qs,
+          custom_answers: custom,
+        };
         $("profile_output").innerHTML = `
-          <div class="muted" style="margin-bottom:6px;"><strong>Contact &amp; Autofill Profile</strong></div>
+          <div class="muted" style="margin-bottom:6px;"><strong>Complete ATS Question Bank (${qs.length} standard${customKeys.length ? ` + ${customKeys.length} custom` : ""})</strong></div>
+          <div style="overflow-x:auto; margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>Category</th>
+                  <th>Answer</th>
+                  <th>Patterns</th>
+                  <th>Synonyms</th>
+                </tr>
+              </thead>
+              <tbody>${rows}${customRows}</tbody>
+            </table>
+          </div>
+          <div class="muted" style="margin-bottom:6px;"><strong>Contact &amp; Autofill Profile (JSON)</strong></div>
           <pre>${esc(JSON.stringify(prof.profile || {}, null, 2))}</pre>
-          <div class="muted" style="margin:10px 0 6px;"><strong>Resolved Question Bank (${qs.length})</strong></div>
-          <pre>${esc(JSON.stringify(qs.map((q) => ({ id: q.id, question: q.question || q.label, answer: q.resolved_answer })), null, 2))}</pre>
+          <div class="muted" style="margin:10px 0 6px;"><strong>Complete Question Bank + Profile Bundle (JSON)</strong></div>
+          <div class="row" style="margin-top:0; margin-bottom:6px;">
+            <button type="button" id="btn_copy_bundle">Copy Full JSON</button>
+          </div>
+          <pre id="bundle_json">${esc(JSON.stringify(fullBundle, null, 2))}</pre>
         `;
+        $("btn_copy_bundle").onclick = async () => {
+          await navigator.clipboard.writeText(JSON.stringify(fullBundle, null, 2));
+          $("btn_copy_bundle").textContent = "Copied!";
+          setTimeout(() => { $("btn_copy_bundle").textContent = "Copy Full JSON"; }, 1500);
+        };
       } catch (e) {
         $("profile_output").innerHTML = `<div class="banner bad">${esc(e.message)}</div>`;
       }

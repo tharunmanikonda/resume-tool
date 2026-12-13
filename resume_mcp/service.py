@@ -75,13 +75,20 @@ def get_question_bank_answers(*, identity_id: str = "") -> dict:
     bank = json.loads(bank_path.read_text(encoding="utf-8")) if bank_path.exists() else {"questions": []}
     profile_data = resume_app.autofill_profile_data(str(identity_id or "").strip())
     questions = []
+    today_iso = resume_app.today_iso_date()
+    resolved_full_name = str(profile_data.get("fullName") or f"{profile_data.get('firstName', '')} {profile_data.get('lastName', '')}").strip()
     for item in bank.get("questions", []):
         entry = dict(item)
         pf = entry.get("profile_field")
         if pf and str(profile_data.get(pf, "")).strip():
-            entry["resolved_answer"] = str(profile_data[pf]).strip()
+            ans = str(profile_data[pf]).strip()
         else:
-            entry["resolved_answer"] = entry.get("default_answer", "")
+            ans = str(entry.get("default_answer", ""))
+        if ans == "{{today}}":
+            ans = today_iso
+        elif ans == "{{fullName}}" and resolved_full_name:
+            ans = resolved_full_name
+        entry["resolved_answer"] = ans
         questions.append(entry)
     return {
         "version": bank.get("version", 1),

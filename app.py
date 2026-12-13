@@ -12159,13 +12159,20 @@ def extension_question_bank():
     identity_id = str(request.args.get("identity_id", "")).strip()
     profile_data = autofill_profile_data(identity_id)
     questions = []
+    today_iso = today_iso_date()
+    resolved_full_name = str(profile_data.get("fullName") or f"{profile_data.get('firstName', '')} {profile_data.get('lastName', '')}").strip()
     for item in bank.get("questions", []):
         entry = dict(item)
         pf = entry.get("profile_field")
         if pf and str(profile_data.get(pf, "")).strip():
-            entry["resolved_answer"] = str(profile_data[pf]).strip()
+            ans = str(profile_data[pf]).strip()
         else:
-            entry["resolved_answer"] = entry.get("default_answer", "")
+            ans = str(entry.get("default_answer", ""))
+        if ans == "{{today}}":
+            ans = today_iso
+        elif ans == "{{fullName}}" and resolved_full_name:
+            ans = resolved_full_name
+        entry["resolved_answer"] = ans
         questions.append(entry)
     return jsonify({
         "success": True,
