@@ -190,6 +190,34 @@
       </div>
     </section>
 
+    <section class="card" aria-labelledby="lookup-title">
+      <h2 id="lookup-title">Application Answers Lookup</h2>
+      <div class="sub" style="margin-bottom:10px;">Look up saved facts by <strong>field</strong> (e.g. <code>contact, current_postal_code, sponsorship_future</code>) or paste an <strong>employer question</strong>. Never invents answers.</div>
+      <div class="grid">
+        <div>
+          <label for="lookup_mode">Lookup Mode</label>
+          <select id="lookup_mode">
+            <option value="field">By field</option>
+            <option value="question">By question</option>
+          </select>
+        </div>
+        <div>
+          <label for="lookup_query">Field Name(s) or Employer Question</label>
+          <input id="lookup_query" type="text" placeholder="contact, current_postal_code, sponsorship_now_or_future" />
+        </div>
+      </div>
+      <div class="row">
+        <button id="btn_lookup_answer" type="button" class="info">Look Up Answer</button>
+        <button type="button" data-quick-field="contact">contact</button>
+        <button type="button" data-quick-field="work_authorization, sponsorship_now_or_future">work auth &amp; sponsorship</button>
+        <button type="button" data-quick-field="pay">pay</button>
+        <button type="button" data-quick-field="location_preferences">location</button>
+        <button type="button" data-quick-field="experience">experience</button>
+        <button type="button" data-quick-field="certifications">certifications</button>
+      </div>
+      <div id="lookup_output" style="margin-top:12px;"></div>
+    </section>
+
     <section class="card" aria-labelledby="step3-title">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h2 id="step3-title" style="margin:0;">3. Recent Drafts</h2>
@@ -539,6 +567,41 @@
       }
     }
 
+    async function runAnswerLookup(modeOverride = "", queryOverride = "") {
+      const mode = modeOverride || $("lookup_mode").value;
+      const query = queryOverride || $("lookup_query").value.trim();
+      if (!query) {
+        $("lookup_output").innerHTML = '<div class="banner warn">Enter a field name or employer question.</div>';
+        return;
+      }
+      if (modeOverride) $("lookup_mode").value = modeOverride;
+      if (queryOverride) $("lookup_query").value = queryOverride;
+      $("lookup_output").innerHTML = '<div class="muted">Looking up...</div>';
+      try {
+        const res = await apiJson("/api/mcp/lookup-answer", {
+          method: "POST",
+          body: JSON.stringify({ query, mode, identity_id: $("identity_id").value }),
+        });
+        const rows = (res.results || []).map((r) => {
+          const pillCls = r.status === "ready" ? "ready" : r.status === "ambiguous" ? "warn" : "failed";
+          const valStr = r.value == null ? "&mdash;" : (typeof r.value === "object" ? `<pre style="margin:0;">${esc(JSON.stringify(r.value, null, 2))}</pre>` : `<strong>${esc(r.value)}</strong>`);
+          return `<tr>
+            <td><code>${esc(r.field || "(unmatched)")}</code></td>
+            <td><span class="pill ${pillCls}">${esc(r.status)}</span></td>
+            <td>${valStr}</td>
+            <td class="muted">${esc(r.reason || "")}</td>
+          </tr>`;
+        }).join("");
+        $("lookup_output").innerHTML = `<table><thead><tr><th>Field</th><th>Status</th><th>Saved Value</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } catch (e) {
+        $("lookup_output").innerHTML = `<div class="banner bad">${esc(e.message)}</div>`;
+      }
+    }
+
+    $("btn_lookup_answer").onclick = () => runAnswerLookup();
+    document.querySelectorAll("button[data-quick-field]").forEach((btn) => {
+      btn.onclick = () => runAnswerLookup("field", btn.dataset.quickField);
+    });
     $("btn_check_fit").onclick = checkJobFit;
     $("btn_generate").onclick = () => generateResume(false, false, "");
     $("btn_clear").onclick = () => {

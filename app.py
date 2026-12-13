@@ -12151,12 +12151,9 @@ def mcp_bot_portal():
     )
 
 
-@app.route("/api/extension/question-bank", methods=["GET"])
-def extension_question_bank():
-    """Return the canonical ATS screening question bank merged with profile preferences."""
+def _build_question_bank_payload(identity_id: str = "") -> dict:
     bank_path = Path(__file__).resolve().parent / "config" / "ats_question_bank.json"
     bank = json.loads(bank_path.read_text(encoding="utf-8")) if bank_path.exists() else {"questions": []}
-    identity_id = str(request.args.get("identity_id", "")).strip()
     profile_data = autofill_profile_data(identity_id)
     questions = []
     today_iso = today_iso_date()
@@ -12174,11 +12171,184 @@ def extension_question_bank():
             ans = resolved_full_name
         entry["resolved_answer"] = ans
         questions.append(entry)
-    return jsonify({
-        "success": True,
+    return {
         "version": bank.get("version", 1),
         "questions": questions,
         "custom_answers": profile_data.get("customAnswers") or {},
+        "profile_data": profile_data,
+    }
+
+
+def _norm_yes_no(value: str) -> str:
+    raw = str(value or "").strip().lower()
+    if raw in {"yes", "y", "true", "1"}:
+        return "Yes"
+    if raw in {"no", "n", "false", "0"}:
+        return "No"
+    return ""
+
+
+def _resolve_application_answers(query: str, *, mode: str = "auto", identity_id: str = "") -> dict:
+    """Deterministic field/question lookup against the live application profile and question bank. Never invents answers."""
+    q_raw = str(query or "").strip()
+    q_norm = " ".join(q_raw.lower().split())
+    if not q_norm:
+        return {"query": q_raw, "mode": mode, "results": [{"field": "", "value": None, "status": "missing", "reason": "Enter a field name or employer question."}]}
+
+    payload = _build_question_bank_payload(identity_id)
+    p = payload["profile_data"]
+    perm = current_profile()
+    certs = [str(c).strip() for c in (perm.get("certifications") or []) if str(c).strip()]
+    custom = payload["custom_answers"]
+
+    spon_now_raw = str(p.get("sponsorshipNow") or p.get("sponsorshipRequired") or "").strip()
+    spon_fut_raw = str(p.get("sponsorshipFuture") or "").strip()
+    spon_now = _norm_yes_no(spon_now_raw)
+    spon_fut = _norm_yes_no(spon_fut_raw)
+
+    def _spon_now_or_future() -> dict:
+        if spon_now == "Yes" or spon_fut == "Yes":
+            return {"field": "sponsorship_now_or_future", "value": "Yes", "status": "ready", "reason": "At least one of sponsorship_now or sponsorship_future is Yes."}
+        if spon_now == "No" and spon_fut == "No":
+            return {"field": "sponsorship_now_or_future", "value": "No", "status": "ready", "reason": "Both sponsorship_now and sponsorship_future are No."}
+        missing = []
+        if not spon_now:
+            missing.append("sponsorship_now")
+        if not spon_fut:
+            missing.append("sponsorship_future")
+        return {
+            "field": "sponsorship_now_or_future",
+            "value": None,
+            "status": "missing",
+            "reason": f"Cannot confirm 'No' until both are set; missing: {', '.join(missing)}.",
+        }
+
+    def _entry(field: str, val, missing_reason: str = "Not saved in profile.") -> dict:
+        if val is None or (isinstance(val, str) and not val.strip()) or (isinstance(val, list) and not val) or (isinstance(val, dict) and not any(v for v in val.values())):
+            return {"field": field, "value": None, "status": "missing", "reason": missing_reason}
+        return {"field": field, "value": val, "status": "ready", "reason": "Saved in application profile."}
+
+    fields = {
+        "contact": lambda: _entry("contact", {
+            "firstName": p.get("firstName", ""),
+            "lastName": p.get("lastName", ""),
+            "fullName": p.get("fullName") or f"{p.get('firstName', '')} {p.get('lastName', '')}".strip(),
+            "email": p.get("email", ""),
+            "phone": p.get("phone", ""),
+            "linkedinUrl": p.get("linkedinUrl", ""),
+            "githubUrl": p.get("githubUrl", ""),
+            "portfolioUrl": p.get("portfolioUrl", ""),
+        }),
+        "current_address": lambda: _entry("current_address", {
+            "addressLine1": p.get("addressLine1", ""),
+            "city": p.get("city", ""),
+            "state": p.get("state", ""),
+            "postalCode": p.get("postalCode", ""),
+            "country": p.get("country", ""),
+        }),
+        "current_postal_code": lambda: _entry("current_postal_code", p.get("postalCode", ""), "ZIP / postal code is blank in profile."),
+        "postal_code": lambda: _entry("current_postal_code", p.get("postalCode", ""), "ZIP / postal code is blank in profile."),
+        "zip": lambda: _entry("current_postal_code", p.get("postalCode", ""), "ZIP / postal code is blank in profile."),
+        "work_authorization": lambda: _entry("work_authorization", p.get("workAuthorization", "")),
+        "sponsorship_now": lambda: _entry("sponsorship_now", spon_now_raw or None, "sponsorshipNow is not saved in profile."),
+        "sponsorship_future": lambda: _entry("sponsorship_future", spon_fut_raw or None, "sponsorshipFuture is not explicitly saved in profile (set separately from sponsorshipNow)."),
+        "sponsorship_now_or_future": _spon_now_or_future,
+        "pay": lambda: _entry("pay", {"salaryExpectation": p.get("salaryExpectation", "")}),
+        "salary": lambda: _entry("salary", p.get("salaryExpectation", "")),
+        "location_preferences": lambda: _entry("location_preferences", {
+            "location": (perm.get("contact") or {}).get("location", ""),
+            "city": p.get("city", ""),
+            "state": p.get("state", ""),
+            "postalCode": p.get("postalCode", ""),
+            "relocationWilling": p.get("relocationWilling", ""),
+        }),
+        "experience": lambda: _entry("experience", {
+            "yearsOfExperience": p.get("yearsOfExperience", ""),
+            "currentTitle": p.get("currentTitle", ""),
+            "currentCompany": p.get("currentCompany", ""),
+            "noticePeriod": p.get("noticePeriod", ""),
+        }),
+        "certifications": lambda: _entry("certifications", certs if certs else "None", "No certifications listed."),
+    }
+
+    if mode in {"field", "auto"}:
+        # Exact/alias field lookup (supports comma-separated list like "contact, current_postal_code")
+        tokens = [t.strip().lower().replace("-", "_").replace(" ", "_") for t in q_raw.split(",") if t.strip()]
+        if tokens and all(t in fields for t in tokens):
+            return {"query": q_raw, "mode": "field", "results": [fields[t]() for t in tokens]}
+
+    if mode == "field":
+        partial = [k for k in fields if q_norm.replace(" ", "_") in k or k in q_norm.replace(" ", "_")]
+        if len(partial) == 1:
+            return {"query": q_raw, "mode": "field", "results": [fields[partial[0]]()]}
+        if len(partial) > 1:
+            return {"query": q_raw, "mode": "field", "results": [
+                {"field": ", ".join(partial), "value": None, "status": "ambiguous", "reason": f"Multiple fields matched '{q_raw}'. Be more specific."}
+            ]}
+        return {"query": q_raw, "mode": "field", "results": [
+            {"field": q_raw, "value": None, "status": "missing", "reason": f"No saved field matched '{q_raw}'."}
+        ]}
+
+    # Question-phrasing lookup (never invents an answer)
+    if ("sponsor" in q_norm or "visa" in q_norm) and ("now" in q_norm and "future" in q_norm):
+        return {"query": q_raw, "mode": "question", "results": [_spon_now_or_future()]}
+    if ("sponsor" in q_norm or "visa" in q_norm) and "future" in q_norm:
+        return {"query": q_raw, "mode": "question", "results": [fields["sponsorship_future"]()]}
+    if ("sponsor" in q_norm or "visa" in q_norm) and ("now" in q_norm or "current" in q_norm):
+        return {"query": q_raw, "mode": "question", "results": [fields["sponsorship_now"]()]}
+    if "zip" in q_norm or "postal" in q_norm:
+        return {"query": q_raw, "mode": "question", "results": [fields["current_postal_code"]()]}
+    if "certif" in q_norm:
+        return {"query": q_raw, "mode": "question", "results": [fields["certifications"]()]}
+
+    for ck, cv in custom.items():
+        if ck.lower() in q_norm or q_norm in ck.lower():
+            return {"query": q_raw, "mode": "question", "results": [_entry(f"custom:{ck}", cv)]}
+
+    matches = []
+    for item in payload["questions"]:
+        patterns = [str(x).lower() for x in (item.get("patterns") or []) if str(x).strip()]
+        if any(pat in q_norm or q_norm in pat for pat in patterns):
+            ans = str(item.get("resolved_answer") or "").strip()
+            matches.append({
+                "field": item.get("key", ""),
+                "value": ans or None,
+                "status": "ready" if ans else "missing",
+                "reason": "Matched question bank pattern." if ans else "Matched question bank entry but answer is blank.",
+            })
+    if len(matches) == 1:
+        return {"query": q_raw, "mode": "question", "results": matches}
+    if len(matches) > 1:
+        return {"query": q_raw, "mode": "question", "results": [
+            {"field": ", ".join(m["field"] for m in matches), "value": None, "status": "ambiguous", "reason": "Multiple question bank entries matched. Read full employer question carefully."}
+        ]}
+    return {"query": q_raw, "mode": "question", "results": [
+        {"field": "", "value": None, "status": "missing", "reason": "No saved field or question bank entry matched. Do not guess — ask the user."}
+    ]}
+
+
+@app.route("/api/mcp/lookup-answer", methods=["POST"])
+def mcp_lookup_answer():
+    """Lookup saved application answers by field name(s) or pasted employer question without inventing answers."""
+    data = request.get_json() or {}
+    query = str(data.get("query", "")).strip()
+    mode = str(data.get("mode", "auto")).strip().lower()
+    if mode not in {"auto", "field", "question"}:
+        mode = "auto"
+    identity_id = str(data.get("identity_id", "")).strip()
+    return jsonify({"success": True, **_resolve_application_answers(query, mode=mode, identity_id=identity_id)})
+
+
+@app.route("/api/extension/question-bank", methods=["GET"])
+def extension_question_bank():
+    """Return the canonical ATS screening question bank merged with profile preferences."""
+    identity_id = str(request.args.get("identity_id", "")).strip()
+    payload = _build_question_bank_payload(identity_id)
+    return jsonify({
+        "success": True,
+        "version": payload["version"],
+        "questions": payload["questions"],
+        "custom_answers": payload["custom_answers"],
     })
 
 
