@@ -373,16 +373,44 @@ function JobInbox() {
     }
   }
 
-  async function promoteLead(lead) {
+  async function promoteLead(lead, options = {}) {
     if (!lead?.id) return;
+    const forceUnsuitable = options.forceUnsuitable === true;
+    const confirmProfileSwitch = options.confirmProfileSwitch === true;
+    const resumeMode = options.resumeMode || undefined;
     setLoading(true);
     setError("");
     try {
-      const data = await fetchJson(`/api/job-leads/${encodeURIComponent(lead.id)}/promote-to-draft`, { method: "POST" });
+      const payload = {
+        force_unsuitable: forceUnsuitable,
+        confirm_profile_switch: confirmProfileSwitch,
+      };
+      if (resumeMode) payload.resume_mode = resumeMode;
+      const data = await fetchJson(`/api/job-leads/${encodeURIComponent(lead.id)}/promote-to-draft`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
       if (data.draft?.id) {
         window.location.href = `/?draft=${encodeURIComponent(data.draft.id)}`;
       }
     } catch (err) {
+      if (err.data?.job_fit_blocked) {
+        const fit = err.data.job_fit || null;
+        const reason = (Array.isArray(fit?.reasons) && fit.reasons.length ? fit.reasons.join(" ") : fit?.message) || "Outside supported roles.";
+        if (window.confirm(`This role does not fit for us (${reason}). Are you sure you want to apply?`)) {
+          return promoteLead(lead, { forceUnsuitable: true, confirmProfileSwitch, resumeMode });
+        }
+        return;
+      }
+      if (err.data?.profile_switch_required) {
+        const nextMode = err.data.recommended_resume_mode;
+        const modeLabel = err.data.recommended_resume_mode_label || nextMode;
+        if (window.confirm(`This looks like a ${modeLabel} role that fits the ${modeLabel} profile. Do you want to switch to ${modeLabel} and continue?`)) {
+          return promoteLead(lead, { forceUnsuitable, confirmProfileSwitch: true, resumeMode: nextMode });
+        }
+        return;
+      }
       setError(err.message || "Could not create a resume draft.");
     } finally {
       setLoading(false);

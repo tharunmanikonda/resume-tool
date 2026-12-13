@@ -12241,35 +12241,37 @@ def create_extension_draft():
         force_unsuitable = bool(data.get("force_unsuitable", False))
         confirm_profile_switch = bool(data.get("confirm_profile_switch", False))
         current_mode = normalize_resume_mode(data.get("resume_mode"))
-        api_key = os.getenv("OPENAI_API_KEY", "").strip()
-        fit = check_job_fit_decision(
-            api_key=api_key,
-            company_name=context["company_name"],
-            role_title=context["role_title"],
-            location=context.get("location", ""),
-            job_description=context["job_description"],
-            resume_mode=current_mode,
-            cache_only=not bool(api_key),
-        )
-        if fit and not fit.get("suitable") and not force_unsuitable:
-            reason = fit.get("message") or "Outside supported roles."
-            return jsonify({
-                "success": False,
-                "error": f"This role does not fit for us: {reason} Are you sure you want to apply?",
-                "job_fit_blocked": True,
-                "job_fit": fit,
-            }), 409
-        recommended_mode = normalize_resume_mode(fit.get("recommended_resume_mode")) if fit else "professional"
-        if fit and fit.get("suitable") and recommended_mode in {"internship", "coop"} and current_mode != recommended_mode and not confirm_profile_switch:
-            mode_label = fit.get("recommended_resume_mode_label") or resume_mode_label(recommended_mode)
-            return jsonify({
-                "success": False,
-                "error": f"This looks like a {mode_label} role that fits the {mode_label} profile. Do you want to switch to {mode_label} and continue?",
-                "profile_switch_required": True,
-                "recommended_resume_mode": recommended_mode,
-                "recommended_resume_mode_label": mode_label,
-                "job_fit": fit,
-            }), 409
+        if not (force_unsuitable and confirm_profile_switch):
+            api_key = os.getenv("OPENAI_API_KEY", "").strip()
+            fit = check_job_fit_decision(
+                api_key=api_key,
+                company_name=context["company_name"],
+                role_title=context["role_title"],
+                location=context.get("location", ""),
+                job_description=context["job_description"],
+                resume_mode=current_mode,
+                cache_only=not bool(api_key),
+            )
+            if fit and not fit.get("suitable") and not force_unsuitable:
+                reasons = fit.get("reasons") if isinstance(fit.get("reasons"), list) else []
+                reason = " ".join(str(r) for r in reasons if r) or fit.get("message") or "Outside supported roles."
+                return jsonify({
+                    "success": False,
+                    "error": f"This role does not fit for us: {reason} Are you sure you want to apply?",
+                    "job_fit_blocked": True,
+                    "job_fit": fit,
+                }), 409
+            recommended_mode = normalize_resume_mode(fit.get("recommended_resume_mode")) if fit else "professional"
+            if fit and fit.get("suitable") and recommended_mode in {"internship", "coop"} and current_mode != recommended_mode and not confirm_profile_switch:
+                mode_label = fit.get("recommended_resume_mode_label") or resume_mode_label(recommended_mode)
+                return jsonify({
+                    "success": False,
+                    "error": f"This looks like a {mode_label} role that fits the {mode_label} profile. Do you want to switch to {mode_label} and continue?",
+                    "profile_switch_required": True,
+                    "recommended_resume_mode": recommended_mode,
+                    "recommended_resume_mode_label": mode_label,
+                    "job_fit": fit,
+                }), 409
         history = tracker_company_history(context["company_name"])
         snapshot = extension_profile_snapshot(
             str(data.get("identity_id", "")),
@@ -12444,35 +12446,37 @@ def promote_job_lead_to_draft(lead_id: str):
         force_unsuitable = bool(data.get("force_unsuitable", False))
         confirm_profile_switch = bool(data.get("confirm_profile_switch", False))
         current_mode = normalize_resume_mode(data.get("resume_mode"))
-        api_key = os.getenv("OPENAI_API_KEY", "").strip()
-        fit = check_job_fit_decision(
-            api_key=api_key,
-            company_name=context["company_name"],
-            role_title=context["role_title"],
-            location=context.get("location", ""),
-            job_description=context["job_description"],
-            resume_mode=current_mode,
-            cache_only=not bool(api_key),
-        )
-        if fit and not fit.get("suitable") and not force_unsuitable:
-            reason = fit.get("message") or "Outside supported roles."
-            return jsonify({
-                "success": False,
-                "error": f"This role does not fit for us: {reason} Are you sure you want to apply?",
-                "job_fit_blocked": True,
-                "job_fit": fit,
-            }), 409
-        recommended_mode = normalize_resume_mode(fit.get("recommended_resume_mode")) if fit else "professional"
-        if fit and fit.get("suitable") and recommended_mode in {"internship", "coop"} and current_mode != recommended_mode and not confirm_profile_switch:
-            mode_label = fit.get("recommended_resume_mode_label") or resume_mode_label(recommended_mode)
-            return jsonify({
-                "success": False,
-                "error": f"This looks like a {mode_label} role that fits the {mode_label} profile. Do you want to switch to {mode_label} and continue?",
-                "profile_switch_required": True,
-                "recommended_resume_mode": recommended_mode,
-                "recommended_resume_mode_label": mode_label,
-                "job_fit": fit,
-            }), 409
+        if not (force_unsuitable and confirm_profile_switch):
+            api_key = os.getenv("OPENAI_API_KEY", "").strip()
+            fit = check_job_fit_decision(
+                api_key=api_key,
+                company_name=context["company_name"],
+                role_title=context["role_title"],
+                location=context.get("location", ""),
+                job_description=context["job_description"],
+                resume_mode=current_mode,
+                cache_only=not bool(api_key),
+            )
+            if fit and not fit.get("suitable") and not force_unsuitable:
+                reasons = fit.get("reasons") if isinstance(fit.get("reasons"), list) else []
+                reason = " ".join(str(r) for r in reasons if r) or fit.get("message") or "Outside supported roles."
+                return jsonify({
+                    "success": False,
+                    "error": f"This role does not fit for us: {reason} Are you sure you want to apply?",
+                    "job_fit_blocked": True,
+                    "job_fit": fit,
+                }), 409
+            recommended_mode = normalize_resume_mode(fit.get("recommended_resume_mode")) if fit else "professional"
+            if fit and fit.get("suitable") and recommended_mode in {"internship", "coop"} and current_mode != recommended_mode and not confirm_profile_switch:
+                mode_label = fit.get("recommended_resume_mode_label") or resume_mode_label(recommended_mode)
+                return jsonify({
+                    "success": False,
+                    "error": f"This looks like a {mode_label} role that fits the {mode_label} profile. Do you want to switch to {mode_label} and continue?",
+                    "profile_switch_required": True,
+                    "recommended_resume_mode": recommended_mode,
+                    "recommended_resume_mode_label": mode_label,
+                    "job_fit": fit,
+                }), 409
         history = tracker_company_history(context["company_name"])
         data = request.get_json(silent=True) or {}
         snapshot = extension_profile_snapshot(

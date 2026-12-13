@@ -1850,7 +1850,7 @@ function App() {
     let activeResumeMode = modeOverride || resumeMode;
     let profileConfirmed = confirmProfileSwitch === true;
     if (!forceOverride && jobFit && jobFit.suitable === false) {
-      const reason = jobFit.message || "Outside supported roles.";
+      const reason = (Array.isArray(jobFit.reasons) && jobFit.reasons.length ? jobFit.reasons.join(" ") : jobFit.message) || "Outside supported roles.";
       if (!window.confirm(`This role does not fit for us (${reason}). Are you sure you want to apply?`)) return;
       forceOverride = true;
     }
@@ -1895,7 +1895,7 @@ function App() {
       if (actionError.data?.job_fit_blocked) {
         const fit = actionError.data.job_fit || null;
         setJobFit(fit);
-        const reason = fit?.message || "Outside supported roles.";
+        const reason = (Array.isArray(fit?.reasons) && fit.reasons.length ? fit.reasons.join(" ") : fit?.message) || "Outside supported roles.";
         if (window.confirm(`This role does not fit for us (${reason}). Are you sure you want to apply?`)) {
           return generateResume(true, activeResumeMode, profileConfirmed);
         }
