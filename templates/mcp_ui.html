@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume Bot Portal (/mcp)</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #2a2f3a;
+      --text: #e8ecf1;
+      --muted: #9aa3b2;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --info: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    h1 { font-size: 20px; margin: 0; }
+    h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+    .sub { font-size: 13px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 720px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      background: #0b0d11;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { min-height: 170px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    button, .btn-link {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #232833;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.primary, .btn-link.primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    button.primary:hover, .btn-link.primary:hover { background: var(--accent-dark); color: #fff; }
+    button.info { background: var(--info); color: #fff; border-color: var(--info); }
+    button.warn { background: var(--warn); color: #1c1200; border-color: var(--warn); }
+    button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .banner {
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: #101319;
+    }
+    .banner.ok { border-color: #166534; background: #052e16; color: #bbf7d0; }
+    .banner.warn { border-color: #92400e; background: #2c1a03; color: #fde68a; }
+    .banner.bad { border-color: #991b1b; background: #2a0a0a; color: #fecaca; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #232833;
+      color: var(--text);
+    }
+    .pill.ready, .pill.pdf_ready, .pill.applied { background: #14532d; color: #bbf7d0; }
+    .pill.failed { background: #7f1d1d; color: #fecaca; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; }
+    pre {
+      background: #0b0d11;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 12px;
+      max-height: 300px;
+    }
+    details summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+    .muted { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Resume Bot Portal</h1>
+        <div class="sub">Simple workflow for Dot: Check Fit &rarr; Generate Resume &rarr; Download PDF &rarr; Mark Applied</div>
+      </div>
+      <a class="btn-link" href="/">Full Dashboard</a>
+    </header>
+
+    <section class="card" aria-labelledby="step1-title">
+      <h2 id="step1-title">1. Screen Job &amp; Generate Resume</h2>
+      <div class="grid">
+        <div>
+          <label for="company_name">Company Name</label>
+          <input id="company_name" type="text" placeholder="e.g. Code Ocean" />
+        </div>
+        <div>
+          <label for="role_title">Role Title</label>
+          <input id="role_title" type="text" placeholder="e.g. Software Engineer" />
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 12px;">
+        <div>
+          <label for="job_url">Job URL (optional)</label>
+          <input id="job_url" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="identity_id">Contact Identity</label>
+          <select id="identity_id">
+            {% for ident in identities %}
+            <option value="{{ ident.id }}" {% if ident.id == default_identity_id %}selected{% endif %}>
+              {{ ident.label }} ({{ ident.email }})
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="resume_mode">Resume Mode</label>
+          <select id="resume_mode">
+            <option value="professional">Professional</option>
+            <option value="new_grad">New Grad</option>
+            <option value="internship">Internship</option>
+            <option value="coop">Co-op</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top: 12px;">
+        <label for="job_description">Full Job Description</label>
+        <textarea id="job_description" placeholder="Paste the complete job description here..."></textarea>
+      </div>
+      <div class="row">
+        <button id="btn_check_fit" type="button" class="info">Check Job Fit &amp; Duplicates</button>
+        <button id="btn_generate" type="button" class="primary">Generate Resume</button>
+        <button id="btn_clear" type="button">Clear Form</button>
+      </div>
+      <div id="fit_box" class="banner" style="display:none;" role="status"></div>
+      <div id="action_box" class="banner warn" style="display:none;" role="alert"></div>
+      <div id="error_box" class="banner bad" style="display:none;" role="alert"></div>
+    </section>
+
+    <section class="card" id="active_draft_card" aria-labelledby="step2-title" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h2 id="step2-title" style="margin:0;">2. Active Draft</h2>
+        <span id="draft_status_pill" class="pill">-</span>
+      </div>
+      <div id="draft_meta" class="muted" style="margin-top:6px;"></div>
+      <div id="draft_message" class="banner" style="display:none;" role="status"></div>
+      <div class="row">
+        <button id="btn_audit_apply" type="button" class="info" style="display:none;">Apply Review Changes</button>
+        <button id="btn_audit_keep" type="button" style="display:none;">Keep Current Draft</button>
+        <button id="btn_make_pdf" type="button" class="primary" style="display:none;">Generate PDF</button>
+        <a id="btn_download_pdf" class="btn-link primary" href="#" download style="display:none;">Download PDF</a>
+        <button id="btn_mark_applied" type="button" class="warn" style="display:none;">Mark Applied</button>
+        <button id="btn_refresh_draft" type="button">Refresh Status</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="step3-title">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="step3-title" style="margin:0;">3. Recent Drafts</h2>
+        <button id="btn_refresh_list" type="button">Refresh List</button>
+      </div>
+      <div style="overflow-x:auto; margin-top:8px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Mode</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="drafts_tbody">
+            <tr><td colspan="5" class="muted">Loading recent drafts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="profile_details">
+        <summary>4. Application Profile &amp; ATS Question Bank (for filling forms)</summary>
+        <div class="row">
+          <button id="btn_load_profile" type="button">Load Profile &amp; Question Bank</button>
+        </div>
+        <div id="profile_output" style="margin-top:12px;"></div>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    const PROCESSING = new Set(["queued", "analyzing", "generating_core", "generating_experience", "reviewing", "pdf_generating"]);
+    let activeDraftId = "";
+    let pollTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showBox(id, html, cls = "") {
+      const el = $(id);
+      el.className = "banner" + (cls ? " " + cls : "");
+      el.innerHTML = html;
+      el.style.display = "block";
+    }
+    function hideBox(id) { $(id).style.display = "none"; }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function formContext() {
+      const url = $("job_url").value.trim() || "https://manual.local/" + Date.now();
+      return {
+        source: "mcp_portal",
+        external_job_id: "",
+        url,
+        company_name: $("company_name").value.trim(),
+        role_title: $("role_title").value.trim(),
+        location: "",
+        job_description: $("job_description").value.trim(),
+      };
+    }
+
+    async function apiJson(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || data.message || ("HTTP " + res.status));
+        err.data = data;
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    async function checkJobFit() {
+      hideBox("error_box");
+      hideBox("action_box");
+      const ctx = formContext();
+      if (!ctx.job_description) {
+        showBox("error_box", "Paste a job description first.", "bad");
+        return;
+      }
+      $("btn_check_fit").disabled = true;
+      try {
+        const fitRes = await apiJson("/api/job-fit/check", {
+          method: "POST",
+          body: JSON.stringify({
+            context: ctx,
+            resume_mode: $("resume_mode").value,
+          }),
+        });
+        const fit = fitRes.job_fit || {};
+        let dupHtml = "";
+        if (ctx.company_name) {
+          try {
+            const hist = await apiJson("/api/tracker/company-history?company_name=" + encodeURIComponent(ctx.company_name));
+            dupHtml = `<br><strong>Company history:</strong> ${hist.count || 0} previous application(s).`;
+          } catch {}
+        }
+        if (fit.suitable) {
+          const rec = fit.recommended_resume_mode || "professional";
+          const recLabel = fit.recommended_resume_mode_label || rec;
+          showBox(
+            "fit_box",
+            `<strong>Suitable:</strong> ${esc(fit.message || "Supported role.")}<br><strong>Recommended mode:</strong> ${esc(recLabel)}${dupHtml}`,
+            "ok"
+          );
+          if ((rec === "internship" || rec === "coop") && $("resume_mode").value !== rec) {
+            showBox(
+              "action_box",
+              `This looks like a <strong>${esc(recLabel)}</strong> role. <button type="button" class="warn" id="btn_switch_mode">Switch to ${esc(recLabel)}</button>`,
+              "warn"
+            );
+            $("btn_switch_mode").onclick = () => {
+              $("resume_mode").value = rec;
+              hideBox("action_box");
+            };
+          }
+        } else {
+          const reasons = (Array.isArray(fit.reasons) && fit.reasons.length ? fit.reasons.join(" ") : fit.message) || "Outside supported roles.";
+          showBox("fit_box", `<strong>Not Suitable:</strong> ${esc(reasons)}${dupHtml}`, "bad");
+        }
+      } catch (e) {
+        showBox("error_box", esc(e.message), "bad");
+      } finally {
+        $("btn_check_fit").disabled = false;
+      }
+    }
+
+    async function generateResume(forceUnsuitable = false, confirmProfileSwitch = false, modeOverride = "") {
+      hideBox("error_box");
+      hideBox("action_box");
+      const ctx = formContext();
+      if (!ctx.company_name || !ctx.role_title || !ctx.job_description) {
+        showBox("error_box", "Company Name, Role Title, and Job Description are required.", "bad");
+        return;
+      }
+      const mode = modeOverride || $("resume_mode").value;
+      $("btn_generate").disabled = true;
+      try {
+        const data = await apiJson("/api/extension/drafts", {
+          method: "POST",
+          body: JSON.stringify({
+            context: ctx,
+            identity_id: $("identity_id").value,
+            resume_mode: mode,
+            force_unsuitable: forceUnsuitable === true,
+            confirm_profile_switch: confirmProfileSwitch === true,
+          }),
+        });
+        if (data.draft) {
+          selectDraft(data.draft);
+          loadDrafts();
+        }
+      } catch (e) {
+        if (e.data?.job_fit_blocked) {
+          const fit = e.data.job_fit || {};
+          const reasons = (Array.isArray(fit.reasons) && fit.reasons.length ? fit.reasons.join(" ") : fit.message) || "Outside supported roles.";
+          showBox(
+            "action_box",
+            `<strong>Blocked by Job Fit:</strong> ${esc(reasons)}<div class="row"><button type="button" class="danger" id="btn_force_gen">Generate Anyway</button><button type="button" id="btn_cancel_action">Cancel</button></div>`,
+            "bad"
+          );
+          $("btn_force_gen").onclick = () => generateResume(true, confirmProfileSwitch, mode);
+          $("btn_cancel_action").onclick = () => hideBox("action_box");
+          return;
+        }
+        if (e.data?.profile_switch_required) {
+          const nextMode = e.data.recommended_resume_mode;
+          const label = e.data.recommended_resume_mode_label || nextMode;
+          showBox(
+            "action_box",
+            `This looks like a <strong>${esc(label)}</strong> role. Switch to <strong>${esc(label)}</strong> profile and continue?<div class="row"><button type="button" class="warn" id="btn_confirm_switch">Switch to ${esc(label)} &amp; Generate</button><button type="button" id="btn_cancel_action">Cancel</button></div>`,
+            "warn"
+          );
+          $("btn_confirm_switch").onclick = () => {
+            $("resume_mode").value = nextMode;
+            generateResume(forceUnsuitable, true, nextMode);
+          };
+          $("btn_cancel_action").onclick = () => hideBox("action_box");
+          return;
+        }
+        showBox("error_box", esc(e.message), "bad");
+      } finally {
+        $("btn_generate").disabled = false;
+      }
+    }
+
+    function selectDraft(draft) {
+      activeDraftId = draft.id;
+      $("active_draft_card").style.display = "block";
+      const status = draft.status || "unknown";
+      const audit = draft.audit_status || "not_started";
+      $("draft_status_pill").textContent = status;
+      $("draft_status_pill").className = "pill " + status;
+      $("draft_meta").innerHTML = `<strong>${esc(draft.company_name)}</strong> &mdash; ${esc(draft.role_title)} | ID: <code>${esc(draft.id)}</code> | Mode: ${esc(draft.resume_mode || "professional")} | Audit: ${esc(audit)} | Rev: ${draft.resume_revision || 1}`;
+
+      $("btn_audit_apply").style.display = audit === "changes_suggested" ? "inline-flex" : "none";
+      $("btn_audit_keep").style.display = (audit === "changes_suggested" || audit === "manual_attention") ? "inline-flex" : "none";
+
+      const auditOk = ["approved", "applied", "kept_current"].includes(audit);
+      $("btn_make_pdf").style.display = (status === "ready" && auditOk && !draft.locked) ? "inline-flex" : "none";
+
+      const pdfReady = status === "pdf_ready" && draft.pdf_path && !draft.pdf_stale;
+      const dl = $("btn_download_pdf");
+      if (pdfReady || (status === "applied" && draft.pdf_path)) {
+        dl.href = "/api/download?path=" + encodeURIComponent(draft.pdf_path);
+        dl.style.display = "inline-flex";
+      } else {
+        dl.style.display = "none";
+      }
+      $("btn_mark_applied").style.display = (pdfReady && !draft.locked) ? "inline-flex" : "none";
+
+      if (draft.last_error) {
+        showBox("draft_message", `<strong>Error:</strong> ${esc(draft.last_error)}`, "bad");
+      } else if (audit === "changes_suggested") {
+        showBox("draft_message", "Review suggested edits. Click <strong>Apply Review Changes</strong> or <strong>Keep Current Draft</strong> before generating PDF.", "warn");
+      } else if (status === "applied") {
+        showBox("draft_message", "Marked as <strong>Applied</strong> and logged in Tracker.", "ok");
+      } else if (pdfReady) {
+        showBox("draft_message", "PDF is ready! Click <strong>Download PDF</strong>, upload it to the ATS, then click <strong>Mark Applied</strong>.", "ok");
+      } else if (PROCESSING.has(status)) {
+        showBox("draft_message", `Processing stage: <strong>${esc(draft.stage || status)}</strong> (auto-refreshing every 3s)...`, "");
+      } else {
+        hideBox("draft_message");
+      }
+
+      if (pollTimer) clearTimeout(pollTimer);
+      if (PROCESSING.has(status)) {
+        pollTimer = setTimeout(() => refreshActiveDraft(), 3000);
+      }
+    }
+
+    async function refreshActiveDraft() {
+      if (!activeDraftId) return;
+      try {
+        const data = await apiJson("/api/extension/drafts/" + encodeURIComponent(activeDraftId));
+        if (data.draft) selectDraft(data.draft);
+      } catch (e) {
+        showBox("draft_message", esc(e.message), "bad");
+      }
+    }
+
+    async function loadDrafts() {
+      try {
+        const data = await apiJson("/api/extension/drafts");
+        const list = (data.drafts || []).slice(0, 10);
+        if (!list.length) {
+          $("drafts_tbody").innerHTML = '<tr><td colspan="5" class="muted">No drafts yet.</td></tr>';
+          return;
+        }
+        $("drafts_tbody").innerHTML = list.map((d) => {
+          const dlBtn = d.pdf_path && !d.pdf_stale
+            ? `<a class="btn-link" href="/api/download?path=${encodeURIComponent(d.pdf_path)}" download>PDF</a>`
+            : "";
+          return `<tr>
+            <td>${esc(d.company_name)}</td>
+            <td>${esc(d.role_title)}</td>
+            <td>${esc(d.resume_mode || "professional")}</td>
+            <td><span class="pill ${esc(d.status)}">${esc(d.status)}</span></td>
+            <td><button type="button" data-select-id="${esc(d.id)}">Open</button> ${dlBtn}</td>
+          </tr>`;
+        }).join("");
+        $("drafts_tbody").querySelectorAll("button[data-select-id]").forEach((btn) => {
+          btn.onclick = async () => {
+            const d = await apiJson("/api/extension/drafts/" + encodeURIComponent(btn.dataset.selectId));
+            if (d.draft) {
+              selectDraft(d.draft);
+              window.scrollTo({ top: $("active_draft_card").offsetTop - 12, behavior: "smooth" });
+            }
+          };
+        });
+      } catch (e) {
+        $("drafts_tbody").innerHTML = `<tr><td colspan="5" class="muted">${esc(e.message)}</td></tr>`;
+      }
+    }
+
+    async function loadProfileAndQuestions() {
+      const ident = encodeURIComponent($("identity_id").value);
+      $("profile_output").innerHTML = '<div class="muted">Loading...</div>';
+      try {
+        const [prof, bank] = await Promise.all([
+          apiJson("/api/extension/autofill-profile?identity_id=" + ident),
+          apiJson("/api/extension/question-bank?identity_id=" + ident),
+        ]);
+        const qs = (bank.questions || []).filter((q) => q.resolved_answer);
+        $("profile_output").innerHTML = `
+          <div class="muted" style="margin-bottom:6px;"><strong>Contact &amp; Autofill Profile</strong></div>
+          <pre>${esc(JSON.stringify(prof.profile || {}, null, 2))}</pre>
+          <div class="muted" style="margin:10px 0 6px;"><strong>Resolved Question Bank (${qs.length})</strong></div>
+          <pre>${esc(JSON.stringify(qs.map((q) => ({ id: q.id, question: q.question || q.label, answer: q.resolved_answer })), null, 2))}</pre>
+        `;
+      } catch (e) {
+        $("profile_output").innerHTML = `<div class="banner bad">${esc(e.message)}</div>`;
+      }
+    }
+
+    $("btn_check_fit").onclick = checkJobFit;
+    $("btn_generate").onclick = () => generateResume(false, false, "");
+    $("btn_clear").onclick = () => {
+      ["company_name", "role_title", "job_url", "job_description"].forEach((id) => { $(id).value = ""; });
+      hideBox("fit_box"); hideBox("action_box"); hideBox("error_box");
+    };
+    $("btn_refresh_draft").onclick = refreshActiveDraft;
+    $("btn_refresh_list").onclick = loadDrafts;
+    $("btn_load_profile").onclick = loadProfileAndQuestions;
+
+    $("btn_audit_apply").onclick = async () => {
+      const data = await apiJson(`/api/extension/drafts/${encodeURIComponent(activeDraftId)}/audit/apply`, { method: "POST" });
+      if (data.draft) selectDraft(data.draft);
+    };
+    $("btn_audit_keep").onclick = async () => {
+      const data = await apiJson(`/api/extension/drafts/${encodeURIComponent(activeDraftId)}/audit/keep-current`, { method: "POST" });
+      if (data.draft) selectDraft(data.draft);
+    };
+    $("btn_make_pdf").onclick = async () => {
+      $("btn_make_pdf").disabled = true;
+      try {
+        const data = await apiJson(`/api/extension/drafts/${encodeURIComponent(activeDraftId)}/pdf`, { method: "POST" });
+        if (data.draft) { selectDraft(data.draft); loadDrafts(); }
+      } catch (e) {
+        showBox("draft_message", esc(e.message), "bad");
+      } finally {
+        $("btn_make_pdf").disabled = false;
+      }
+    };
+    $("btn_mark_applied").onclick = async () => {
+      try {
+        const data = await apiJson(`/api/extension/drafts/${encodeURIComponent(activeDraftId)}/mark-applied`, {
+          method: "POST",
+          body: JSON.stringify({ source: "Dot Bot" }),
+        });
+        if (data.draft) { selectDraft(data.draft); loadDrafts(); }
+      } catch (e) {
+        showBox("draft_message", esc(e.message), "bad");
+      }
+    };
+
+    loadDrafts();
+  </script>
+</body>
+</html>

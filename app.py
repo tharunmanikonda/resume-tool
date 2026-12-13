@@ -12141,6 +12141,16 @@ def extension_status():
     })
 
 
+@app.route("/mcp", methods=["GET"])
+def mcp_bot_portal():
+    """Simple, bot-friendly web UI behind Cloudflare Access for screening, generating, downloading PDFs, and marking applied."""
+    return render_template(
+        "mcp_ui.html",
+        identities=current_identity_profiles(),
+        default_identity_id=current_default_identity_id(),
+    )
+
+
 @app.route("/api/extension/question-bank", methods=["GET"])
 def extension_question_bank():
     """Return the canonical ATS screening question bank merged with profile preferences."""
