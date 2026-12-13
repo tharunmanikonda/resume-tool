@@ -372,7 +372,7 @@ _routes = [
     Route("/downloads/{token:str}", download, methods=["GET"]),
 ]
 if hasattr(mcp, "streamable_http_app"):
-    _routes.append(Mount("/stream", app=mcp.streamable_http_app()))
+    _routes.append(Mount("/mcp", app=mcp.streamable_http_app()))
 _routes.append(Mount("/", app=mcp.sse_app()))
 application = Starlette(routes=_routes)
 application = McpAuthenticationMiddleware(application)

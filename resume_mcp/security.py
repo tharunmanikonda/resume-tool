@@ -108,15 +108,28 @@ def authenticate_api_key(headers) -> None:
 
 def authenticate_headers(headers) -> str:
     authenticate_api_key(headers)
-    poke_user_id = str(headers.get("x-poke-user-id", "")).strip()
-    if not poke_user_id or poke_user_id not in allowed_users():
-        if poke_user_id:
-            logger.warning(
-                "Rejected Poke user ID %r. Add it to MCP_ALLOWED_POKE_USER_IDS and restart the MCP server.",
-                poke_user_id[:200],
-            )
-        raise AuthenticationError("X-Poke-User-Id is missing or not allowed.")
-    return poke_user_id
+    allowed = allowed_users()
+    user_id = (
+        str(headers.get("x-dot-user-id", "")).strip()
+        or str(headers.get("x-user-id", "")).strip()
+        or str(headers.get("x-poke-user-id", "")).strip()
+    )
+    if not user_id:
+        default_user = os.getenv("MCP_DEFAULT_USER_ID", "").strip()
+        if default_user and default_user in allowed:
+            return default_user
+        if len(allowed) == 1:
+            return next(iter(allowed))
+        raise AuthenticationError(
+            "User ID header (X-Dot-User-Id, X-User-Id, or X-Poke-User-Id) is missing and no single default user is configured."
+        )
+    if user_id not in allowed:
+        logger.warning(
+            "Rejected Poke user ID %r. Add it to MCP_ALLOWED_POKE_USER_IDS and restart the MCP server.",
+            user_id[:200],
+        )
+        raise AuthenticationError("User ID is not allowed.")
+    return user_id
 
 
 def serializer() -> URLSafeTimedSerializer:

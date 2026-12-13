@@ -149,3 +149,11 @@ def test_file_metadata_returns_sha256_and_size(tmp_path):
     assert len(meta["pdf"]["sha256"]) == 64
     assert meta["pdf"]["content_type"] == "application/pdf"
     assert meta["pdf"]["expires_at"]
+
+
+def test_bearer_only_auth_maps_to_sole_allowed_user(monkeypatch):
+    monkeypatch.setenv("MCP_API_KEY", "secret")
+    monkeypatch.setenv("MCP_ALLOWED_POKE_USER_IDS", "owner-1")
+    monkeypatch.delenv("MCP_DEFAULT_USER_ID", raising=False)
+    assert security.authenticate_headers({"authorization": "Bearer secret"}) == "owner-1"
+    assert security.authenticate_headers({"authorization": "Bearer secret", "x-dot-user-id": "owner-1"}) == "owner-1"
