@@ -225,7 +225,7 @@ OPENAI_BACKGROUND_POLL_INTERVAL_SECONDS = float(
 OPENAI_API_URL = "https://api.openai.com/v1/responses"
 OPENAI_DECISIONS_API_URL = "https://api.openai.com/v1/decisions"
 JOB_FIT_MODEL = os.getenv("OPENAI_JOB_FIT_MODEL", "gpt-6-luna")
-JOB_FIT_PROMPT_VERSION = "job-fit-v5-data-center"
+JOB_FIT_PROMPT_VERSION = "job-fit-v8-student-modes"
 JOB_FIT_TIMEOUT_SECONDS = int(os.getenv("OPENAI_JOB_FIT_TIMEOUT_SECONDS", "60"))
 JOB_FIT_THRESHOLD = float(os.getenv("OPENAI_JOB_FIT_THRESHOLD", "0.70"))
 
@@ -5692,25 +5692,18 @@ def check_job_fit_decision(
             "resume, profile, or list of currently documented skills. Judge the actual duties and "
             "required skills, not the job title alone. Software engineering, backend, frontend, full-stack, "
             "data engineering, AI/ML engineering, cloud, DevOps, platform, and software-centric application "
-            "engineering may qualify. A role titled Application Engineer or Software Engineer does not qualify "
-            "when its work is primarily HVAC, mechanical, civil, electrical hardware, construction, manufacturing "
-            "process, field maintenance/service, or unrelated sales. Specialized software stacks such as Android, "
-            "iOS, embedded, ERP, or security still qualify when the work is fundamentally software engineering. "
-            "Data center IT operations are also supported: server hardware deployment, rack-and-stack, break-fix, "
-            "remote hands, networking/cabling, operating-system support and infrastructure incident management. "
-            "Distinguish these from facilities-only HVAC, electrical power, cooling or construction work.\n\nJob posting:\n"
+            "engineering may qualify. Always judge by the actual day-to-day responsibilities in the job description, NEVER accept or reject based on job title alone. "
+            "A role titled Application Engineer or Software Engineer does not qualify when its day-to-day work is primarily HVAC, mechanical, civil, electrical hardware, FPGA/ASIC/silicon/Verilog/RTL, board-level firmware, construction, manufacturing process, field maintenance/service, or unrelated sales. "
+            "Also reject roles whose primary duties are IT/corporate security operations (SOC, GRC, compliance audit, IAM/endpoint admin), or non-SWE functional ERP/CRM configuration or policy/research consulting. "
+            "Core software tracks still qualify when the day-to-day work is fundamentally software engineering: Backend, Full-Stack, Frontend, AI/ML, Data Engineering, Cloud/DevOps/SRE/Platform, Mobile (Android/iOS/React Native), QA/SDET, and application security engineering (including software engineering internships and co-ops). "
+            "Data center IT operations (rack-and-stack, server hardware deployment/break-fix, remote hands, cabling, facilities/HVAC/power) do NOT qualify unless the primary duties are software/cloud/DevOps engineering.\n\nJob posting:\n"
             + json.dumps(evidence, ensure_ascii=True, sort_keys=True)
         ),
         "questions": [
             {
                 "type": "predicate",
-                "name": "data_center_related",
-                "instructions": "Are the primary duties hands-on data center IT infrastructure operations, server hardware support, rack-and-stack, remote hands, cabling or infrastructure support? Software development merely hosted in a data center and facilities-only power/cooling/HVAC do not qualify.",
-            },
-            {
-                "type": "predicate",
                 "name": "software_related",
-                "instructions": "Are the role's primary responsibilities genuinely computer-science or software/data/AI/cloud engineering related?",
+                "instructions": "Based strictly on day-to-day responsibilities (not job title alone), are the primary duties genuinely software/data/AI/cloud/DevOps/Mobile/QA engineering (including software internships and co-ops) rather than hardware/FPGA/silicon/board-firmware, data center rack-and-stack/IT ops, corporate IT/SOC/GRC compliance, functional ERP admin, or non-SWE consulting?",
             },
             {
                 "type": "predicate",
@@ -5721,6 +5714,16 @@ def check_job_fit_decision(
                 "type": "predicate",
                 "name": "advanced_seniority_scope",
                 "instructions": "Even without a numeric requirement, is this role genuinely scoped for staff, principal, lead, architect, or similarly advanced seniority through organization-wide technical leadership, architecture ownership, or leadership of multiple teams? Judge responsibilities, not title alone.",
+            },
+            {
+                "type": "predicate",
+                "name": "internship_role",
+                "instructions": "Is this role specifically a student internship program?",
+            },
+            {
+                "type": "predicate",
+                "name": "coop_role",
+                "instructions": "Is this role specifically a student co-op program?",
             },
         ],
     }
@@ -5740,7 +5743,6 @@ def check_job_fit_decision(
         if isinstance(answer, dict) and answer.get("type") == "predicate" and answer.get("name") and isinstance(answer.get("probability"), (int, float))
     }
     required = {
-        "data_center_related",
         "software_related",
         "over_six_years_required",
         "advanced_seniority_scope",
@@ -5749,19 +5751,26 @@ def check_job_fit_decision(
         raise RuntimeError("OpenAI returned an incomplete job fit decision.")
 
     reasons = []
-    category = data_center_resume.CATEGORY if probabilities["data_center_related"] >= JOB_FIT_THRESHOLD else "software_engineering"
-    if probabilities["software_related"] < JOB_FIT_THRESHOLD and category != data_center_resume.CATEGORY:
-        reasons.append("The primary responsibilities are outside supported software and data center IT infrastructure roles.")
+    category = "software_engineering"
+    if probabilities["software_related"] < JOB_FIT_THRESHOLD:
+        reasons.append("The primary responsibilities are outside supported software engineering roles.")
     if probabilities["over_six_years_required"] >= JOB_FIT_THRESHOLD:
         reasons.append("The job requires more than six years of relevant professional experience.")
     if probabilities["advanced_seniority_scope"] >= JOB_FIT_THRESHOLD:
         reasons.append("The responsibilities indicate staff, principal, lead, architect, or equivalent advanced scope.")
     suitable = not reasons
+    recommended_resume_mode = "professional"
+    if probabilities.get("coop_role", 0.0) >= JOB_FIT_THRESHOLD:
+        recommended_resume_mode = "coop"
+    elif probabilities.get("internship_role", 0.0) >= JOB_FIT_THRESHOLD:
+        recommended_resume_mode = "internship"
     result = {
         "status": "suitable" if suitable else "not_suitable",
         "suitable": suitable,
         "category": category,
-        "category_label": "Data Center / IT Infrastructure" if category == data_center_resume.CATEGORY else "Software / Data Engineering",
+        "category_label": "Software / Data Engineering",
+        "recommended_resume_mode": recommended_resume_mode,
+        "recommended_resume_mode_label": resume_mode_label(recommended_resume_mode),
         "message": (
             "This is a supported technical role within the supported seniority range."
             if suitable
@@ -12229,6 +12238,38 @@ def create_extension_draft():
         preflight = current_job_preflight(context.get("job_description", ""), context.get("company_name", ""))
         if preflight.get("blocked"):
             return job_preflight_blocked_response(preflight)
+        force_unsuitable = bool(data.get("force_unsuitable", False))
+        confirm_profile_switch = bool(data.get("confirm_profile_switch", False))
+        current_mode = normalize_resume_mode(data.get("resume_mode"))
+        api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        fit = check_job_fit_decision(
+            api_key=api_key,
+            company_name=context["company_name"],
+            role_title=context["role_title"],
+            location=context.get("location", ""),
+            job_description=context["job_description"],
+            resume_mode=current_mode,
+            cache_only=not bool(api_key),
+        )
+        if fit and not fit.get("suitable") and not force_unsuitable:
+            reason = fit.get("message") or "Outside supported roles."
+            return jsonify({
+                "success": False,
+                "error": f"This role does not fit for us: {reason} Are you sure you want to apply?",
+                "job_fit_blocked": True,
+                "job_fit": fit,
+            }), 409
+        recommended_mode = normalize_resume_mode(fit.get("recommended_resume_mode")) if fit else "professional"
+        if fit and fit.get("suitable") and recommended_mode in {"internship", "coop"} and current_mode != recommended_mode and not confirm_profile_switch:
+            mode_label = fit.get("recommended_resume_mode_label") or resume_mode_label(recommended_mode)
+            return jsonify({
+                "success": False,
+                "error": f"This looks like a {mode_label} role that fits the {mode_label} profile. Do you want to switch to {mode_label} and continue?",
+                "profile_switch_required": True,
+                "recommended_resume_mode": recommended_mode,
+                "recommended_resume_mode_label": mode_label,
+                "job_fit": fit,
+            }), 409
         history = tracker_company_history(context["company_name"])
         snapshot = extension_profile_snapshot(
             str(data.get("identity_id", "")),
@@ -12400,6 +12441,38 @@ def promote_job_lead_to_draft(lead_id: str):
         preflight = current_job_preflight(context.get("job_description", ""), context.get("company_name", ""))
         if preflight.get("blocked"):
             return job_preflight_blocked_response(preflight)
+        force_unsuitable = bool(data.get("force_unsuitable", False))
+        confirm_profile_switch = bool(data.get("confirm_profile_switch", False))
+        current_mode = normalize_resume_mode(data.get("resume_mode"))
+        api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        fit = check_job_fit_decision(
+            api_key=api_key,
+            company_name=context["company_name"],
+            role_title=context["role_title"],
+            location=context.get("location", ""),
+            job_description=context["job_description"],
+            resume_mode=current_mode,
+            cache_only=not bool(api_key),
+        )
+        if fit and not fit.get("suitable") and not force_unsuitable:
+            reason = fit.get("message") or "Outside supported roles."
+            return jsonify({
+                "success": False,
+                "error": f"This role does not fit for us: {reason} Are you sure you want to apply?",
+                "job_fit_blocked": True,
+                "job_fit": fit,
+            }), 409
+        recommended_mode = normalize_resume_mode(fit.get("recommended_resume_mode")) if fit else "professional"
+        if fit and fit.get("suitable") and recommended_mode in {"internship", "coop"} and current_mode != recommended_mode and not confirm_profile_switch:
+            mode_label = fit.get("recommended_resume_mode_label") or resume_mode_label(recommended_mode)
+            return jsonify({
+                "success": False,
+                "error": f"This looks like a {mode_label} role that fits the {mode_label} profile. Do you want to switch to {mode_label} and continue?",
+                "profile_switch_required": True,
+                "recommended_resume_mode": recommended_mode,
+                "recommended_resume_mode_label": mode_label,
+                "job_fit": fit,
+            }), 409
         history = tracker_company_history(context["company_name"])
         data = request.get_json(silent=True) or {}
         snapshot = extension_profile_snapshot(

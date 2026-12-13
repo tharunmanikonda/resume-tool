@@ -6,23 +6,19 @@ import app as resume_app
 import data_center_resume
 
 
-def test_decision_classifies_data_center_without_software_duties(monkeypatch):
+def test_decision_rejects_data_center_without_software_duties(monkeypatch):
     monkeypatch.setattr(resume_app, "get_cached_ai_stage_result", lambda _key: None)
     monkeypatch.setattr(resume_app, "save_cached_ai_stage_result", lambda **_kwargs: None)
     monkeypatch.setattr(resume_app, "_request_openai_json", lambda **_kwargs: {
         "answers": [
-            {"type": "predicate", "name": "data_center_related", "probability": 0.98},
             {"type": "predicate", "name": "software_related", "probability": 0.10},
             {"type": "predicate", "name": "over_six_years_required", "probability": 0.01},
             {"type": "predicate", "name": "advanced_seniority_scope", "probability": 0.01},
         ],
     })
     decision = resume_app.classify_resume_job("test-key", "Install HPE servers, perform break-fix and rack-and-stack, troubleshoot Linux and cabling.")
-    assert decision["suitable"] is True
-    assert decision["category"] == data_center_resume.CATEGORY
-    routed = resume_app.apply_resume_category({"generation_route_key": "platform_distributed"}, decision)
-    assert resume_app.prompt_family_key_for_analysis(routed) == data_center_resume.CATEGORY
-    assert resume_app.skill_category_order_key_for_analysis(routed) == data_center_resume.CATEGORY
+    assert decision["suitable"] is False
+    assert decision["status"] == "not_suitable"
 
 
 def test_hpe_snapshot_is_single_entry_and_does_not_change_regular_profile():

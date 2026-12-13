@@ -156,7 +156,7 @@ FAMILIES = {
         grounding_rules=_general_grounding_rules("languages, frameworks, databases, caches, search engines, and cloud/CI tools", include_ai=True),
     ),
     "software_qa": PromptFamily(
-        "Lead with documented software test design, UI or API automation, regression coverage, defect reproduction, or release checks. When direct software testing is unavailable for a role, use its closest supported quality-related work in its original terms.",
+        "Lead with documented software test design, UI or API automation, regression coverage, defect reproduction, or release checks. Never use vague filler like 'Foundational' or leak internal planning phrasing such as 'Plans include...' in the summary. When direct software testing is unavailable for a role, use its closest supported quality-related work in its original terms.",
         "ATS / Recruiter Layer: Use documented testing frameworks, test environments, accessibility tools, and CI test integration. Keep static analysis and data validation under their actual capabilities.",
         "Distinguish executable software tests from static analysis, model evaluation, and production data checks. Do not label those activities functional testing, regression suites, formal test strategy, or defect triage without evidence. Keep hardware testing and unrelated operations out. Cross-Stack Depth: Lead with test plan design, automated test suites, regression coverage, and defect reproduction (3–4 bullets), but include 1–2 bullets showing direct integration with the underlying backend APIs or frontend UI components under test.",
         hm_depth=(
@@ -276,7 +276,7 @@ FAMILIES = {
     ),
     "platform_systems": PromptFamily(
         "Lead with infrastructure or system work, deployment, reliability, observability, and performance trade-offs.",
-        "ATS / Recruiter Layer: Explicitly capture Linux, Kubernetes, Terraform, Docker, Prometheus, Grafana, AWS/GCP, and CI/CD pipelines.",
+        "ATS / Recruiter Layer: Prioritize the JD's named cloud provider, IaC, and CI/CD tools first (AWS, Azure, or GCP; Terraform, Bicep, or CloudFormation; GitHub Actions, GitLab CI, or Azure DevOps) alongside Linux, Kubernetes, Docker, Prometheus, and Grafana.",
         "Keep the candidate's service boundaries and on-call or infrastructure ownership accurate. Avoid unsupported scale or uptime.",
         hm_depth=(
             "Hiring Manager Layer: Emphasize MTTR reduction, traffic routing, graceful degradation, "
@@ -466,8 +466,8 @@ class DataSpecialty(NamedTuple):
 
 SOFTWARE_SPECIALTIES = {
     "software_frontend": DataSpecialty("software_engineering", PromptFamily(
-        "Lead with frontend UI architecture, React/TypeScript component systems, state management, responsive UX, data visualizations, and client performance optimization, while keeping 1-2 bullets on backend API contracts or telemetry.",
-        "ATS / Recruiter Layer: Prioritize Frontend Engineering (React.js, TypeScript, JavaScript, HTML5, CSS3, Redux, Jest, Axios) alongside Programming Languages, Testing & Quality, and Backend API integration.",
+        "Lead with frontend UI architecture using the JD's primary framework (React/Next.js, Angular, or Vue.js with TypeScript), component systems, state management, responsive UX, data visualizations, and client performance optimization, while keeping 1-2 bullets on backend API contracts or telemetry.",
+        "ATS / Recruiter Layer: Prioritize Frontend Engineering using the JD's named framework, state management, and UI testing tools first (e.g., React/Next.js/Redux, Angular/RxJS, or Vue.js with TypeScript, HTML5, CSS3, Jest/Cypress), alongside Programming Languages, Testing & Quality, and Backend API integration.",
         "Keep frontend/UI engineering primary (3-4 bullets per role). Ground every UI, component, dashboard, API integration, and test claim in documented candidate capabilities; never invent unsupported frontend frameworks.",
         hm_depth=(
             "Hiring Manager Layer: Focus on reusable component architecture, rendering/bundle optimization, state management, "
@@ -493,14 +493,14 @@ SOFTWARE_SPECIALTIES = {
         ),
     ), ("Frontend Engineering", "Backend Engineering", "Programming Languages", "Data & Storage", "Cloud & Infrastructure", "Testing & Quality")),
     "software_mobile": DataSpecialty("software_engineering", PromptFamily(
-        "Lead with mobile client architecture (Swift/SwiftUI, React Native), responsive mobile UI components, offline caching, and device performance, while keeping 1-2 bullets on BFF API integration, auth, or real-time sync.",
-        "ATS / Recruiter Layer: Prioritize Mobile Engineering (Swift, SwiftUI, React Native, TypeScript, iOS/Android), followed by Backend/BFF APIs, Real-Time Sync, and CI/CD.",
-        "Lead with mobile app UI and device performance while showing full-lifecycle senior depth across BFF APIs and real-time event feeds.",
+        "Mirror the JD's target platform and title framing in the summary (Android Engineer, iOS Engineer, or Mobile Engineer as appropriate) without inventing fake past job titles. Match the JD's actual mobile stack: use Kotlin, Jetpack Compose, and Android SDK for Android JDs, Swift/SwiftUI for iOS JDs, or React Native/TypeScript for cross-platform JDs — never push Swift/SwiftUI onto Android roles. Lead with mobile client architecture, responsive UI components, offline caching, and device performance, while keeping 1-2 bullets on BFF API integration, auth, or real-time sync.",
+        "ATS / Recruiter Layer: Prioritize the JD's mobile platform stack first (Kotlin/Jetpack Compose/Android SDK for Android, Swift/SwiftUI for iOS, or React Native/TypeScript for cross-platform), followed by Backend/BFF APIs, Real-Time Sync, and CI/CD.",
+        "Lead with mobile app UI and device performance aligned to the JD's target platform while showing full-lifecycle senior depth across BFF APIs and real-time event feeds.",
         hm_depth=(
             "Hiring Manager Layer: Focus on mobile UI responsiveness, offline storage/sync, BFF API contracts, "
             "push/real-time telemetry, and mobile release automation."
         ),
-    ), ("Frontend Engineering", "Programming Languages", "Backend Engineering", "Data & Storage", "Testing & Quality", "DevOps & CI/CD")),
+    ), ("Mobile Development", "Programming Languages", "Frontend Engineering", "Backend Engineering", "Data & Storage", "Testing & Quality", "DevOps & CI/CD")),
     "software_ai": DataSpecialty("software_engineering", PromptFamily(
         "Balance ~50% Applied GenAI service engineering (calling OpenAI/Anthropic APIs, prompt design, structured outputs, source grounding/RAG, guardrails, evaluation) with ~50% core backend/cloud engineering (FastAPI REST APIs, data validation pipelines, AWS S3/Lambda/ECS/RDS, Docker, Terraform, pytest, CI/CD). Keep Uber grounded in backend services, data pipelines, and validation without anachronistic GenAI claims.",
         "ATS / Recruiter Layer: Prioritize Backend Engineering (Python, FastAPI, REST APIs, Node.js), AI & LLM Systems (OpenAI API, Anthropic API, Prompt Engineering, RAG, pgvector, Structured Outputs), Cloud & Infrastructure (AWS, Docker, Terraform), Data & Storage (PostgreSQL, SQL, Redis), and Testing & Quality (PyTest, CI/CD).",

@@ -966,7 +966,7 @@ def test_software_engineering_stage_prompts_isolate_lens_and_allow_jd_stack():
         assert "Do NOT waste precious bullet words" not in prompt
         assert "NICHE SKILL MANDATORY ACTIVATION GATE" not in prompt
     plan_p = story.stage_prompt("plan", inputs)
-    assert plan_p.startswith("ROLE LENS PERSPECTIVE:\nSoftware Engineering Lens:")
+    assert "ROLE LENS PERSPECTIVE:\nSoftware Engineering Lens:" in plan_p
     assert "Frontend Engineering Lens:" not in plan_p
     assert "DON'T: Treat standard JD" in plan_p
     assert "Never add standard JD languages" in story.stage_prompt("targeting", inputs)
@@ -978,6 +978,19 @@ def test_power_platform_stage_prompt_preserves_strict_story_grounding():
     plan_p = story.stage_prompt("plan", inputs)
     assert "do not supply facts about past work" in plan_p
     assert "name only Microsoft products substantiated by the selected stories" in plan_p
+
+
+def test_stage_prompt_shared_prefix_for_cross_family_caching():
+    import os
+    swe = {"generation_route": "software_engineering"}
+    qa = {"generation_route": "software_qa"}
+    plat = {"generation_route": "platform_systems"}
+    for stage in ("core", "experience", "repair", "review"):
+        p1 = story.stage_prompt(stage, swe)
+        p2 = story.stage_prompt(stage, qa)
+        p3 = story.stage_prompt(stage, plat)
+        prefix_len = len(os.path.commonprefix([p1, p2, p3]))
+        assert prefix_len >= 4000, f"{stage} shared prefix too short: {prefix_len}"
 
 
 def test_all_twenty_families_have_isolated_per_family_prompts():

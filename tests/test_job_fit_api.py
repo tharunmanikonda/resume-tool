@@ -40,7 +40,7 @@ def test_job_fit_endpoint_uses_decisions_and_returns_suitable(monkeypatch):
     assert captured["url"] == "https://api.openai.com/v1/decisions"
     assert captured["payload"]["model"] == "gpt-6-luna"
     assert [item["name"] for item in captured["payload"]["questions"]] == [
-        "data_center_related", "software_related", "over_six_years_required", "advanced_seniority_scope"
+        "software_related", "over_six_years_required", "advanced_seniority_scope", "internship_role", "coop_role"
     ]
     assert "candidate_profile" not in captured["payload"]["input"]
 

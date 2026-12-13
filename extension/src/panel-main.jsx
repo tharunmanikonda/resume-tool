@@ -1845,7 +1845,22 @@ function App() {
     }
   }
 
-  async function generateResume() {
+  async function generateResume(forceUnsuitable = false, modeOverride = null, confirmProfileSwitch = false) {
+    let forceOverride = forceUnsuitable === true;
+    let activeResumeMode = modeOverride || resumeMode;
+    let profileConfirmed = confirmProfileSwitch === true;
+    if (!forceOverride && jobFit && jobFit.suitable === false) {
+      const reason = jobFit.message || "Outside supported roles.";
+      if (!window.confirm(`This role does not fit for us (${reason}). Are you sure you want to apply?`)) return;
+      forceOverride = true;
+    }
+    if (!profileConfirmed && jobFit && jobFit.suitable && (jobFit.recommended_resume_mode === "internship" || jobFit.recommended_resume_mode === "coop") && activeResumeMode !== jobFit.recommended_resume_mode) {
+      const modeLabel = jobFit.recommended_resume_mode_label || jobFit.recommended_resume_mode;
+      if (!window.confirm(`This looks like a ${modeLabel} role that fits the ${modeLabel} profile. Do you want to switch to ${modeLabel} and continue?`)) return;
+      activeResumeMode = jobFit.recommended_resume_mode;
+      profileConfirmed = true;
+      setResumeMode(activeResumeMode);
+    }
     const generationIdentity = sourceIdentity(contextForm);
     generatingContextRef.current = generationIdentity;
     contextResolveRef.current += 1;
@@ -1866,7 +1881,7 @@ function App() {
           },
         };
       }
-      const data = await api("/api/extension/drafts", { method: "POST", body: { context: contextToSend, identity_id: identityId, resume_mode: resumeMode, enabled_experience_keys: enabledKeys } });
+      const data = await api("/api/extension/drafts", { method: "POST", body: { context: contextToSend, identity_id: identityId, resume_mode: activeResumeMode, enabled_experience_keys: enabledKeys, force_unsuitable: forceOverride, confirm_profile_switch: profileConfirmed } });
       if (viewingCurrentRef.current && sourceIdentity(currentContextRef.current || contextForm) === generationIdentity) {
         draftLoadRef.current += 1;
         commitDraft(data.draft);
@@ -1877,6 +1892,26 @@ function App() {
       broadcastDraftsChanged("generated");
       if (data.draft?.id) broadcastSelectedDraft(data.draft.id);
     } catch (actionError) {
+      if (actionError.data?.job_fit_blocked) {
+        const fit = actionError.data.job_fit || null;
+        setJobFit(fit);
+        const reason = fit?.message || "Outside supported roles.";
+        if (window.confirm(`This role does not fit for us (${reason}). Are you sure you want to apply?`)) {
+          return generateResume(true, activeResumeMode, profileConfirmed);
+        }
+        return;
+      }
+      if (actionError.data?.profile_switch_required) {
+        const fit = actionError.data.job_fit || null;
+        const nextMode = actionError.data.recommended_resume_mode;
+        const modeLabel = actionError.data.recommended_resume_mode_label || nextMode;
+        setJobFit(fit);
+        if (window.confirm(`This looks like a ${modeLabel} role that fits the ${modeLabel} profile. Do you want to switch to ${modeLabel} and continue?`)) {
+          setResumeMode(nextMode);
+          return generateResume(forceOverride, nextMode, true);
+        }
+        return;
+      }
       if (actionError.data?.preflight) {
         setResolution((current) => ({ ...current, preflight: actionError.data.preflight }));
       }
@@ -2482,10 +2517,12 @@ function App() {
                     </div>
                   )}
                   <div className="action-bar">
+                    {/* Temporarily hidden until server resume storage is needed:
                     <label>Resume storage key <input type="password" autoComplete="off" value={resumeStorageKey} onChange={(event) => setResumeStorageKey(event.target.value)} placeholder="Kept only while this panel is open" /></label>
                     {savedResumeNotice ? <span role="status">{savedResumeNotice}</span> : null}
                     <button disabled={busy !== "" || draft.pdf_stale || !draft.pdf_path || draft.pdf_revision !== draft.resume_revision} onClick={() => saveServerResume(false)}>{busy === "save-resume" ? "Working..." : "Save to server"}</button>
                     <button disabled={busy !== ""} onClick={() => saveServerResume(true)}>Download saved resume</button>
+                    */}
                     <button onClick={() => send({ type: "OPEN_EDITOR", draftId: draft.id })}>Open Full Editor</button>
                     <button disabled={resumeCopyState === "copying"} onClick={copyResumeContent}>{resumeCopyState === "copying" ? "Copying..." : resumeCopyState === "copied" ? "Copied" : "Copy Content"}</button>
                     {!draft.locked ? <button disabled={busy !== "" || !canRegenerateDraft(draft, busy)} onClick={regenerateDraft}>{busy === "regenerate" ? "Starting..." : "Regenerate"}</button> : null}

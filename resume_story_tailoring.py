@@ -422,7 +422,7 @@ def family_prompt_suffix(stage, inputs):
 
 
 def stage_prompt(stage, inputs):
-    """Assemble the complete stage prompt, putting role/source grounding first for per-family routes."""
+    """Assemble the complete stage prompt, putting shared static rules first for OpenAI prefix caching."""
     base_map = {
         "plan": PLAN_PROMPT,
         "targeting": TARGETING_PROMPT,
@@ -434,11 +434,15 @@ def stage_prompt(stage, inputs):
     if not (family and family.source_rules):
         return base + family_prompt_suffix(stage, inputs)
 
-    parts = []
+    parts = [base]
+    if stage in {"plan", "targeting", "experience", "repair", "review"}:
+        parts.append(MEASUREMENT_RULES)
+    if stage in {"experience", "draft"}:
+        parts.append(jd_draft.ARCHETYPE_ROTATION_POLICY)
+
+    parts.append(family.source_rules)
     if stage in {"plan", "targeting", "experience", "repair", "review"} and family.role_lens:
         parts.append(f"ROLE LENS PERSPECTIVE:\n{family.role_lens}")
-    parts.append(family.source_rules)
-    parts.append(base)
     if stage == "plan" and family.plan_guidance:
         parts.append(family.plan_guidance)
     elif stage == "targeting" and family.targeting_guidance:
@@ -453,8 +457,6 @@ def stage_prompt(stage, inputs):
             parts.append("Replace generic story terms ('an ORM', 'ORM entities', 'modern frontend', 'backend service', 'relational/NoSQL database', 'distributed in-memory caching', 'event streaming', 'telemetry dashboards') with the JD's actual named languages, frameworks, databases, caches, and search tools (including those in core_sections.skills and 'Tools we use' sections) directly in the bullets.")
         else:
             parts.append("Name only Microsoft products substantiated by the selected stories; keep adjacent workflows in their documented systems.")
-    if stage in {"plan", "targeting", "experience", "repair", "review"}:
-        parts.append(MEASUREMENT_RULES)
     specialty = inputs.get("software_specialty") or inputs.get("data_specialty", "")
     parts.append(prompt_families.stage_rules(route, stage, specialty))
     if route == "power_platform":
@@ -468,7 +470,6 @@ def stage_prompt(stage, inputs):
     if focus:
         parts.append(focus)
     if stage in {"experience", "draft"}:
-        parts.append(jd_draft.ARCHETYPE_ROTATION_POLICY)
         parts.extend(_grounding_blocks(family))
         if family.hm_depth:
             parts.append(f"HIRING MANAGER TECHNICAL DEPTH ({route.upper()}):\n{family.hm_depth}")
