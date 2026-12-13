@@ -68,6 +68,35 @@ class McpWorkflowStore:
             row = db.get(McpResumeWorkflow, workflow_id)
             return _serialize(row) if row else None
 
+    def find_recent_match(
+        self,
+        poke_user_id: str,
+        *,
+        source_url: str = "",
+        job_description: str = "",
+    ) -> dict | None:
+        """Find an existing non-failed workflow for the same user and job URL or JD text."""
+        norm_url = str(source_url or "").strip().rstrip("/").lower()
+        norm_jd = " ".join(str(job_description or "").split()).lower()
+        if not norm_url and not norm_jd:
+            return None
+        with session_scope() as db:
+            rows = db.scalars(
+                select(McpResumeWorkflow)
+                .where(McpResumeWorkflow.poke_user_id == poke_user_id)
+                .order_by(McpResumeWorkflow.created_at.desc())
+                .limit(50)
+            ).all()
+            for row in rows:
+                if row.status in {"failed", "cancelled"}:
+                    continue
+                row_url = str(row.source_url or "").strip().rstrip("/").lower()
+                if norm_url and row_url and row_url == norm_url:
+                    return _serialize(row)
+                if norm_jd and " ".join(str(row.job_description or "").split()).lower() == norm_jd:
+                    return _serialize(row)
+        return None
+
     def update(self, workflow_id: str, poke_user_id: str, values: dict) -> dict:
         allowed = {
             "resume_draft_id", "status", "revision", "identity_id",

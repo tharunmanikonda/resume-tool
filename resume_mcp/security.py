@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import hmac
 import logging
 import os
+import threading
+import time
+from collections import defaultdict, deque
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 from urllib.parse import urlparse
@@ -15,6 +20,28 @@ from mcp.server.transport_security import TransportSecuritySettings
 
 DOWNLOAD_MAX_AGE_SECONDS = 24 * 60 * 60
 logger = logging.getLogger(__name__)
+_rate_lock = threading.Lock()
+_rate_buckets: dict[str, deque[float]] = defaultdict(deque)
+
+
+class RateLimitError(PermissionError):
+    pass
+
+
+def check_rate_limit(user_id: str, limit_per_minute: int | None = None) -> None:
+    """Simple per-user sliding-window rate limit for automated bot calls."""
+    limit = limit_per_minute if limit_per_minute is not None else int(os.getenv("MCP_RATE_LIMIT_PER_MINUTE", "120"))
+    if limit <= 0:
+        return
+    now = time.monotonic()
+    cutoff = now - 60.0
+    with _rate_lock:
+        bucket = _rate_buckets[str(user_id)]
+        while bucket and bucket[0] < cutoff:
+            bucket.popleft()
+        if len(bucket) >= limit:
+            raise RateLimitError(f"Rate limit exceeded ({limit} requests/minute). Wait before retrying.")
+        bucket.append(now)
 
 
 class AuthenticationError(PermissionError):
@@ -172,3 +199,33 @@ def signed_download_urls(
         )
         result[kind] = f"{base_url}/downloads/{quote(token, safe='')}"
     return result
+
+
+def file_metadata_for_draft(*, draft: dict, include_docx: bool = False) -> dict:
+    """Return integrity metadata (filename, sha256, byte_size, content_type, expires_at) for bot uploads."""
+    expires_at = (datetime.now(timezone.utc) + timedelta(seconds=DOWNLOAD_MAX_AGE_SECONDS)).isoformat()
+    meta = {}
+    kinds = ("pdf", "docx") if include_docx else ("pdf",)
+    for kind in kinds:
+        raw_path = str(draft.get(f"{kind}_path", "")).strip()
+        if not raw_path:
+            continue
+        path = Path(raw_path)
+        if not path.is_file():
+            continue
+        digest = hashlib.sha256()
+        with path.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(65536), b""):
+                digest.update(chunk)
+        meta[kind] = {
+            "filename": path.name,
+            "byte_size": path.stat().st_size,
+            "sha256": digest.hexdigest(),
+            "content_type": (
+                "application/pdf"
+                if kind == "pdf"
+                else "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            ),
+            "expires_at": expires_at,
+        }
+    return meta

@@ -104,13 +104,49 @@ class StartResumeGenerationInput(StrictModel):
     company_name: str | None = None
     role_title: str | None = None
     source_url: str | None = None
+    external_job_id: str | None = None
+    ats_platform: str | None = None
+    resume_mode: Literal["professional", "internship", "coop", "new_grad"] = "professional"
+    force_unsuitable: bool = False
+    confirm_profile_switch: bool = False
+
+
+class CheckJobFitInput(StrictModel):
+    job_description: str = Field(min_length=60)
+    company_name: str = ""
+    role_title: str = ""
+    location: str = ""
+    resume_mode: Literal["professional", "internship", "coop", "new_grad"] = "professional"
+    force_refresh: bool = False
+
+
+class CheckCompanyHistoryInput(StrictModel):
+    company_name: str = Field(min_length=1)
+    role_title: str = ""
+    source_url: str = ""
+
+
+class GetApplicationProfileInput(StrictModel):
+    identity_id: str = ""
+
+
+class GetQuestionBankAnswersInput(StrictModel):
+    identity_id: str = ""
+
+
+class MarkJobAppliedInput(StrictModel):
+    draft_id: str = Field(min_length=1)
+    source: str = ""
+    application_url: str = ""
+    notes: str = ""
+    applied_date: str = ""
 
 
 class GetResumeStatusInput(StrictModel):
     draft_id: str = Field(min_length=1)
     include_review: bool = False
     include_docx: bool = False
-    wait_seconds: int = Field(default=0, ge=0, le=20)
+    wait_seconds: int = Field(default=0, ge=0, le=60)
 
 
 class ContinueResumeActionInput(StrictModel):

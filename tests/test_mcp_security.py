@@ -128,3 +128,24 @@ def test_transport_security_allows_configured_tunnel_and_localhost(monkeypatch):
     assert "resume-example.ngrok-free.dev" in settings.allowed_hosts
     assert "127.0.0.1:*" in settings.allowed_hosts
     assert "https://resume-example.ngrok-free.dev" in settings.allowed_origins
+
+
+def test_rate_limit_blocks_after_threshold():
+    security._rate_buckets.clear()
+    security.check_rate_limit("bot-user", limit_per_minute=2)
+    security.check_rate_limit("bot-user", limit_per_minute=2)
+    with pytest.raises(security.RateLimitError):
+        security.check_rate_limit("bot-user", limit_per_minute=2)
+    security._rate_buckets.clear()
+
+
+def test_file_metadata_returns_sha256_and_size(tmp_path):
+    pdf = tmp_path / "resume.pdf"
+    pdf.write_bytes(b"%PDF-1.4 test resume bytes")
+    meta = security.file_metadata_for_draft(draft={"pdf_path": str(pdf)})
+    assert "pdf" in meta
+    assert meta["pdf"]["filename"] == "resume.pdf"
+    assert meta["pdf"]["byte_size"] == len(b"%PDF-1.4 test resume bytes")
+    assert len(meta["pdf"]["sha256"]) == 64
+    assert meta["pdf"]["content_type"] == "application/pdf"
+    assert meta["pdf"]["expires_at"]

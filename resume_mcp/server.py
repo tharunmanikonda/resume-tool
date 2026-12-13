@@ -17,8 +17,10 @@ from .contracts import ResumeChange
 from .persistence import workflows
 from .security import (
     AuthenticationError,
+    RateLimitError,
     authenticate_api_key,
     authenticate_headers,
+    check_rate_limit,
     public_base_url,
     read_download_token,
     transport_security_settings,
@@ -27,9 +29,15 @@ from .security import (
 from .service import (
     add_file_urls,
     apply_structured_changes,
+    check_company_history as check_company_history_service,
+    check_job_fit as check_job_fit_service,
     continue_resume_action as continue_action_service,
     finalize_resume as finalize_service,
+    get_application_profile as get_application_profile_service,
+    get_question_bank_answers as get_question_bank_answers_service,
     get_resume_status as status_service,
+    list_identities as list_identities_service,
+    mark_job_applied as mark_job_applied_service,
     render_resume_document as render_document_service,
     start_resume_generation as start_service,
 )
@@ -39,9 +47,12 @@ from . import service as resume_service
 mcp = FastMCP(
     "Resume Generator",
     instructions=(
-        "Generate and revise resumes through the existing local resume pipeline. "
-        "Preserve draft_id, revision, and action_id. Resolve action_required responses "
-        "before continuing, and never call finalize_resume without explicit user confirmation."
+        "Screen jobs, generate tailored resumes, retrieve application profiles and ATS question-bank answers, "
+        "download finalized PDFs, and mark jobs applied through the local resume pipeline. "
+        "Recommended bot flow: call check_job_fit and check_company_history first, then start_resume_generation, "
+        "poll get_resume_status, resolve any action_required items via continue_resume_action, finalize_resume, "
+        "download the PDF with sha256 verification, apply using get_application_profile and get_question_bank_answers, "
+        "and finally call mark_job_applied. Never call finalize_resume without explicit confirmation."
     ),
     host=os.getenv("MCP_HOST", "127.0.0.1"),
     port=int(os.getenv("MCP_PORT", "8010")),
@@ -52,12 +63,14 @@ mcp = FastMCP(
 def _request(ctx: Context) -> Request:
     request = ctx.request_context.request
     if not isinstance(request, Request):
-        raise RuntimeError("This tool requires the hosted SSE transport.")
+        raise RuntimeError("This tool requires the hosted HTTP/SSE transport.")
     return request
 
 
 def _user(ctx: Context) -> str:
-    return authenticate_headers(_request(ctx).headers)
+    user_id = authenticate_headers(_request(ctx).headers)
+    check_rate_limit(user_id)
+    return user_id
 
 
 def _with_files(
@@ -76,6 +89,65 @@ def _with_files(
 
 
 @mcp.tool()
+def check_job_fit(
+    job_description: str,
+    ctx: Context,
+    company_name: str = "",
+    role_title: str = "",
+    location: str = "",
+    resume_mode: str = "professional",
+    force_refresh: bool = False,
+) -> dict:
+    """Screen a JD before generation. Returns suitable, reasons, signals, and recommended_resume_mode."""
+    _user(ctx)
+    return check_job_fit_service(
+        job_description=job_description,
+        company_name=company_name,
+        role_title=role_title,
+        location=location,
+        resume_mode=resume_mode,
+        force_refresh=force_refresh,
+    )
+
+
+@mcp.tool()
+def check_company_history(
+    company_name: str,
+    ctx: Context,
+    role_title: str = "",
+    source_url: str = "",
+) -> dict:
+    """Check prior applications for a company/role/URL to avoid duplicate applications."""
+    _user(ctx)
+    return check_company_history_service(
+        company_name=company_name,
+        role_title=role_title,
+        source_url=source_url,
+    )
+
+
+@mcp.tool()
+def list_identities(ctx: Context) -> dict:
+    """List configured contact identities available for resume generation and ATS autofill."""
+    _user(ctx)
+    return list_identities_service()
+
+
+@mcp.tool()
+def get_application_profile(ctx: Context, identity_id: str = "") -> dict:
+    """Return candidate contact info, links, work authorization, education, and experience JSON for applying."""
+    _user(ctx)
+    return get_application_profile_service(identity_id=identity_id)
+
+
+@mcp.tool()
+def get_question_bank_answers(ctx: Context, identity_id: str = "") -> dict:
+    """Return canonical ATS screening question answers merged with the candidate's profile preferences."""
+    _user(ctx)
+    return get_question_bank_answers_service(identity_id=identity_id)
+
+
+@mcp.tool()
 def start_resume_generation(
     job_description: str,
     ctx: Context,
@@ -83,8 +155,13 @@ def start_resume_generation(
     company_name: str = "",
     role_title: str = "",
     source_url: str = "",
+    external_job_id: str = "",
+    ats_platform: str = "",
+    resume_mode: str = "professional",
+    force_unsuitable: bool = False,
+    confirm_profile_switch: bool = False,
 ) -> dict:
-    """Start an asynchronous resume from a raw JD using the canonical resume pipeline."""
+    """Start an idempotent, job-fit-gated resume generation from a raw JD using the canonical pipeline."""
     user_id = _user(ctx)
     if len(job_description.strip()) < 120:
         raise ValueError("The job description must contain at least 120 characters.")
@@ -95,6 +172,11 @@ def start_resume_generation(
         company_name=company_name,
         role_title=role_title,
         source_url=source_url,
+        external_job_id=external_job_id,
+        ats_platform=ats_platform,
+        resume_mode=resume_mode,
+        force_unsuitable=force_unsuitable,
+        confirm_profile_switch=confirm_profile_switch,
     )
 
 
@@ -108,8 +190,8 @@ def get_resume_status(
 ) -> dict:
     """Check progress. Set include_docx only when the user explicitly asks for DOCX."""
     user_id = _user(ctx)
-    if wait_seconds < 0 or wait_seconds > 20:
-        raise ValueError("wait_seconds must be between 0 and 20.")
+    if wait_seconds < 0 or wait_seconds > 60:
+        raise ValueError("wait_seconds must be between 0 and 60.")
     response = status_service(
         poke_user_id=user_id,
         workflow_id=draft_id,
@@ -117,6 +199,27 @@ def get_resume_status(
         wait_seconds=wait_seconds,
     )
     return _with_files(response, ctx, user_id, include_docx=include_docx)
+
+
+@mcp.tool()
+def mark_job_applied(
+    draft_id: str,
+    ctx: Context,
+    source: str = "",
+    application_url: str = "",
+    notes: str = "",
+    applied_date: str = "",
+) -> dict:
+    """Lock a finalized draft as Applied and record it in the tracker database."""
+    user_id = _user(ctx)
+    return mark_job_applied_service(
+        poke_user_id=user_id,
+        workflow_id=draft_id,
+        source=source,
+        application_url=application_url,
+        notes=notes,
+        applied_date=applied_date,
+    )
 
 
 @mcp.tool()
@@ -210,7 +313,20 @@ class McpAuthenticationMiddleware:
 
 
 async def health(_request: Request):
-    return JSONResponse({"status": "ok", "transport": "sse"})
+    db_ok = True
+    try:
+        resume_service.resume_app.current_identity_profiles()
+    except Exception:
+        db_ok = False
+    transports = ["sse"]
+    if hasattr(mcp, "streamable_http_app"):
+        transports.append("streamable-http")
+    return JSONResponse({
+        "status": "ok" if db_ok else "degraded",
+        "db_ok": db_ok,
+        "openai_configured": bool(os.getenv("OPENAI_API_KEY", "").strip()),
+        "transports": transports,
+    })
 
 
 async def download(request: Request):
@@ -251,11 +367,14 @@ async def download(request: Request):
         return JSONResponse({"error": "The requested file is unavailable."}, status_code=404)
 
 
-application = Starlette(routes=[
+_routes = [
     Route("/health", health, methods=["GET"]),
     Route("/downloads/{token:str}", download, methods=["GET"]),
-    Mount("/", app=mcp.sse_app()),
-])
+]
+if hasattr(mcp, "streamable_http_app"):
+    _routes.append(Mount("/stream", app=mcp.streamable_http_app()))
+_routes.append(Mount("/", app=mcp.sse_app()))
+application = Starlette(routes=_routes)
 application = McpAuthenticationMiddleware(application)
 
 

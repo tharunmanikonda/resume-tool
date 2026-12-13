@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import json
 import os
 import time
+from pathlib import Path
 from typing import Iterable
 
 os.environ.setdefault("RESUME_DISABLE_EXTENSION_WORKER", "1")
@@ -14,7 +16,7 @@ import app as resume_app
 
 from .contracts import ResumeChange
 from .persistence import workflows
-from .security import signed_download_urls
+from .security import file_metadata_for_draft, signed_download_urls
 
 
 PROCESSING_STATUSES = {
@@ -38,6 +40,101 @@ def identity_choices() -> list[dict]:
         for item in resume_app.current_identity_profiles()
         if str(item.get("id", "")).strip()
     ]
+
+
+def list_identities() -> dict:
+    """Return all configured contact identities for autonomous application filling."""
+    default_id = resume_app.current_default_identity_id()
+    items = []
+    for item in resume_app.current_identity_profiles():
+        ident_id = str(item.get("id", "")).strip()
+        if not ident_id:
+            continue
+        items.append({
+            "id": ident_id,
+            "label": item.get("label") or ident_id,
+            "email": item.get("email", ""),
+            "phone": item.get("phone", ""),
+            "location": item.get("location", ""),
+            "is_default": ident_id == default_id,
+        })
+    return {"default_identity_id": default_id, "identities": items}
+
+
+def get_application_profile(*, identity_id: str = "") -> dict:
+    """Return the full autofill application profile (contact, links, work auth, education, experience)."""
+    return {
+        "identity_id": str(identity_id or "").strip() or resume_app.current_default_identity_id(),
+        "profile": resume_app.autofill_profile_data(str(identity_id or "").strip()),
+    }
+
+
+def get_question_bank_answers(*, identity_id: str = "") -> dict:
+    """Return the canonical ATS question bank merged with the candidate's profile answers."""
+    bank_path = Path(resume_app.__file__).resolve().parent / "config" / "ats_question_bank.json"
+    bank = json.loads(bank_path.read_text(encoding="utf-8")) if bank_path.exists() else {"questions": []}
+    profile_data = resume_app.autofill_profile_data(str(identity_id or "").strip())
+    questions = []
+    for item in bank.get("questions", []):
+        entry = dict(item)
+        pf = entry.get("profile_field")
+        if pf and str(profile_data.get(pf, "")).strip():
+            entry["resolved_answer"] = str(profile_data[pf]).strip()
+        else:
+            entry["resolved_answer"] = entry.get("default_answer", "")
+        questions.append(entry)
+    return {
+        "version": bank.get("version", 1),
+        "questions": questions,
+        "custom_answers": profile_data.get("customAnswers") or {},
+    }
+
+
+def check_company_history(*, company_name: str, role_title: str = "", source_url: str = "") -> dict:
+    """Check prior applications to the same company/role before generating or applying."""
+    history = resume_app.tracker_company_history(company_name.strip())
+    norm_url = str(source_url or "").strip().rstrip("/").lower()
+    norm_role = str(role_title or "").strip().lower()
+    matching_url = False
+    matching_role = False
+    for app_row in history.get("applications") or []:
+        row_url = str(app_row.get("job_url") or "").strip().rstrip("/").lower()
+        row_role = str(app_row.get("role_title") or "").strip().lower()
+        if norm_url and row_url and row_url == norm_url:
+            matching_url = True
+        if norm_role and row_role and row_role == norm_role:
+            matching_role = True
+    return {
+        **history,
+        "already_applied_exact_url": matching_url,
+        "already_applied_same_role": matching_role,
+    }
+
+
+def check_job_fit(
+    *,
+    job_description: str,
+    company_name: str = "",
+    role_title: str = "",
+    location: str = "",
+    resume_mode: str = "professional",
+    force_refresh: bool = False,
+) -> dict:
+    """Run the canonical Stage 1 job_fit decision before spending generation tokens."""
+    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    fit = resume_app.check_job_fit_decision(
+        api_key=api_key,
+        company_name=company_name.strip(),
+        role_title=role_title.strip(),
+        location=location.strip(),
+        job_description=job_description.strip(),
+        resume_mode=resume_app.normalize_resume_mode(resume_mode),
+        force_refresh=force_refresh,
+        cache_only=not bool(api_key),
+    )
+    if fit is None:
+        raise RuntimeError("OPENAI_API_KEY is not configured and no cached job_fit decision exists.")
+    return fit
 
 
 def require_identity(identity_id: str) -> dict:
@@ -109,21 +206,33 @@ def _set_job_preflight_action(workflow: dict, preflight: dict) -> dict:
     return _action_response(updated)
 
 
-def _create_linked_draft(workflow: dict, identity_id: str) -> dict:
+def _create_linked_draft(
+    workflow: dict,
+    identity_id: str,
+    *,
+    resume_mode: str = "professional",
+    external_job_id: str = "",
+    ats_platform: str = "",
+) -> dict:
     require_identity(identity_id)
-    snapshot = resume_app.extension_profile_snapshot(identity_id, None)
+    normalized_mode = resume_app.normalize_resume_mode(resume_mode)
+    snapshot = resume_app.extension_profile_snapshot(identity_id, None, normalized_mode)
     duplicate_count = 0
     if workflow.get("company_name"):
         duplicate_count = int(
             resume_app.tracker_company_history(workflow["company_name"]).get("count", 0)
         )
+    source_meta = {"poke_user_id": workflow["poke_user_id"]}
+    if ats_platform:
+        source_meta["ats_platform"] = ats_platform.strip().lower()
     draft = resume_app.extension_drafts.create_mcp(
         {
             "job_description": workflow["job_description"],
             "company_name": workflow.get("company_name", ""),
             "role_title": workflow.get("role_title", ""),
             "url": workflow.get("source_url", ""),
-            "source_metadata": {"poke_user_id": workflow["poke_user_id"]},
+            "external_job_id": external_job_id.strip(),
+            "source_metadata": source_meta,
         },
         snapshot,
         workflow["id"],
@@ -138,7 +247,16 @@ def _create_linked_draft(workflow: dict, identity_id: str) -> dict:
     })
 
 
-def _prepare_generation_after_preflight(workflow: dict, identity_id: str = "") -> dict:
+def _prepare_generation_after_preflight(
+    workflow: dict,
+    identity_id: str = "",
+    *,
+    resume_mode: str = "professional",
+    force_unsuitable: bool = False,
+    confirm_profile_switch: bool = False,
+    external_job_id: str = "",
+    ats_platform: str = "",
+) -> dict:
     profile_issues = resume_app.validate_profile_payload(resume_app.current_profile())
     if not resume_app.has_permanent_profile_doc() or profile_issues:
         return _set_profile_action(workflow, profile_issues)
@@ -162,7 +280,56 @@ def _prepare_generation_after_preflight(workflow: dict, identity_id: str = "") -
     if preflight.get("blocked"):
         return _set_job_preflight_action(workflow, preflight)
 
-    workflow = _create_linked_draft(workflow, selected_identity)
+    normalized_mode = resume_app.normalize_resume_mode(resume_mode)
+    if not (force_unsuitable and confirm_profile_switch):
+        api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        fit = resume_app.check_job_fit_decision(
+            api_key=api_key,
+            company_name=workflow.get("company_name", ""),
+            role_title=workflow.get("role_title", ""),
+            location="",
+            job_description=workflow["job_description"],
+            resume_mode=normalized_mode,
+            cache_only=not bool(api_key),
+        )
+        if fit and not fit.get("suitable") and not force_unsuitable:
+            reasons = fit.get("reasons") if isinstance(fit.get("reasons"), list) else []
+            reason = " ".join(str(r) for r in reasons if r) or fit.get("message") or "Outside supported roles."
+            updated = workflows.set_action(
+                workflow["id"],
+                workflow["poke_user_id"],
+                action_type="job_fit_blocked",
+                question=f"This role does not fit for us: {reason} Are you sure you want to apply?",
+                choices=[
+                    {"value": "force_unsuitable", "label": "Yes, generate anyway"},
+                    {"value": "cancel", "label": "Skip this role"},
+                ],
+                details=fit,
+            )
+            return _action_response(updated)
+        recommended_mode = resume_app.normalize_resume_mode(fit.get("recommended_resume_mode")) if fit else "professional"
+        if fit and fit.get("suitable") and recommended_mode in {"internship", "coop"} and normalized_mode != recommended_mode and not confirm_profile_switch:
+            mode_label = fit.get("recommended_resume_mode_label") or resume_app.resume_mode_label(recommended_mode)
+            updated = workflows.set_action(
+                workflow["id"],
+                workflow["poke_user_id"],
+                action_type="profile_switch_required",
+                question=f"This looks like a {mode_label} role that fits the {mode_label} profile. Switch to {mode_label} and continue?",
+                choices=[
+                    {"value": recommended_mode, "label": f"Switch to {mode_label}"},
+                    {"value": "cancel", "label": "Cancel"},
+                ],
+                details={**fit, "recommended_resume_mode": recommended_mode, "recommended_resume_mode_label": mode_label},
+            )
+            return _action_response(updated)
+
+    workflow = _create_linked_draft(
+        workflow,
+        selected_identity,
+        resume_mode=normalized_mode,
+        external_job_id=external_job_id,
+        ats_platform=ats_platform,
+    )
     return get_resume_status(poke_user_id=workflow["poke_user_id"], workflow_id=workflow["id"])
 
 
@@ -174,7 +341,21 @@ def start_resume_generation(
     company_name: str = "",
     role_title: str = "",
     source_url: str = "",
+    external_job_id: str = "",
+    ats_platform: str = "",
+    resume_mode: str = "professional",
+    force_unsuitable: bool = False,
+    confirm_profile_switch: bool = False,
 ) -> dict:
+    existing = workflows.find_recent_match(
+        poke_user_id,
+        source_url=source_url,
+        job_description=job_description,
+    )
+    if existing and existing.get("resume_draft_id"):
+        status = get_resume_status(poke_user_id=poke_user_id, workflow_id=existing["id"])
+        status["idempotent_replay"] = True
+        return status
     workflow = workflows.create(
         poke_user_id=poke_user_id,
         job_description=job_description.strip(),
@@ -183,7 +364,15 @@ def start_resume_generation(
         role_title=role_title.strip(),
         source_url=source_url.strip(),
     )
-    return _prepare_generation_after_preflight(workflow, identity_id)
+    return _prepare_generation_after_preflight(
+        workflow,
+        identity_id,
+        resume_mode=resume_mode,
+        force_unsuitable=force_unsuitable,
+        confirm_profile_switch=confirm_profile_switch,
+        external_job_id=external_job_id,
+        ats_platform=ats_platform,
+    )
 
 
 def _sync_workflow(workflow: dict, draft: dict, status: str) -> dict:
@@ -397,6 +586,36 @@ def continue_resume_action(
     action = _require_action(workflow, action_id)
     action_type = action["type"]
 
+    if action_type == "job_fit_blocked":
+        choice = str(selection).strip().lower()
+        if choice == "cancel":
+            updated = workflows.update(workflow_id, poke_user_id, {"status": "cancelled", "pending_action": None})
+            return {"status": "cancelled", "draft_id": updated["id"], "revision": int(updated.get("revision") or 1)}
+        if choice != "force_unsuitable":
+            raise ValueError("Select 'force_unsuitable' to proceed or 'cancel' to skip this role.")
+        workflows.clear_action(workflow_id, poke_user_id)
+        workflow = workflows.get_for_user(workflow_id, poke_user_id) or workflow
+        return _prepare_generation_after_preflight(
+            workflow, workflow.get("identity_id", ""), force_unsuitable=True,
+        )
+    if action_type == "profile_switch_required":
+        choice = str(selection).strip().lower()
+        if choice == "cancel":
+            updated = workflows.update(workflow_id, poke_user_id, {"status": "cancelled", "pending_action": None})
+            return {"status": "cancelled", "draft_id": updated["id"], "revision": int(updated.get("revision") or 1)}
+        recommended = resume_app.normalize_resume_mode(
+            (action.get("details") or {}).get("recommended_resume_mode") or choice
+        )
+        if choice not in {recommended, "internship", "coop", "new_grad", "professional"}:
+            raise ValueError(f"Select '{recommended}' to switch profiles or 'cancel' to stop.")
+        workflows.clear_action(workflow_id, poke_user_id)
+        workflow = workflows.get_for_user(workflow_id, poke_user_id) or workflow
+        return _prepare_generation_after_preflight(
+            workflow,
+            workflow.get("identity_id", ""),
+            resume_mode=choice,
+            confirm_profile_switch=True,
+        )
     if action_type in {"security_clearance_blocked", "cpt_blocked"}:
         if str(selection).strip() != "check_again":
             raise ValueError("Update the job or settings, then select check_again.")
@@ -719,6 +938,64 @@ def finalize_resume(
     return get_resume_status(poke_user_id=poke_user_id, workflow_id=workflow_id)
 
 
+def mark_job_applied(
+    *,
+    poke_user_id: str,
+    workflow_id: str,
+    source: str = "",
+    application_url: str = "",
+    notes: str = "",
+    applied_date: str = "",
+) -> dict:
+    """Lock a finalized draft as Applied and record it in the tracker so bots never double-apply."""
+    workflow = workflows.get_for_user(workflow_id, poke_user_id)
+    if not workflow or not workflow.get("resume_draft_id"):
+        raise KeyError("Resume workflow not found.")
+    draft_id = workflow["resume_draft_id"]
+    draft = resume_app.extension_draft_payload(resume_app.extension_drafts.get(draft_id))
+    if not draft:
+        raise KeyError("Resume draft not found.")
+    if draft.get("status") == "applied":
+        return {"status": "applied", "draft_id": workflow_id, "already_applied": True, "application_id": draft.get("application_id", "")}
+    if draft.get("status") != "pdf_ready" or draft.get("pdf_stale") or not Path(draft.get("pdf_path", "")).exists():
+        raise ValueError("Finalize the latest PDF before marking this application as applied.")
+    application = resume_app.build_tracker_application_record(
+        company_name=draft.get("company_name", ""),
+        job_description=draft.get("job_description", ""),
+        resume_content=draft.get("resume_content", ""),
+        analysis_payload=draft.get("analysis") or {},
+        applied_date=str(applied_date or "").strip() or resume_app.today_iso_date(),
+        status="Applied",
+        source=str(source or "").strip() or "MCP Bot",
+        job_url=str(application_url or "").strip() or draft.get("canonical_url", ""),
+        notes=str(notes or ""),
+        pdf_path=draft.get("pdf_path", ""),
+        output_dir=draft.get("output_dir", ""),
+        contact_override=draft.get("contact_snapshot") or {},
+        identity=draft.get("identity_id", ""),
+        experience_history_override=draft.get("experience_history_snapshot") or [],
+        enabled_experience_keys=draft.get("enabled_experience_keys") or [],
+        resume_mode=draft.get("resume_mode", "professional"),
+        parsed_resume_override=draft.get("preview") or draft.get("resume_snapshot") or {},
+    )
+    saved = resume_app.upsert_tracker_application(application)
+    updated_draft = resume_app.extension_drafts.update(
+        draft_id,
+        {"application_id": saved.get("id", ""), "status": "applied", "stage": "complete"},
+    )
+    resume_app.mark_lead_applied_from_draft(updated_draft)
+    workflows.update(workflow_id, poke_user_id, {"status": "applied", "pending_action": None})
+    return {
+        "status": "applied",
+        "draft_id": workflow_id,
+        "already_applied": False,
+        "application_id": saved.get("id", ""),
+        "company_name": saved.get("company_name", ""),
+        "role_title": saved.get("role_title", ""),
+        "applied_date": saved.get("applied_date", ""),
+    }
+
+
 def add_file_urls(
     response: dict,
     *,
@@ -741,5 +1018,7 @@ def add_file_urls(
             base_url=base_url,
             include_docx=include_docx,
         ),
+        "file_metadata": file_metadata_for_draft(draft=draft, include_docx=include_docx),
         "links_expire_in_hours": 24,
+        "next_action": "download_pdf_and_apply_then_call_mark_job_applied",
     }

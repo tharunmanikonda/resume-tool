@@ -182,6 +182,82 @@ def test_structured_edits_build_one_canonical_update(tmp_path, monkeypatch):
     assert response["pdf_invalidated"] is True
 
 
+def test_start_blocks_on_unsuitable_job_fit_and_allows_override(tmp_path, monkeypatch):
+    store = setup_store(tmp_path, monkeypatch)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(service.resume_app, "has_permanent_profile_doc", lambda: True)
+    monkeypatch.setattr(service.resume_app, "validate_profile_payload", lambda _p: [])
+    monkeypatch.setattr(service.resume_app, "current_identity_profiles", lambda: [{"id": "main", "label": "Main"}])
+    monkeypatch.setattr(service.resume_app, "current_job_preflight", lambda _jd, _c: {"blocked": False})
+    monkeypatch.setattr(service.resume_app, "check_job_fit_decision", lambda **_kw: {
+        "suitable": False,
+        "status": "not_suitable",
+        "reasons": ["Hardware/FPGA role outside software engineering."],
+        "message": "Hardware/FPGA role outside software engineering.",
+        "recommended_resume_mode": "professional",
+    })
+    jd = "Design FPGA RTL in Verilog and perform board bring-up validation. " * 4
+    result = service.start_resume_generation(
+        poke_user_id="poke-a",
+        job_description=jd,
+        identity_id="main",
+        company_name="ChipCo",
+        role_title="FPGA Engineer",
+    )
+    assert result["status"] == "action_required"
+    assert result["action"]["type"] == "job_fit_blocked"
+    assert "Hardware/FPGA" in result["action"]["question"]
+
+    cancelled = service.continue_resume_action(
+        poke_user_id="poke-a",
+        workflow_id=result["draft_id"],
+        action_id=result["action"]["action_id"],
+        selection="cancel",
+    )
+    assert cancelled["status"] == "cancelled"
+
+
+def test_start_requests_profile_switch_for_internship(tmp_path, monkeypatch):
+    setup_store(tmp_path, monkeypatch)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(service.resume_app, "has_permanent_profile_doc", lambda: True)
+    monkeypatch.setattr(service.resume_app, "validate_profile_payload", lambda _p: [])
+    monkeypatch.setattr(service.resume_app, "current_identity_profiles", lambda: [{"id": "main", "label": "Main"}])
+    monkeypatch.setattr(service.resume_app, "current_job_preflight", lambda _jd, _c: {"blocked": False})
+    monkeypatch.setattr(service.resume_app, "check_job_fit_decision", lambda **_kw: {
+        "suitable": True,
+        "status": "suitable",
+        "reasons": [],
+        "recommended_resume_mode": "internship",
+        "recommended_resume_mode_label": "Internship",
+    })
+    jd = "Summer software engineering intern building backend Python APIs and React components. " * 4
+    result = service.start_resume_generation(
+        poke_user_id="poke-a",
+        job_description=jd,
+        identity_id="main",
+        company_name="InternCo",
+        role_title="SWE Intern",
+    )
+    assert result["status"] == "action_required"
+    assert result["action"]["type"] == "profile_switch_required"
+    assert result["action"]["details"]["recommended_resume_mode"] == "internship"
+
+
+def test_check_company_history_flags_exact_url_and_role(monkeypatch):
+    monkeypatch.setattr(service.resume_app, "tracker_company_history", lambda _c: {
+        "count": 1,
+        "applications": [{"role_title": "Software Engineer", "job_url": "https://jobs.example.com/123/"}],
+    })
+    res = service.check_company_history(
+        company_name="Example",
+        role_title="software engineer",
+        source_url="https://jobs.example.com/123",
+    )
+    assert res["already_applied_exact_url"] is True
+    assert res["already_applied_same_role"] is True
+
+
 def test_structured_edit_rejects_stale_revision(tmp_path, monkeypatch):
     store = setup_store(tmp_path, monkeypatch)
     workflow = linked_workflow(store)
