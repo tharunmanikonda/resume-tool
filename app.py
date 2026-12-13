@@ -12228,17 +12228,42 @@ def _resolve_application_answers(query: str, *, mode: str = "auto", identity_id:
             return {"field": field, "value": None, "status": "missing", "reason": missing_reason}
         return {"field": field, "value": val, "status": "ready", "reason": "Saved in application profile."}
 
-    fields = {
-        "contact": lambda: _entry("contact", {
+    def _contact_entry() -> dict:
+        contact_val = {
             "firstName": p.get("firstName", ""),
             "lastName": p.get("lastName", ""),
             "fullName": p.get("fullName") or f"{p.get('firstName', '')} {p.get('lastName', '')}".strip(),
             "email": p.get("email", ""),
             "phone": p.get("phone", ""),
+            "addressLine1": p.get("addressLine1", ""),
+            "city": p.get("city", ""),
+            "state": p.get("state", ""),
+            "postalCode": p.get("postalCode", ""),
+            "country": p.get("country", ""),
             "linkedinUrl": p.get("linkedinUrl", ""),
             "githubUrl": p.get("githubUrl", ""),
             "portfolioUrl": p.get("portfolioUrl", ""),
-        }),
+        }
+        required_keys = ("firstName", "lastName", "email", "phone", "city", "state", "postalCode")
+        missing = [k for k in required_keys if not str(contact_val.get(k, "")).strip()]
+        if missing:
+            return {
+                "field": "contact",
+                "value": contact_val,
+                "status": "missing",
+                "missing_fields": missing,
+                "reason": f"Incomplete contact record; missing: {', '.join(missing)}.",
+            }
+        return {
+            "field": "contact",
+            "value": contact_val,
+            "status": "ready",
+            "missing_fields": [],
+            "reason": "All required contact fields are saved.",
+        }
+
+    fields = {
+        "contact": _contact_entry,
         "current_address": lambda: _entry("current_address", {
             "addressLine1": p.get("addressLine1", ""),
             "city": p.get("city", ""),

@@ -585,11 +585,17 @@
         const rows = (res.results || []).map((r) => {
           const pillCls = r.status === "ready" ? "ready" : r.status === "ambiguous" ? "warn" : "failed";
           const valStr = r.value == null ? "&mdash;" : (typeof r.value === "object" ? `<pre style="margin:0;">${esc(JSON.stringify(r.value, null, 2))}</pre>` : `<strong>${esc(r.value)}</strong>`);
+          const missingList = Array.isArray(r.missing_fields) && r.missing_fields.length
+            ? `<div style="margin-top:4px;"><strong>Missing:</strong> ${r.missing_fields.map((f) => `<code>${esc(f)}</code>`).join(", ")}</div>`
+            : "";
+          const editLink = r.status === "missing"
+            ? `<div style="margin-top:6px;"><a class="btn-link" href="/" style="padding:4px 8px; font-size:12px;">Edit application profile</a></div>`
+            : "";
           return `<tr>
             <td><code>${esc(r.field || "(unmatched)")}</code></td>
             <td><span class="pill ${pillCls}">${esc(r.status)}</span></td>
             <td>${valStr}</td>
-            <td class="muted">${esc(r.reason || "")}</td>
+            <td class="muted">${esc(r.reason || "")}${missingList}${editLink}</td>
           </tr>`;
         }).join("");
         $("lookup_output").innerHTML = `<table><thead><tr><th>Field</th><th>Status</th><th>Saved Value</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table>`;
