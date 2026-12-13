@@ -8,6 +8,8 @@ Modern Flask Resume Generator App
 import ast
 import copy
 import hashlib
+import html
+import ipaddress
 import json
 import math
 import os
@@ -12350,6 +12352,190 @@ def _resolve_application_answers(query: str, *, mode: str = "auto", identity_id:
     return {"query": q_raw, "mode": "question", "results": [
         {"field": "", "value": None, "status": "missing", "reason": "No saved field or question bank entry matched. Do not guess — ask the user."}
     ]}
+
+
+def _strip_html_text(raw: str) -> str:
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", str(raw or ""), flags=re.I | re.S)
+    text = re.sub(r"<br\s*/?>|</p>|</li>|</h[1-6]>|</div>", "\n", text, flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    return "\n".join(line for line in lines if line).strip()
+
+
+def _is_safe_public_url(url: str) -> tuple[bool, str]:
+    parsed = urllib.parse.urlparse(str(url or "").strip())
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        return False, "Only http/https job URLs are supported."
+    host = parsed.hostname.lower()
+    if host in {"localhost", "127.0.0.1", "0.0.0.0", "::1"} or host.endswith(".local"):
+        return False, "Local/private URLs are not allowed."
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
+            return False, "Private IP addresses are not allowed."
+    except ValueError:
+        pass
+    return True, ""
+
+
+def _extract_job_posting_jsonld(page_html: str) -> dict | None:
+    for match in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page_html, flags=re.I | re.S):
+        blob = match.group(1).strip()
+        if not blob:
+            continue
+        try:
+            data = json.loads(blob)
+        except Exception:
+            continue
+        items = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            item_type = item.get("@type", "")
+            if item_type == "JobPosting" or (isinstance(item_type, list) and "JobPosting" in item_type):
+                org = item.get("hiringOrganization")
+                company = org.get("name", "") if isinstance(org, dict) else str(org or "")
+                loc = ""
+                jl = item.get("jobLocation")
+                if isinstance(jl, list) and jl:
+                    jl = jl[0]
+                if isinstance(jl, dict):
+                    addr = jl.get("address") or {}
+                    if isinstance(addr, dict):
+                        loc = ", ".join(x for x in [addr.get("addressLocality", ""), addr.get("addressRegion", "")] if x)
+                desc = _strip_html_text(item.get("description", ""))
+                if desc:
+                    return {
+                        "company_name": str(company).strip(),
+                        "role_title": str(item.get("title", "")).strip(),
+                        "location": loc,
+                        "job_description": desc,
+                        "extractor": "jsonld_jobposting",
+                    }
+    return None
+
+
+def _http_get_text(url: str, headers: dict, timeout: int = 15) -> tuple[bool, int, str, str]:
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read(2_000_000)
+            return True, int(resp.status), resp.geturl(), raw.decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        return False, int(exc.code), url, ""
+    except Exception:
+        return False, 0, url, ""
+
+
+def _fetch_job_from_url(url: str) -> dict:
+    """Fetch company, role title, location, and JD from Greenhouse/Lever/Ashby APIs or Schema.org JSON-LD / HTML."""
+    ok, err = _is_safe_public_url(url)
+    if not ok:
+        raise ValueError(err)
+    parsed = urllib.parse.urlparse(url.strip())
+    host = (parsed.hostname or "").lower()
+    path = parsed.path.strip("/")
+    parts = [p for p in path.split("/") if p]
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; ResumeToolBot/1.0)"}
+
+    # 1. Greenhouse API
+    gh_match = re.match(r"^(?:boards|job-boards)\.greenhouse\.io$", host)
+    if gh_match and len(parts) >= 3 and parts[1] == "jobs":
+        board, job_id = parts[0], parts[2]
+        api_url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job_id}"
+        ok_resp, _code, _final, body = _http_get_text(api_url, headers)
+        if ok_resp and body:
+            data = json.loads(body)
+            return {
+                "company_name": board.replace("-", " ").title(),
+                "role_title": str(data.get("title", "")).strip(),
+                "location": str((data.get("location") or {}).get("name", "")).strip(),
+                "job_description": _strip_html_text(data.get("content", "")),
+                "url": url.strip(),
+                "ats_platform": "greenhouse",
+                "extractor": "greenhouse_api",
+            }
+
+    # 2. Lever API
+    if host == "jobs.lever.co" and len(parts) >= 2:
+        company, job_id = parts[0], parts[1]
+        api_url = f"https://api.lever.co/v0/postings/{company}/{job_id}?mode=json"
+        ok_resp, _code, _final, body = _http_get_text(api_url, headers)
+        if ok_resp and body:
+            data = json.loads(body)
+            sections = [str(data.get("descriptionPlain") or _strip_html_text(data.get("description", ""))).strip()]
+            for lst in data.get("lists") or []:
+                if isinstance(lst, dict):
+                    sections.append(f"{lst.get('text', '')}\n{_strip_html_text(lst.get('content', ''))}".strip())
+            if data.get("additionalPlain"):
+                sections.append(str(data["additionalPlain"]).strip())
+            return {
+                "company_name": company.replace("-", " ").title(),
+                "role_title": str(data.get("text", "")).strip(),
+                "location": str((data.get("categories") or {}).get("location", "")).strip(),
+                "job_description": "\n\n".join(s for s in sections if s).strip(),
+                "url": url.strip(),
+                "ats_platform": "lever",
+                "extractor": "lever_api",
+            }
+
+    # 3. Ashby API
+    if host == "jobs.ashbyhq.com" and len(parts) >= 2:
+        org, job_id = parts[0], parts[1]
+        api_url = f"https://api.ashbyhq.com/posting-api/job-board/{org}?includeCompensation=true"
+        ok_resp, _code, _final, body = _http_get_text(api_url, headers)
+        if ok_resp and body:
+            data = json.loads(body)
+            for job in data.get("jobs") or []:
+                if str(job.get("id", "")).lower() == job_id.lower():
+                    return {
+                        "company_name": org.replace("-", " ").title(),
+                        "role_title": str(job.get("title", "")).strip(),
+                        "location": str(job.get("location", "")).strip(),
+                        "job_description": str(job.get("descriptionPlain") or _strip_html_text(job.get("descriptionHtml", ""))).strip(),
+                        "url": url.strip(),
+                        "ats_platform": "ashby",
+                        "extractor": "ashby_api",
+                    }
+
+    # 4. Generic fallback: JSON-LD JobPosting, then page body
+    ok_resp, status_code, final_url, page_html = _http_get_text(url.strip(), headers)
+    if not ok_resp:
+        raise ValueError(f"Could not fetch job page (HTTP {status_code or 'error'}). Paste the job description manually.")
+    jsonld = _extract_job_posting_jsonld(page_html)
+    if jsonld:
+        return {**jsonld, "url": final_url, "ats_platform": ""}
+    title_match = re.search(r"<title[^>]*>(.*?)</title>", page_html, flags=re.I | re.S)
+    page_title = _strip_html_text(title_match.group(1)) if title_match else ""
+    body_text = _strip_html_text(page_html)
+    if len(body_text) < 120:
+        raise ValueError("Page returned too little readable text (likely JS-rendered or blocked). Paste the job description manually.")
+    return {
+        "company_name": "",
+        "role_title": page_title,
+        "location": "",
+        "job_description": body_text[:12000],
+        "url": final_url,
+        "ats_platform": "",
+        "extractor": "html_fallback",
+    }
+
+
+@app.route("/api/mcp/fetch-job", methods=["POST"])
+def mcp_fetch_job():
+    """Extract job details and full JD from a job posting URL for Dot / /mcp portal."""
+    try:
+        data = request.get_json() or {}
+        url = str(data.get("url", "")).strip()
+        if not url:
+            return jsonify({"success": False, "error": "Enter a job URL first."}), 400
+        job = _fetch_job_from_url(url)
+        return jsonify({"success": True, "job": job})
+    except ValueError as exc:
+        return jsonify({"success": False, "error": str(exc)}), 400
+    except Exception as exc:
+        return jsonify({"success": False, "error": f"Failed to fetch job URL: {exc}"}), 502
 
 
 @app.route("/api/mcp/lookup-answer", methods=["POST"])

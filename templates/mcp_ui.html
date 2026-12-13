@@ -163,7 +163,8 @@
         <label for="job_description">Full Job Description</label>
         <textarea id="job_description" placeholder="Paste the complete job description here..."></textarea>
       </div>
-      <div class="row">
+      <div class="row" style="margin-top:8px;">
+        <button id="btn_fetch_url" type="button">Fetch Job from URL</button>
         <button id="btn_check_fit" type="button" class="info">Check Job Fit &amp; Duplicates</button>
         <button id="btn_generate" type="button" class="primary">Generate Resume</button>
         <button id="btn_clear" type="button">Clear Form</button>
@@ -604,6 +605,40 @@
       }
     }
 
+    async function fetchJobFromUrl() {
+      hideBox("error_box");
+      hideBox("action_box");
+      const url = $("job_url").value.trim();
+      if (!url) {
+        showBox("error_box", "Paste a job URL first.", "bad");
+        return;
+      }
+      $("btn_fetch_url").disabled = true;
+      showBox("fit_box", "Fetching job details from URL...", "");
+      try {
+        const res = await apiJson("/api/mcp/fetch-job", {
+          method: "POST",
+          body: JSON.stringify({ url }),
+        });
+        const job = res.job || {};
+        if (job.company_name) $("company_name").value = job.company_name;
+        if (job.role_title) $("role_title").value = job.role_title;
+        if (job.url) $("job_url").value = job.url;
+        if (job.job_description) $("job_description").value = job.job_description;
+        showBox(
+          "fit_box",
+          `<strong>Extracted via ${esc(job.extractor || "url")}:</strong> ${esc(job.company_name || "(set company)")} &mdash; ${esc(job.role_title || "(set role)")} (${(job.job_description || "").length} chars).`,
+          "ok"
+        );
+      } catch (e) {
+        hideBox("fit_box");
+        showBox("error_box", esc(e.message), "bad");
+      } finally {
+        $("btn_fetch_url").disabled = false;
+      }
+    }
+
+    $("btn_fetch_url").onclick = fetchJobFromUrl;
     $("btn_lookup_answer").onclick = () => runAnswerLookup();
     document.querySelectorAll("button[data-quick-field]").forEach((btn) => {
       btn.onclick = () => runAnswerLookup("field", btn.dataset.quickField);
