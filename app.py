@@ -10860,7 +10860,10 @@ APPLICATION_PROFILE_FIELDS = (
     "postalCode", "country", "linkedinUrl", "githubUrl", "portfolioUrl", "websiteUrl",
     "yearsOfExperience", "currentTitle", "currentCompany", "highestDegree", "graduationYear",
     "salaryExpectation", "noticePeriod", "relocationWilling", "workAuthorization",
-    "sponsorshipRequired", "workAuthExpiration", "j1Visa",
+    "sponsorshipRequired", "sponsorshipNow", "sponsorshipFuture", "workAuthProof",
+    "workAuthExpiration", "j1Visa", "salaryMinimum", "bonusExpectation",
+    "relocationLocations", "reasonForLeaving", "veteranStatus", "disabilityStatus",
+    "specialtyYears",
 )
 
 
@@ -12355,10 +12358,11 @@ def _resolve_application_answers(query: str, *, mode: str = "auto", identity_id:
 
 
 def _strip_html_text(raw: str) -> str:
-    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", str(raw or ""), flags=re.I | re.S)
+    text = html.unescape(str(raw or ""))
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
     text = re.sub(r"<br\s*/?>|</p>|</li>|</h[1-6]>|</div>", "\n", text, flags=re.I)
     text = re.sub(r"<[^>]+>", " ", text)
-    text = html.unescape(text)
+    text = html.unescape(text).replace("\xa0", " ")
     lines = [" ".join(line.split()) for line in text.splitlines()]
     return "\n".join(line for line in lines if line).strip()
 
@@ -12439,7 +12443,7 @@ def _fetch_job_from_url(url: str) -> dict:
     parts = [p for p in path.split("/") if p]
     headers = {"User-Agent": "Mozilla/5.0 (compatible; ResumeToolBot/1.0)"}
 
-    # 1. Greenhouse API
+    # 1. Greenhouse API (direct boards/job-boards links)
     gh_match = re.match(r"^(?:boards|job-boards)\.greenhouse\.io$", host)
     if gh_match and len(parts) >= 3 and parts[1] == "jobs":
         board, job_id = parts[0], parts[2]
@@ -12455,6 +12459,7 @@ def _fetch_job_from_url(url: str) -> dict:
                 "url": url.strip(),
                 "ats_platform": "greenhouse",
                 "extractor": "greenhouse_api",
+                "needs_review": False,
             }
 
     # 2. Lever API
@@ -12478,6 +12483,7 @@ def _fetch_job_from_url(url: str) -> dict:
                 "url": url.strip(),
                 "ats_platform": "lever",
                 "extractor": "lever_api",
+                "needs_review": False,
             }
 
     # 3. Ashby API
@@ -12497,15 +12503,56 @@ def _fetch_job_from_url(url: str) -> dict:
                         "url": url.strip(),
                         "ats_platform": "ashby",
                         "extractor": "ashby_api",
+                        "needs_review": False,
                     }
 
-    # 4. Generic fallback: JSON-LD JobPosting, then page body
+    # 4. Fetch wrapper page HTML; check embedded gh_jid Greenhouse board before falling back
     ok_resp, status_code, final_url, page_html = _http_get_text(url.strip(), headers)
     if not ok_resp:
         raise ValueError(f"Could not fetch job page (HTTP {status_code or 'error'}). Paste the job description manually.")
+
+    qs = urllib.parse.parse_qs(parsed.query)
+    gh_jid = (qs.get("gh_jid") or [""])[0].strip()
+    if gh_jid and gh_jid.isdigit():
+        candidate_boards = []
+        for pat in (
+            r"(?:boards|job-boards)\.greenhouse\.io/embed/job_board(?:/js)?\?[^\"']*?\bfor=([a-zA-Z0-9_-]+)",
+            r"boards-api\.greenhouse\.io/v1/boards/([a-zA-Z0-9_-]+)",
+            r"(?:boards|job-boards)\.greenhouse\.io/([a-zA-Z0-9_-]+)/jobs/",
+        ):
+            for m in re.finditer(pat, page_html, flags=re.I):
+                b = m.group(1).strip()
+                if b and b.lower() not in {"embed", "v1"} and b not in candidate_boards:
+                    candidate_boards.append(b)
+        domain_labels = [d for d in host.split(".") if d not in {"www", "careers", "jobs", "apply", "com", "io", "org", "net", "co", "inc"}]
+        if domain_labels:
+            slug = domain_labels[0]
+            for guess in (slug, re.sub(r"inc$", "", slug)):
+                if guess and guess not in candidate_boards:
+                    candidate_boards.append(guess)
+        for board in candidate_boards:
+            api_url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{gh_jid}"
+            ok_gh, _c, _f, gh_body = _http_get_text(api_url, headers)
+            if ok_gh and gh_body:
+                try:
+                    data = json.loads(gh_body)
+                    if data.get("content") or data.get("title"):
+                        return {
+                            "company_name": board.replace("-", " ").title(),
+                            "role_title": str(data.get("title", "")).strip(),
+                            "location": str((data.get("location") or {}).get("name", "")).strip(),
+                            "job_description": _strip_html_text(data.get("content", "")),
+                            "url": url.strip(),
+                            "ats_platform": "greenhouse",
+                            "extractor": "greenhouse_api_gh_jid",
+                            "needs_review": False,
+                        }
+                except Exception:
+                    pass
+
     jsonld = _extract_job_posting_jsonld(page_html)
     if jsonld:
-        return {**jsonld, "url": final_url, "ats_platform": ""}
+        return {**jsonld, "url": final_url, "ats_platform": "", "needs_review": False}
     title_match = re.search(r"<title[^>]*>(.*?)</title>", page_html, flags=re.I | re.S)
     page_title = _strip_html_text(title_match.group(1)) if title_match else ""
     body_text = _strip_html_text(page_html)
@@ -12519,6 +12566,7 @@ def _fetch_job_from_url(url: str) -> dict:
         "url": final_url,
         "ats_platform": "",
         "extractor": "html_fallback",
+        "needs_review": True,
     }
 
 

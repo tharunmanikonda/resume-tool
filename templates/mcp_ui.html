@@ -217,6 +217,59 @@
         <button type="button" data-quick-field="certifications">certifications</button>
       </div>
       <div id="lookup_output" style="margin-top:12px;"></div>
+      <div class="row">
+        <button id="btn_toggle_edit_profile" type="button">Edit Application Profile (here)</button>
+        <button id="btn_toggle_custom_q" type="button">Add Custom Question / Answer</button>
+      </div>
+      <div id="custom_q_panel" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:14px;">
+        <h2 style="margin-bottom:8px;">Save Custom Question / Key-Value Answer</h2>
+        <div class="sub" style="margin-bottom:10px;">Saved directly to <code>customAnswers</code> so Dot can reuse it on future applications.</div>
+        <div class="grid">
+          <div><label for="cq_key">Question / Key Tag</label><input id="cq_key" type="text" placeholder="e.g. Are you willing to travel 25%?" /></div>
+          <div><label for="cq_val">Saved Answer</label><input id="cq_val" type="text" placeholder="e.g. Yes" /></div>
+        </div>
+        <div class="row">
+          <button id="btn_save_custom_q" type="button" class="primary">Save Question &amp; Answer</button>
+          <button id="btn_close_custom_q" type="button">Close</button>
+        </div>
+        <div id="custom_q_msg" class="banner" style="display:none;" role="status"></div>
+      </div>
+      <div id="edit_profile_panel" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:14px;">
+        <h2 style="margin-bottom:10px;">Edit Application Profile</h2>
+        <div class="grid-3">
+          <div><label for="ep_firstName">First Name</label><input id="ep_firstName" type="text" /></div>
+          <div><label for="ep_lastName">Last Name</label><input id="ep_lastName" type="text" /></div>
+          <div><label for="ep_postalCode">ZIP / Postal Code</label><input id="ep_postalCode" type="text" /></div>
+          <div><label for="ep_addressLine1">Address Line 1</label><input id="ep_addressLine1" type="text" /></div>
+          <div><label for="ep_city">City</label><input id="ep_city" type="text" /></div>
+          <div><label for="ep_state">State</label><input id="ep_state" type="text" /></div>
+          <div><label for="ep_country">Country</label><input id="ep_country" type="text" /></div>
+          <div><label for="ep_linkedinUrl">LinkedIn URL</label><input id="ep_linkedinUrl" type="url" /></div>
+          <div><label for="ep_githubUrl">GitHub URL</label><input id="ep_githubUrl" type="url" /></div>
+          <div><label for="ep_portfolioUrl">Portfolio URL</label><input id="ep_portfolioUrl" type="url" /></div>
+          <div><label for="ep_workAuthorization">Work Authorization</label><select id="ep_workAuthorization"><option value="">--</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div><label for="ep_workAuthProof">Can Show Proof If Hired</label><select id="ep_workAuthProof"><option value="">--</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div><label for="ep_sponsorshipRequired">Sponsorship Required (general)</label><select id="ep_sponsorshipRequired"><option value="">--</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div><label for="ep_sponsorshipNow">Sponsorship Now</label><select id="ep_sponsorshipNow"><option value="">--</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div><label for="ep_sponsorshipFuture">Sponsorship In Future</label><select id="ep_sponsorshipFuture"><option value="">--</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div><label for="ep_salaryExpectation">Salary Target / Range</label><input id="ep_salaryExpectation" type="text" placeholder="$150,000 - $180,000" /></div>
+          <div><label for="ep_salaryMinimum">Minimum Base Salary</label><input id="ep_salaryMinimum" type="text" placeholder="e.g. $150,000" /></div>
+          <div><label for="ep_bonusExpectation">Bonus Expectation</label><input id="ep_bonusExpectation" type="text" placeholder="e.g. Target 10-15%" /></div>
+          <div><label for="ep_relocationWilling">Willing to Relocate</label><select id="ep_relocationWilling"><option value="">--</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div><label for="ep_relocationLocations">Relocation / Onsite Locations</label><input id="ep_relocationLocations" type="text" placeholder="e.g. Dallas TX, Anywhere in US" /></div>
+          <div><label for="ep_noticePeriod">Notice Period</label><input id="ep_noticePeriod" type="text" placeholder="2 weeks" /></div>
+          <div><label for="ep_yearsOfExperience">Total Years Experience</label><input id="ep_yearsOfExperience" type="text" placeholder="4" /></div>
+          <div><label for="ep_specialtyYears">Years by Specialty</label><input id="ep_specialtyYears" type="text" placeholder="Backend 4y, Cloud/DevOps 3y, AI 2y" /></div>
+          <div><label for="ep_reasonForLeaving">Reason for Leaving</label><input id="ep_reasonForLeaving" type="text" /></div>
+          <div><label for="ep_veteranStatus">Veteran Status</label><input id="ep_veteranStatus" type="text" /></div>
+          <div><label for="ep_disabilityStatus">Disability Status</label><input id="ep_disabilityStatus" type="text" /></div>
+        </div>
+        <div class="row">
+          <button id="btn_save_edit_profile" type="button" class="primary">Save Application Profile</button>
+          <button id="btn_cancel_edit_profile" type="button">Close</button>
+        </div>
+        <div id="edit_profile_msg" class="banner" style="display:none;" role="status"></div>
+      </div>
     </section>
 
     <section class="card" aria-labelledby="step3-title">
@@ -590,7 +643,7 @@
             ? `<div style="margin-top:4px;"><strong>Missing:</strong> ${r.missing_fields.map((f) => `<code>${esc(f)}</code>`).join(", ")}</div>`
             : "";
           const editLink = r.status === "missing"
-            ? `<div style="margin-top:6px;"><a class="btn-link" href="/" style="padding:4px 8px; font-size:12px;">Edit application profile</a></div>`
+            ? `<div style="margin-top:6px;"><button type="button" class="btn-edit-profile-inline" style="padding:4px 8px; font-size:12px;">Edit</button></div>`
             : "";
           return `<tr>
             <td><code>${esc(r.field || "(unmatched)")}</code></td>
@@ -600,6 +653,9 @@
           </tr>`;
         }).join("");
         $("lookup_output").innerHTML = `<table><thead><tr><th>Field</th><th>Status</th><th>Saved Value</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table>`;
+        $("lookup_output").querySelectorAll(".btn-edit-profile-inline").forEach((b) => {
+          b.onclick = () => openInlineProfileEditor();
+        });
       } catch (e) {
         $("lookup_output").innerHTML = `<div class="banner bad">${esc(e.message)}</div>`;
       }
@@ -625,11 +681,19 @@
         if (job.role_title) $("role_title").value = job.role_title;
         if (job.url) $("job_url").value = job.url;
         if (job.job_description) $("job_description").value = job.job_description;
-        showBox(
-          "fit_box",
-          `<strong>Extracted via ${esc(job.extractor || "url")}:</strong> ${esc(job.company_name || "(set company)")} &mdash; ${esc(job.role_title || "(set role)")} (${(job.job_description || "").length} chars).`,
-          "ok"
-        );
+        if (job.needs_review) {
+          showBox(
+            "fit_box",
+            `<strong>Needs review &mdash; generic page text (${esc(job.extractor || "html_fallback")}):</strong> Verify company, role title, and full job description before generating (${(job.job_description || "").length} chars).`,
+            "warn"
+          );
+        } else {
+          showBox(
+            "fit_box",
+            `<strong>Extracted via ${esc(job.extractor || "url")}:</strong> ${esc(job.company_name || "(set company)")} &mdash; ${esc(job.role_title || "(set role)")} (${(job.job_description || "").length} chars).`,
+            "ok"
+          );
+        }
       } catch (e) {
         hideBox("fit_box");
         showBox("error_box", esc(e.message), "bad");
@@ -637,6 +701,101 @@
         $("btn_fetch_url").disabled = false;
       }
     }
+
+    const EDIT_PROFILE_FIELDS = [
+      "firstName", "lastName", "addressLine1", "city", "state", "postalCode", "country",
+      "linkedinUrl", "githubUrl", "portfolioUrl",
+      "workAuthorization", "workAuthProof", "sponsorshipRequired", "sponsorshipNow", "sponsorshipFuture",
+      "salaryExpectation", "salaryMinimum", "bonusExpectation",
+      "relocationWilling", "relocationLocations", "noticePeriod",
+      "yearsOfExperience", "specialtyYears", "reasonForLeaving", "veteranStatus", "disabilityStatus",
+    ];
+    let loadedApplicationProfile = {};
+
+    async function openInlineProfileEditor() {
+      $("edit_profile_panel").style.display = "block";
+      hideBox("edit_profile_msg");
+      try {
+        const res = await apiJson("/api/extension/autofill-profile?identity_id=" + encodeURIComponent($("identity_id").value));
+        loadedApplicationProfile = { ...(res.application || res.profile || {}) };
+        EDIT_PROFILE_FIELDS.forEach((f) => {
+          const el = $("ep_" + f);
+          if (el) el.value = loadedApplicationProfile[f] ?? "";
+        });
+        $("edit_profile_panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (e) {
+        showBox("edit_profile_msg", esc(e.message), "bad");
+      }
+    }
+
+    async function saveInlineProfileEditor() {
+      $("btn_save_edit_profile").disabled = true;
+      hideBox("edit_profile_msg");
+      try {
+        const nextApplication = { ...loadedApplicationProfile };
+        EDIT_PROFILE_FIELDS.forEach((f) => {
+          const el = $("ep_" + f);
+          if (el) nextApplication[f] = el.value.trim();
+        });
+        const res = await apiJson("/api/extension/autofill-profile", {
+          method: "POST",
+          body: JSON.stringify({ application: nextApplication, save_target: "permanent" }),
+        });
+        loadedApplicationProfile = res.application || nextApplication;
+        showBox("edit_profile_msg", "Saved! Application Answers and Question Bank now use these values.", "ok");
+        if ($("lookup_query").value.trim()) {
+          runAnswerLookup();
+        }
+      } catch (e) {
+        showBox("edit_profile_msg", esc(e.message), "bad");
+      } finally {
+        $("btn_save_edit_profile").disabled = false;
+      }
+    }
+
+    async function saveCustomQuestion() {
+      const qKey = $("cq_key").value.trim();
+      const qVal = $("cq_val").value.trim();
+      if (!qKey || !qVal) {
+        showBox("custom_q_msg", "Both question/key and answer are required.", "bad");
+        return;
+      }
+      $("btn_save_custom_q").disabled = true;
+      hideBox("custom_q_msg");
+      try {
+        const current = await apiJson("/api/extension/autofill-profile?identity_id=" + encodeURIComponent($("identity_id").value));
+        const appObj = { ...(current.application || current.profile || {}) };
+        const customAnswers = { ...(appObj.customAnswers || {}) };
+        customAnswers[qKey] = qVal;
+        appObj.customAnswers = customAnswers;
+        const res = await apiJson("/api/extension/autofill-profile", {
+          method: "POST",
+          body: JSON.stringify({ application: appObj, save_target: "permanent" }),
+        });
+        loadedApplicationProfile = res.application || appObj;
+        $("cq_key").value = "";
+        $("cq_val").value = "";
+        showBox("custom_q_msg", `Saved <code>${esc(qKey)}</code> &rarr; <strong>${esc(qVal)}</strong>. Dot can now look it up immediately.`, "ok");
+      } catch (e) {
+        showBox("custom_q_msg", esc(e.message), "bad");
+      } finally {
+        $("btn_save_custom_q").disabled = false;
+      }
+    }
+
+    $("btn_toggle_edit_profile").onclick = () => {
+      if ($("edit_profile_panel").style.display === "none") openInlineProfileEditor();
+      else $("edit_profile_panel").style.display = "none";
+    };
+    $("btn_save_edit_profile").onclick = saveInlineProfileEditor;
+    $("btn_cancel_edit_profile").onclick = () => { $("edit_profile_panel").style.display = "none"; };
+    $("btn_toggle_custom_q").onclick = () => {
+      const panel = $("custom_q_panel");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+      hideBox("custom_q_msg");
+    };
+    $("btn_save_custom_q").onclick = saveCustomQuestion;
+    $("btn_close_custom_q").onclick = () => { $("custom_q_panel").style.display = "none"; };
 
     $("btn_fetch_url").onclick = fetchJobFromUrl;
     $("btn_lookup_answer").onclick = () => runAnswerLookup();
