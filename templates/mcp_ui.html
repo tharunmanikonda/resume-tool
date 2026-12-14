@@ -186,8 +186,14 @@
         <button id="btn_audit_keep" type="button" style="display:none;">Keep Current Draft</button>
         <button id="btn_make_pdf" type="button" class="primary" style="display:none;">Generate PDF</button>
         <a id="btn_download_pdf" class="btn-link primary" href="#" download style="display:none;">Download PDF</a>
+        <button id="btn_toggle_json" type="button" style="display:none;">Show / Hide Resume JSON</button>
+        <button id="btn_copy_resume_json" type="button" style="display:none;">Copy Resume JSON</button>
         <button id="btn_mark_applied" type="button" class="warn" style="display:none;">Mark Applied</button>
         <button id="btn_refresh_draft" type="button">Refresh Status</button>
+      </div>
+      <div id="resume_json_wrap" style="display:none; margin-top:12px;">
+        <div class="muted" style="margin-bottom:6px;"><strong>Resume JSON (for filling Workday / Greenhouse / Lever fields directly)</strong></div>
+        <pre id="resume_json_pre" style="max-height:420px;"></pre>
       </div>
     </section>
 
@@ -489,6 +495,32 @@
         dl.style.display = "inline-flex";
       } else {
         dl.style.display = "none";
+      }
+      const hasResumeJson = ["ready", "pdf_ready", "applied"].includes(status);
+      if (hasResumeJson) {
+        const cleanJson = {
+          draft_id: draft.id,
+          company_name: draft.company_name || "",
+          role_title: draft.role_title || "",
+          resume_mode: draft.resume_mode || "professional",
+          revision: draft.resume_revision || 1,
+          contact: draft.contact_snapshot || {},
+          title_summary: draft.title_summary || {},
+          skills: draft.skills || {},
+          experience_recent: draft.experience_recent || {},
+          experience_older: draft.experience_older || {},
+          resume_content: draft.resume_content || "",
+        };
+        window._activeResumeJsonText = JSON.stringify(cleanJson, null, 2);
+        $("resume_json_pre").textContent = window._activeResumeJsonText;
+        $("btn_toggle_json").style.display = "inline-flex";
+        $("btn_copy_resume_json").style.display = "inline-flex";
+      } else {
+        window._activeResumeJsonText = "";
+        $("resume_json_pre").textContent = "";
+        $("btn_toggle_json").style.display = "none";
+        $("btn_copy_resume_json").style.display = "none";
+        $("resume_json_wrap").style.display = "none";
       }
       $("btn_mark_applied").style.display = (pdfReady && !draft.locked) ? "inline-flex" : "none";
 
@@ -809,6 +841,16 @@
       hideBox("fit_box"); hideBox("action_box"); hideBox("error_box");
     };
     $("btn_refresh_draft").onclick = refreshActiveDraft;
+    $("btn_toggle_json").onclick = () => {
+      const w = $("resume_json_wrap");
+      w.style.display = w.style.display === "none" ? "block" : "none";
+    };
+    $("btn_copy_resume_json").onclick = async () => {
+      if (!window._activeResumeJsonText) return;
+      await navigator.clipboard.writeText(window._activeResumeJsonText);
+      $("btn_copy_resume_json").textContent = "Copied!";
+      setTimeout(() => { $("btn_copy_resume_json").textContent = "Copy Resume JSON"; }, 1500);
+    };
     $("btn_refresh_list").onclick = loadDrafts;
     $("btn_load_profile").onclick = loadProfileAndQuestions;
 
