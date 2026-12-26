@@ -13916,9 +13916,17 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
         request_inputs.pop('assembled_draft', None)
         request_inputs.pop('review_targets', None)
         request_inputs.pop('plan', None)
+        request_inputs.pop('additional_skill_evidence', None)
+        request_inputs.pop('ordered_skill_categories', None)
     developer_prompt = prompt
     if isinstance(request_inputs.get("writing_rules"), str) and request_inputs["writing_rules"].strip():
-        developer_prompt = developer_prompt + "\n\nWRITING RULES:\n" + request_inputs.pop("writing_rules")
+        raw_rules = request_inputs.pop("writing_rules")
+        unique_blocks = [
+            blk for blk in raw_rules.split("\n\n")
+            if blk.strip() and blk.strip() not in developer_prompt
+        ]
+        if unique_blocks:
+            developer_prompt = developer_prompt + "\n\nWRITING RULES:\n" + "\n\n".join(unique_blocks)
     # Put static/reusable keys first and dynamic per-job/per-draft keys last for OpenAI prefix caching.
     dynamic_keys = ("snapshot_id", "job_description", "job_description_clauses", "job_description_clause_priorities", "review_items", "failed_bullets")
     ordered_inputs = {k: v for k, v in request_inputs.items() if k not in dynamic_keys}
@@ -14174,6 +14182,64 @@ def coordinate_jd_writing_review(review_base, draft, write, progress, state, not
     return draft, review, notes
 
 
+_JD_SIGNAL_RE = re.compile(
+    r"\b(?:"
+    r"years?|yoe|bachelor|master|phd|degree|diploma|certification|certified|"
+    r"required|requirement|qualifications?|responsibilities|minimum|preferred|"
+    r"experience\s+with|proficient|familiarity|hands-on|"
+    r"api|rest|graphql|sql|nosql|python|java|javascript|typescript|golang|rust|c\+\+|c#|\.net|"
+    r"react|angular|vue|node\.?js|fastapi|django|flask|spring\s*boot|"
+    r"aws|azure|gcp|google\s+cloud|kubernetes|docker|terraform|bicep|ci/cd|git|github|gitlab|"
+    r"kafka|redis|postgres|postgresql|mysql|mongodb|snowflake|databricks|spark|airflow|dbt|"
+    r"llm|rag|genai|ai|ml|machine\s+learning|android|ios|kotlin|swift|xcode|android\s+studio|"
+    r"charles\s+proxy|flutter|react\s+native|qa|sdet|selenium|playwright|cypress|jest|pytest|"
+    r"datadog|prometheus|grafana|opentelemetry|linux|terraform|"
+    r"power\s*platform|power\s*apps|power\s*automate|power\s*bi|dataverse|dynamics\s*365|d365|copilot\s*studio|"
+    r"remote|hybrid|onsite|on-site|clearance|sponsorship|visa|salary|pay\s+range|\$\d+"
+    r")\b",
+    re.I,
+)
+_JD_BOILERPLATE_RE = re.compile(
+    r"(?:"
+    r"equal\s+opportunity\s+employer|does\s+not\s+discriminate|without\s+regard\s+to\s+race|"
+    r"protected\s+veteran|veteran\s+status|e-?verify|reasonable\s+accommodation|affirmative\s+action|"
+    r"401\s*\(?k\)?|dental\s*,?\s*vision|health\s*&\s*welfare|flexible\s+spending\s+account|"
+    r"paid\s+parental\s+leave|caregiver\s+leave|employee\s+stock\s+purchase|espp|"
+    r"tuition\s+reimbursement|basic\s+life\s+insurance|supplemental\s+life\s+insurance|"
+    r"floating\s+holidays|employee\s+assistance\s+program|crisis\s+concierge|go\s+hilton|"
+    r"no\s+agency\s+solicitation|unsolicited\s+r[eé]sum[eé]s?|staffing\s+firms|third[-\s]party\s+vendors|"
+    r"reserves\s+the\s+right\s+to\s+amend\s+its\s+policies|participate\s+in\s+our\s+live\s+interviews\s+and\s+complete\s+any\s+assessments\s+without\s+ai"
+    r")",
+    re.I,
+)
+
+
+def _compact_jd_for_generation(jd: str) -> str:
+    """Strip pure EEO/benefits/agency/legal boilerplate while strictly preserving all technical, requirement, role, and pay/location lines."""
+    raw = str(jd or "").strip()
+    if len(raw) < 900:
+        return raw
+    lines = raw.splitlines()
+    kept = []
+    for idx, line in enumerate(lines):
+        stripped = line.strip()
+        if not stripped:
+            if kept and kept[-1] != "":
+                kept.append("")
+            continue
+        if idx == 0 or stripped.lower().startswith("target role title:"):
+            kept.append(line)
+            continue
+        if _JD_BOILERPLATE_RE.search(stripped) and not _JD_SIGNAL_RE.search(stripped):
+            continue
+        kept.append(line)
+    compacted = "\n".join(kept).strip()
+    # Safety floor: never over-strip a short or unusual JD
+    if len(compacted) < 400 or len(compacted) < len(raw) * 0.35:
+        return raw
+    return compacted
+
+
 def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, *, saved_state=None, checkpoint=None, skill_order_key=None, candidate_skills=None, role_title=None):
     """Shared JD resume generation for the web and extension."""
     if not role_title and isinstance(revision_context, dict):
@@ -14227,6 +14293,13 @@ def generate_jd_only_resume(jd, blueprints, resume_mode, revision_context=None, 
             # Re-ground saved quotes with the current parser, then recheck
             # targeting. Do not discard an expensive completed planning call.
             state['pending_plan'] = previous_plan
+
+    # Compact boilerplate after fingerprinting so cached states remain valid
+    # and plan/targeting/core/experience/review all share identical clause IDs.
+    compact_jd = _compact_jd_for_generation(jd)
+    if compact_jd != jd:
+        jd = compact_jd
+        inputs["job_description"] = compact_jd
 
     def progress(stage):
         if checkpoint:
