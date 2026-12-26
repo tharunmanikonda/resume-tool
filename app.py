@@ -13921,10 +13921,25 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
     developer_prompt = prompt
     if isinstance(request_inputs.get("writing_rules"), str) and request_inputs["writing_rules"].strip():
         raw_rules = request_inputs.pop("writing_rules")
-        unique_blocks = [
-            blk for blk in raw_rules.split("\n\n")
-            if blk.strip() and blk.strip() not in developer_prompt
-        ]
+        exp_base = resume_story_tailoring.WRITING_PROMPTS.get("experience", "").strip()
+        exp_stage_rule = ""
+        if stage == "review":
+            route = request_inputs.get("generation_route")
+            spec = request_inputs.get("software_specialty") or request_inputs.get("data_specialty", "")
+            if route:
+                exp_stage_rule = resume_prompt_families.stage_rules(route, "experience", spec).strip()
+        unique_blocks = []
+        for blk in raw_rules.split("\n\n"):
+            s = blk.strip()
+            if not s or s in developer_prompt:
+                continue
+            if stage == "review" and (
+                s == exp_base
+                or (exp_stage_rule and s == exp_stage_rule)
+                or s.startswith("Replace generic story terms")
+            ):
+                continue
+            unique_blocks.append(blk)
         if unique_blocks:
             developer_prompt = developer_prompt + "\n\nWRITING RULES:\n" + "\n\n".join(unique_blocks)
     # Put static/reusable keys first and dynamic per-job/per-draft keys last for OpenAI prefix caching.
