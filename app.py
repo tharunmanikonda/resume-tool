@@ -230,6 +230,8 @@ JOB_FIT_MODEL = os.getenv("OPENAI_JOB_FIT_MODEL", "gpt-6-luna")
 JOB_FIT_PROMPT_VERSION = "job-fit-v8-student-modes"
 JOB_FIT_TIMEOUT_SECONDS = int(os.getenv("OPENAI_JOB_FIT_TIMEOUT_SECONDS", "60"))
 JOB_FIT_THRESHOLD = float(os.getenv("OPENAI_JOB_FIT_THRESHOLD", "0.70"))
+OPENAI_FLEX_SERVICE_TIER = os.getenv("OPENAI_FLEX_SERVICE_TIER", "1").strip().lower() in {"1", "true", "yes"}
+OPENAI_FLEX_TIMEOUT_SECONDS = int(os.getenv("OPENAI_FLEX_TIMEOUT_SECONDS", "60"))
 
 EXPERIENCE_BLUEPRINTS = [
     {
@@ -4769,6 +4771,7 @@ def call_openai_structured_output(
     background_timeout_seconds: int | None = None,
     background_poll_interval_seconds: float = OPENAI_BACKGROUND_POLL_INTERVAL_SECONDS,
     prompt_cache_key: str | None = None,
+    service_tier: str | None = None,
 ) -> dict:
     payload = {
         "model": model,
@@ -4804,11 +4807,32 @@ def call_openai_structured_output(
             request_timeout_seconds,
             OPENAI_BACKGROUND_HTTP_TIMEOUT_SECONDS,
         )
-    response_payload = _post_openai_payload(
-        api_key=api_key,
-        payload=payload,
-        request_timeout_seconds=http_timeout,
+    use_flex = (
+        service_tier == "flex"
+        and not background
+        and model.startswith(("gpt-5", "gpt-6", "o"))
     )
+    if use_flex:
+        flex_payload = {**payload, "service_tier": "flex"}
+        try:
+            response_payload = _post_openai_payload(
+                api_key=api_key,
+                payload=flex_payload,
+                request_timeout_seconds=min(http_timeout, OPENAI_FLEX_TIMEOUT_SECONDS),
+            )
+        except Exception as exc:
+            print(f"OpenAI flex tier fallback to default for {model}: {exc}", flush=True)
+            response_payload = _post_openai_payload(
+                api_key=api_key,
+                payload=payload,
+                request_timeout_seconds=http_timeout,
+            )
+    else:
+        response_payload = _post_openai_payload(
+            api_key=api_key,
+            payload=payload,
+            request_timeout_seconds=http_timeout,
+        )
     if background:
         response_payload = _poll_openai_background_response(
             api_key=api_key,
@@ -13974,6 +13998,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
                 max_output_tokens=budget,
                 request_timeout_seconds=OPENAI_RESUME_TIMEOUT_SECONDS, reasoning_effort="low",
                 prompt_cache_key=f"jd_{stage}_{model}",
+                service_tier="flex" if OPENAI_FLEX_SERVICE_TIER else None,
             )
             record.update(status="completed", elapsed_seconds=round(time.perf_counter() - started, 3), output=result)
             save_trace()
