@@ -14248,13 +14248,17 @@ _JD_SIGNAL_RE = re.compile(
 _JD_BOILERPLATE_RE = re.compile(
     r"(?:"
     r"equal\s+opportunity\s+employer|does\s+not\s+discriminate|without\s+regard\s+to\s+race|"
+    r"eeoc_knowyourrights|\(eeoc?\)\s*rights\s+as\s+an\s+applicant|"
     r"protected\s+veteran|veteran\s+status|e-?verify|reasonable\s+accommodation|affirmative\s+action|"
-    r"401\s*\(?k\)?|dental\s*,?\s*vision|health\s*&\s*welfare|flexible\s+spending\s+account|"
-    r"paid\s+parental\s+leave|caregiver\s+leave|employee\s+stock\s+purchase|espp|"
-    r"tuition\s+reimbursement|basic\s+life\s+insurance|supplemental\s+life\s+insurance|"
-    r"floating\s+holidays|employee\s+assistance\s+program|crisis\s+concierge|go\s+hilton|"
+    r"401\s*\(?k\)?|dental\s*,?\s*vision|dental\s+plan|vision\s+benefit|medical\s+plan\s+options|high\s+deductible\s+health\s+plan|"
+    r"health\s+savings\s+account|health\s*&\s*welfare|flexible\s+spending\s+account|benefit\s+summary|"
+    r"paid\s+parental\s+leave|caregiver\s+leave|employee\s+stock\s+(?:purchase|acquisition)|espp|esap|"
+    r"tuition\s+reimbursement|(?:basic|supplemental|company\s+paid|voluntary)\s+(?:life|ad&d|benefits)|"
+    r"(?:short|long)\s+term\s+disability|pet\s+insurance|health\s+advocate|employee\s+discount\s+program|"
+    r"floating\s+holidays|paid\s+holidays|permissive\s+time\s+away|employee\s+assistance\s+program|crisis\s+concierge|go\s+hilton|"
     r"no\s+agency\s+solicitation|unsolicited\s+r[eé]sum[eé]s?|staffing\s+firms|third[-\s]party\s+vendors|"
-    r"reserves\s+the\s+right\s+to\s+amend\s+its\s+policies|participate\s+in\s+our\s+live\s+interviews\s+and\s+complete\s+any\s+assessments\s+without\s+ai"
+    r"reserves\s+the\s+right\s+to\s+amend\s+its\s+policies|participate\s+in\s+our\s+live\s+interviews\s+and\s+complete\s+any\s+assessments\s+without\s+ai|"
+    r"artificial\s+intelligence\s+language\s+tools|dice\s+id:|position\s+id:|posted\s+\d+\s+days?\s+ago"
     r")",
     re.I,
 )
