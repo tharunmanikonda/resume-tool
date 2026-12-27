@@ -2,6 +2,38 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./panel.css";
 
+const JD_SIGNAL_RE = /\b(?:years?|yoe|bachelor|master|phd|degree|diploma|certification|certified|required|requirement|qualifications?|responsibilities|minimum|preferred|experience\s+with|proficient|familiarity|hands-on|api|rest|graphql|sql|nosql|python|java|javascript|typescript|golang|rust|c\+\+|c#|\.net|react|angular|vue|node\.?js|fastapi|django|flask|spring\s*boot|aws|azure|gcp|google\s+cloud|kubernetes|docker|terraform|bicep|ci\/cd|git|github|gitlab|kafka|redis|postgres|postgresql|mysql|mongodb|snowflake|databricks|spark|airflow|dbt|llm|rag|genai|ai|ml|machine\s+learning|android|ios|kotlin|swift|xcode|android\s+studio|charles\s+proxy|flutter|react\s+native|qa|sdet|selenium|playwright|cypress|jest|pytest|datadog|prometheus|grafana|opentelemetry|linux|power\s*platform|power\s*apps|power\s*automate|power\s*bi|dataverse|dynamics\s*365|d365|copilot\s*studio|remote|hybrid|onsite|on-site|clearance|sponsorship|visa|salary|pay\s+range|\$\d+)\b/i;
+const JD_BOILERPLATE_RE = /(?:equal\s+opportunity\s+employer|does\s+not\s+discriminate|without\s+regard\s+to\s+race|protected\s+veteran|veteran\s+status|e-?verify|reasonable\s+accommodation|affirmative\s+action|401\s*\(?k\)?|dental\s*,?\s*vision|health\s*&\s*welfare|flexible\s+spending\s+account|paid\s+parental\s+leave|caregiver\s+leave|employee\s+stock\s+purchase|espp|tuition\s+reimbursement|basic\s+life\s+insurance|supplemental\s+life\s+insurance|floating\s+holidays|employee\s+assistance\s+program|crisis\s+concierge|go\s+hilton|no\s+agency\s+solicitation|unsolicited\s+r[eé]sum[eé]s?|staffing\s+firms|third[-\s]party\s+vendors|reserves\s+the\s+right\s+to\s+amend\s+its\s+policies|participate\s+in\s+our\s+live\s+interviews\s+and\s+complete\s+any\s+assessments\s+without\s+ai)/i;
+
+function compactJdPreview(jd) {
+  const raw = String(jd || "").trim();
+  if (raw.length < 900) return { compacted: raw, removed: [] };
+  const lines = raw.split(/\r?\n/);
+  const kept = [];
+  const removed = [];
+  lines.forEach((line, idx) => {
+    const stripped = line.trim();
+    if (!stripped) {
+      if (kept.length && kept[kept.length - 1] !== "") kept.push("");
+      return;
+    }
+    if (idx === 0 || stripped.toLowerCase().startsWith("target role title:")) {
+      kept.push(line);
+      return;
+    }
+    if (JD_BOILERPLATE_RE.test(stripped) && !JD_SIGNAL_RE.test(stripped)) {
+      removed.push(stripped);
+      return;
+    }
+    kept.push(line);
+  });
+  const compacted = kept.join("\n").trim();
+  if (compacted.length < 400 || compacted.length < raw.length * 0.35) {
+    return { compacted: raw, removed: [] };
+  }
+  return { compacted, removed };
+}
+
 const ACTIVE_STATUSES = new Set(["queued", "analyzing", "generating_core", "generating_experience", "reviewing", "pdf_generating"]);
 const UNRESOLVED_AUDIT_STATUSES = new Set(["not_started", "running", "reviewing", "changes_suggested", "manual_attention", "technical_failed", "stale"]);
 const RESOLVED_AUDIT_STATUSES = new Set(["approved", "applied", "kept_current"]);
@@ -1066,6 +1098,7 @@ function App() {
   const [server, setServer] = useState(null);
   const [resumeStorageKey, setResumeStorageKey] = useState("");
   const [savedResumeNotice, setSavedResumeNotice] = useState("");
+  const [jdViewMode, setJdViewMode] = useState("cleaned");
   const [serverUrl, setServerUrl] = useState("http://127.0.0.1:5001");
   const [context, setContext] = useState(null);
   const [contextForm, setContextForm] = useState(emptyContext());
@@ -2417,9 +2450,31 @@ function App() {
             <label>Role<input value={contextForm.role_title} disabled={!viewingCurrent || !!draft?.locked} onChange={(event) => updateContextField("role_title", event.target.value)} /></label>
             <div className="job-meta">{contextForm.location || "Location not provided"}</div>
             <JobDates metadata={(viewingCurrent ? contextForm.source_metadata : draft?.source_metadata) || {}} />
-            {viewingCurrent ? (
-              <details><summary>Review extracted job description</summary><textarea value={contextForm.job_description} onChange={(event) => updateContextField("job_description", event.target.value)} /></details>
-            ) : null}
+            {viewingCurrent ? (() => {
+              const jdPreview = compactJdPreview(contextForm.job_description);
+              return (
+                <details>
+                  <summary>
+                    Review extracted job description
+                    {jdPreview.removed.length ? ` (${contextForm.job_description.trim().length} → ${jdPreview.compacted.length} chars, -${jdPreview.removed.length} boilerplate lines)` : ""}
+                  </summary>
+                  {jdPreview.removed.length ? (
+                    <div className="action-bar" style={{ marginTop: 6, marginBottom: 6 }}>
+                      <button type="button" className={jdViewMode === "cleaned" ? "primary" : ""} onClick={() => setJdViewMode("cleaned")}>Cleaned JD (sent to AI)</button>
+                      <button type="button" className={jdViewMode === "full" ? "primary" : ""} onClick={() => setJdViewMode("full")}>Full Extracted JD (edit)</button>
+                      <button type="button" className={jdViewMode === "removed" ? "primary" : ""} onClick={() => setJdViewMode("removed")}>Stripped ({jdPreview.removed.length})</button>
+                    </div>
+                  ) : null}
+                  {jdViewMode === "removed" && jdPreview.removed.length ? (
+                    <textarea readOnly value={jdPreview.removed.join("\n\n")} />
+                  ) : jdViewMode === "cleaned" && jdPreview.removed.length ? (
+                    <textarea readOnly value={jdPreview.compacted} />
+                  ) : (
+                    <textarea value={contextForm.job_description} onChange={(event) => updateContextField("job_description", event.target.value)} />
+                  )}
+                </details>
+              );
+            })() : null}
           </section>
 
           <History history={resolution.history} />
