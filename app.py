@@ -5697,7 +5697,12 @@ def check_job_fit_decision(
         "location": location.strip(),
         "job_description": job_description.strip(),
     }
-    source_hash = normalized_prompt_source_hash(job_description)
+    norm_jd_for_cache = re.sub(
+        r"(?im)^[ \t]*(?:requisition|req|job|posting)\s*(?:id|number|#)\s*[:#]?\s*[A-Za-z0-9_-]+[ \t]*$",
+        "",
+        job_description,
+    )
+    source_hash = normalized_prompt_source_hash(norm_jd_for_cache)
     cache_key = ai_stage_cache_key(
         stage="job_fit_decision",
         model=JOB_FIT_MODEL,
@@ -13923,7 +13928,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
     retry_limit = min(36000, limit * 2)
     started = time.perf_counter()
     request_inputs = copy.deepcopy(inputs)
-    model = (STORY_DECISION_MODEL if stage in {"story_decision", "story_routing", "story_requirements", "targeting"}
+    model = (STORY_DECISION_MODEL if stage in {"story_decision", "story_routing", "story_requirements", "targeting", "plan"}
              else SYNTHESIS_MODEL if stage == "review" else RESUME_MODEL)
     if "employment_headings_only" in request_inputs and "selected_story_sources" not in request_inputs:
         request_inputs["employment_headings_only"] = jd_experiment.headings_only(request_inputs["employment_headings_only"])
@@ -13986,6 +13991,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
         except OSError as exc:
             print(f"JD trace could not be saved: {exc}", flush=True)
 
+    effort = "minimal" if stage in {"story_decision", "story_routing", "story_requirements", "targeting"} else "low"
     for attempt, budget in enumerate((limit, retry_limit), 1):
         record = {"attempt": attempt, "output_limit": budget, "status": "running"}
         trace["attempts"].append(record)
@@ -13996,7 +14002,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
                 developer_prompt=developer_prompt, user_prompt=json.dumps(request_inputs, ensure_ascii=False, separators=(",", ":")),
                 schema_name="jd_experiment_" + stage, schema=schema,
                 max_output_tokens=budget,
-                request_timeout_seconds=OPENAI_RESUME_TIMEOUT_SECONDS, reasoning_effort="low",
+                request_timeout_seconds=OPENAI_RESUME_TIMEOUT_SECONDS, reasoning_effort=effort,
                 prompt_cache_key=f"jd_{stage}_{model}",
                 service_tier="flex" if OPENAI_FLEX_SERVICE_TIER else None,
             )
