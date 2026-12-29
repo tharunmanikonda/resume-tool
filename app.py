@@ -13991,7 +13991,7 @@ def _jd_experiment_call(stage, schema, prompt, inputs):
         except OSError as exc:
             print(f"JD trace could not be saved: {exc}", flush=True)
 
-    effort = "minimal" if stage in {"story_decision", "story_routing", "story_requirements", "targeting"} else "low"
+    effort = "none" if stage in {"story_decision", "story_routing", "story_requirements"} else "low"
     for attempt, budget in enumerate((limit, retry_limit), 1):
         record = {"attempt": attempt, "output_limit": budget, "status": "running"}
         trace["attempts"].append(record)
